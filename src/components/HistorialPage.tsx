@@ -49,6 +49,7 @@ export function HistorialPage({ onNavigate }: HistorialPageProps) {
   const [showDuplicatesOnly, setShowDuplicatesOnly] = useState(false)
   const [isSyncing, setIsSyncing] = useState(false)
   const [repararProgress, setRepararProgress] = useState<{ procesados: number; total: number; done: boolean } | null>(null)
+  const [actualizandoSalidas, setActualizandoSalidas] = useState(false)
 
   // Paginación
   const [currentPage, setCurrentPage] = useState(1)
@@ -263,6 +264,22 @@ export function HistorialPage({ onNavigate }: HistorialPageProps) {
 
     // Disparar en background — no bloquea la UI ni depende de esta pantalla
     container.syncService.repararSync()
+  }
+
+  const handleActualizarSalidas = async () => {
+    if (!window.confirm('¿Actualizar pesos de salida en Supabase para todos los registros completos?\n\nSolo actualiza registros que en Supabase aún no tienen salida, usando el folio y peso de entrada para confirmar que es el mismo registro.')) return
+    setActualizandoSalidas(true)
+    try {
+      const result = await container.syncService.actualizarSalidasPorFolio()
+      if (result.fallidos === 0) {
+        toast.success('Salidas actualizadas', { description: `${result.actualizados} registros actualizados` })
+      } else {
+        toast.warning('Actualización con errores', { description: `${result.actualizados} actualizados, ${result.fallidos} fallidos` })
+      }
+      await loadHistorial()
+    } finally {
+      setActualizandoSalidas(false)
+    }
   }
 
   const handleSyncPendientes = async () => {
@@ -500,6 +517,15 @@ export function HistorialPage({ onNavigate }: HistorialPageProps) {
                 ? 'Sincronizando...'
                 : `Subir pendientes${registros.filter(r => !r.sincronizado).length > 0 ? ` (${registros.filter(r => !r.sincronizado).length})` : ''}`
               }
+            </Button>
+            <Button
+              variant="outline"
+              onClick={handleActualizarSalidas}
+              disabled={actualizandoSalidas || (repararProgress !== null && !repararProgress.done)}
+              title="Actualiza peso de salida en Supabase para registros que localmente tienen salida pero en la nube no"
+            >
+              <CloudUpload className={`w-4 h-4 mr-2 ${actualizandoSalidas ? 'animate-pulse' : ''}`} />
+              {actualizandoSalidas ? 'Actualizando...' : 'Actualizar salidas'}
             </Button>
             <Button
               variant="outline"

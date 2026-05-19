@@ -52,10 +52,12 @@ const CLAVE_EMPRESA = parseInt(process.env.CLAVE_EMPRESA || '4', 10)
 const DRY_RUN = process.env.DRY_RUN?.toLowerCase() !== 'false' // Default to dry run for safety
 const FIX_PHYSICAL_RECORDS = process.env.FIX_PHYSICAL_RECORDS?.toLowerCase() === 'true' // Fix mode
 const FIX_ONLY = process.env.FIX_ONLY?.toLowerCase() === 'true' // Only fix physical records
+const START_FOLIO = parseInt(process.env.START_FOLIO || '0', 10) // Optional manual override
 
 console.log(`📋 DRY_RUN variable: "${process.env.DRY_RUN}" → ${DRY_RUN ? 'MODO DRY RUN' : 'MODO LIVE'}`)
 console.log(`🔧 FIX_PHYSICAL_RECORDS: ${FIX_PHYSICAL_RECORDS ? 'SÍ (corregir registros físicos)' : 'NO'}`)
 if (FIX_ONLY) console.log('🛠️  FIX_ONLY: Solo correcciones físicas (sin regenerar virtuales)')
+if (START_FOLIO > 0) console.log(`🏷️ START_FOLIO manual: ${formatFolio(START_FOLIO)}`)
 
 // Validate configuration
 if (!SUPABASE_URL || !SUPABASE_KEY) {
@@ -691,6 +693,17 @@ async function generateRecordsForDay(
       pesoEntrada = pesoSalida + waste
     }
 
+    // Guard: enforce net weight never exceeds empty truck weight
+    const maxWasteBySalida = pesoSalida - 10
+    if (waste > maxWasteBySalida) {
+      if (maxWasteBySalida < selectedVehicle.capacidad_min) {
+        attempts++
+        continue
+      }
+      waste = Math.round(Math.min(waste, maxWasteBySalida) / 10) * 10
+      pesoEntrada = pesoSalida + waste
+    }
+
     // Hard guard: never persist out-of-range RSU
     if (waste < selectedVehicle.capacidad_min || waste > selectedVehicle.capacidad_max) {
       attempts++
@@ -940,7 +953,7 @@ async function fixPhysicalRecords() {
 async function getLastFolioBeforeMonth(): Promise<number> {
   const { data, error } = await supabase
     .from('registros')
-    .select('folio, fecha_entrada')
+    .select('folio, fecha_entrada, peso, peso_entrada, peso_salida')
     .eq('clave_empresa', CLAVE_EMPRESA)
     .lt('fecha_entrada', START_DATE.toISOString())
     .not('folio', 'is', null)
@@ -953,13 +966,32 @@ async function getLastFolioBeforeMonth(): Promise<number> {
   }
 
   let lastFolioNum = 0
+  let ignoredInvalidRows = 0
   for (const row of data || []) {
+    const peso = Number((row as any).peso)
+    const entrada = Number((row as any).peso_entrada)
+    const salida = Number((row as any).peso_salida)
+
+    const hasValidWeight =
+      (Number.isFinite(peso) && peso > 0) ||
+      (Number.isFinite(entrada) && Number.isFinite(salida) && (entrada - salida) > 0)
+
+    if (!hasValidWeight) {
+      ignoredInvalidRows++
+      continue
+    }
+
     const match = String(row.folio || '').match(/OOSL-(\d+)/)
     if (match) {
       lastFolioNum = parseInt(match[1], 10)
       break
     }
   }
+
+  if (ignoredInvalidRows > 0) {
+    console.log(`   ⚠️ Registros previos con folio ignorados por datos inválidos: ${ignoredInvalidRows}`)
+  }
+
   return lastFolioNum
 }
 
@@ -1009,9 +1041,23 @@ async function renumberFoliosForMonth() {
     if (match) usedFolioNumbers.add(parseInt(match[1], 10))
   }
 
-  const lastFolioNumByCompany = await getLastFolioBeforeMonth()
-  const startFolio = lastFolioNumByCompany + 1
-  console.log(`   Folio inicial por empresa (clave ${CLAVE_EMPRESA}): ${formatFolio(startFolio)}`)
+  let startFolio = 0
+
+  if (START_FOLIO > 0) {
+    startFolio = START_FOLIO
+    console.log(`   Folio inicial manual: ${formatFolio(startFolio)}`)
+  } else {
+    const lastFolioNumByCompany = await getLastFolioBeforeMonth()
+    startFolio = lastFolioNumByCompany + 1
+
+    if (lastFolioNumByCompany === 0) {
+      const globalMax = await getGlobalMaxFolio()
+      startFolio = globalMax + 1
+      console.log(`   ⚠️ Sin folio histórico válido por empresa; usando fallback global: ${formatFolio(startFolio)}`)
+    } else {
+      console.log(`   Folio inicial por empresa (clave ${CLAVE_EMPRESA}): ${formatFolio(startFolio)}`)
+    }
+  }
 
   const { data: monthRecords, error } = await supabase
     .from('registros')
@@ -1358,12 +1404,12 @@ async function backfill() {
               let isValid = false
               const vehicleInfo = VEHICLES.find(v => v.numero_economico === r.numero_economico)
 
-              if (vehicleInfo) {
-                  if (newWaste >= vehicleInfo.capacidad_min && newWaste <= vehicleInfo.capacidad_max) {
+                if (vehicleInfo) {
+                  if (newWaste >= vehicleInfo.capacidad_min && newWaste <= vehicleInfo.capacidad_max && newWaste <= r.peso_salida) {
                       isValid = true
                   }
               } else {
-                  if (newWaste >= 5000 && newWaste <= 14000) isValid = true
+                  if (newWaste >= 5000 && newWaste <= 14000 && newWaste <= r.peso_salida) isValid = true
               }
 
               if (isValid) {

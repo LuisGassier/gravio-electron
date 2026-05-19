@@ -253,7 +253,7 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
       return this.mapRowToRegistro(data);
     } catch (error) {
       console.warn('⚠️ Excepción al buscar registro:', error);
-      return ResultFactory.ok(null); // Retornar null en lugar de fallar
+      return ResultFactory.ok(null);
     }
   }
 

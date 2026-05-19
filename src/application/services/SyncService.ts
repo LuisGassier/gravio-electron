@@ -2,6 +2,7 @@ import { SyncRegistrosUseCase } from '../../domain/use-cases/sync/SyncRegistros'
 import type { FolioService } from './FolioService';
 import type { SQLiteRegistroRepository } from '../../infrastructure/database/SQLiteRegistroRepository';
 import type { SupabaseRegistroRepository } from '../../infrastructure/database/SupabaseRegistroRepository';
+import { supabase } from '../../lib/supabase';
 
 // Importar funciones para actualizar el estado global de sync
 let updateGlobalSyncStatus: ((lastSync: Date) => void) | null = null;
@@ -131,18 +132,26 @@ export class SyncService {
     for (const reg of todos) {
       if (!reg.id) { procesados++; continue; }
       try {
-        // Verificar si existe en Supabase por ID
-        const remoteCheck = await remoteRepo.findById(reg.id);
-        const existeEnRemoto = remoteCheck.success && remoteCheck.value !== null;
+        let necesitaSync = !reg.sincronizado;
 
-        if (existeEnRemoto) {
-          // Ya existe — asegurar que local esté marcado como sincronizado
-          if (!reg.sincronizado) {
-            await window.electron.db.run('UPDATE registros SET sincronizado = 1 WHERE id = ?', [reg.id]);
+        // Si está marcado como sincronizado pero es completo, verificar que Supabase también tenga la salida
+        if (!necesitaSync && reg.isCompleto() && reg.folio) {
+          const folioCheck = await remoteRepo.findByFolio(reg.folio);
+          if (folioCheck.success && folioCheck.value && !folioCheck.value.pesoSalida) {
+            console.log(`🔄 ${reg.folio} tiene salida local pero no en Supabase — forzando re-sync`);
+            await window.electron.db.run('UPDATE registros SET sincronizado = 0 WHERE id = ?', [reg.id]);
+            necesitaSync = true;
+          } else if (folioCheck.success && folioCheck.value && folioCheck.value.pesoSalida) {
+            yaExistian++;
+            procesados++;
+            this._emitProgress({ total: todos.length, procesados, subidos, yaExistian, fallidos, done: false });
+            continue;
           }
+        }
+
+        if (!necesitaSync) {
           yaExistian++;
         } else {
-          // No existe en remoto — subir
           const result = await this.syncSingleRegistro(reg.id);
           if (result.success) {
             subidos++;
@@ -165,6 +174,44 @@ export class SyncService {
 
     // Reanudar auto-sync si estaba activo
     if (autoSyncActivo) this.startAutoSync();
+  }
+
+  /**
+   * Actualiza el peso de salida en Supabase para todos los registros locales completos,
+   * buscando por folio. No depende del ID ni del flag sincronizado.
+   */
+  async actualizarSalidasPorFolio(onProgress?: (p: { procesados: number; total: number; actualizados: number; fallidos: number }) => void): Promise<{ actualizados: number; fallidos: number }> {
+    if (!this._localRepo) return { actualizados: 0, fallidos: 0 };
+
+    const todosResult = await this._localRepo.findAll();
+    if (!todosResult.success || !todosResult.value) return { actualizados: 0, fallidos: 0 };
+
+    const completos = todosResult.value.filter(r => r.isCompleto() && r.folio);
+    let actualizados = 0, fallidos = 0;
+
+    for (let i = 0; i < completos.length; i++) {
+      const reg = completos[i];
+      onProgress?.({ procesados: i + 1, total: completos.length, actualizados, fallidos });
+      try {
+        const { error } = await supabase
+          .from('registros')
+          .update({
+            peso_salida: reg.pesoSalida,
+            fecha_salida: reg.fechaSalida!.toISOString(),
+            tipo_pesaje: 'completo',
+            updated_at: new Date().toISOString(),
+          })
+          .eq('folio', reg.folio!)
+          .eq('peso_entrada', reg.pesoEntrada!)  // confirmar que es el mismo registro
+          .is('peso_salida', null);              // solo actualizar si aún no tiene salida
+
+        if (!error) actualizados++;
+        else { fallidos++; console.warn(`❌ actualizarSalidas: ${reg.folio}`, error.message); }
+      } catch { fallidos++; }
+    }
+
+    onProgress?.({ procesados: completos.length, total: completos.length, actualizados, fallidos });
+    return { actualizados, fallidos };
   }
 
   /**
