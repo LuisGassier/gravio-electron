@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 import { usePesaje } from '@/contexts/PesajeContext'
 import { Registro } from '@/domain'
 import { PesajeCompletedModal } from './PesajeCompletedModal'
+import { catalogCache, onEmpresaLimiteChange, type EmpresaLimite } from '@/lib/catalogCache'
 
 interface Vehiculo {
   id: string
@@ -78,6 +79,41 @@ export function WeighingPanel() {
   // 🛡️ Protección contra doble click
   const [isProcessingEntrada, setIsProcessingEntrada] = useState(false)
   const [isProcessingSalida, setIsProcessingSalida] = useState(false)
+
+  // 📊 Límite mensual de empresa
+  const [empresaLimite, setEmpresaLimite] = useState<EmpresaLimite | null>(null)
+  const [consumoMensual, setConsumoMensual] = useState<number>(0)
+
+  // Cargar límite mensual cuando cambia la empresa seleccionada
+  useEffect(() => {
+    if (!selectedEmpresa) {
+      setEmpresaLimite(null)
+      setConsumoMensual(0)
+      return
+    }
+    const load = async () => {
+      const [limite, consumo] = await Promise.all([
+        catalogCache.getEmpresaLimite(selectedEmpresa),
+        catalogCache.getConsumoMensualLocal(selectedEmpresa),
+      ])
+      setEmpresaLimite(limite)
+      setConsumoMensual(consumo)
+    }
+    load()
+
+    // Suscribirse a cambios Realtime del límite de esta empresa
+    const unsub = onEmpresaLimiteChange(async (claveEmpresa) => {
+      if (claveEmpresa === selectedEmpresa) {
+        const [limite, consumo] = await Promise.all([
+          catalogCache.getEmpresaLimite(selectedEmpresa),
+          catalogCache.getConsumoMensualLocal(selectedEmpresa),
+        ])
+        setEmpresaLimite(limite)
+        setConsumoMensual(consumo)
+      }
+    })
+    return unsub
+  }, [selectedEmpresa])
 
   useEffect(() => {
     loadFormData()
@@ -456,6 +492,20 @@ export function WeighingPanel() {
       return
     }
 
+    // 🚫 Validar límite mensual de empresa
+    const claveEmpresaParaLimite = vehiculo?.clave_empresa || claveEmpresaFinal
+    const limiteActual = await catalogCache.getEmpresaLimite(claveEmpresaParaLimite)
+    if (limiteActual && limiteActual.habilitado && !limiteActual.ilimitada && limiteActual.limite_toneladas !== null) {
+      const consumido = await catalogCache.getConsumoMensualLocal(claveEmpresaParaLimite)
+      if (consumido >= limiteActual.limite_toneladas) {
+        toast.error('Límite mensual alcanzado', {
+          description: `Consumo: ${consumido.toFixed(2)} t / ${limiteActual.limite_toneladas} t. No se pueden registrar más entradas este mes.`
+        })
+        setIsProcessingEntrada(false)
+        return
+      }
+    }
+
     const result = await container.pesajeService.registrarEntrada({
       placaVehiculo: vehiculo?.placas || customNumeroEconomico || 'NUEVO',
       numeroEconomico: vehiculo?.no_economico || customNumeroEconomico || 'NUEVO',
@@ -479,6 +529,12 @@ export function WeighingPanel() {
 
       // 🔔 Notificar que se registró una entrada para actualizar lista de pendientes
       notifyEntradaRegistrada()
+
+      // Actualizar consumo mensual local
+      if (selectedEmpresa) {
+        const nuevoConsumo = await catalogCache.getConsumoMensualLocal(selectedEmpresa)
+        setConsumoMensual(nuevoConsumo)
+      }
 
       // 🔓 Desbloquear botón después del éxito
       setIsProcessingEntrada(false)
@@ -561,14 +617,19 @@ export function WeighingPanel() {
 
       // Usar caché para evitar queries repetitivas (20x más rápido)
       const { catalogCache } = await import('@/lib/catalogCache')
-      const [empresaResult, conceptoResult] = await Promise.all([
-        catalogCache.getEmpresa(registro.claveEmpresa),
+      const [empresaData, conceptoResult] = await Promise.all([
+        catalogCache.getEmpresaData(registro.claveEmpresa),
         catalogCache.getConcepto(registro.conceptoId || '')
       ])
 
-      empresaNombre = empresaResult
+      empresaNombre = empresaData.nombre
       conceptoClave = conceptoResult.clave
       conceptoNombre = conceptoResult.nombre
+
+      if (!empresaData.imprimeTickets) {
+        console.log('🚫 Impresión desactivada para esta empresa')
+        cancelarSalida()
+      } else {
 
         // Verificar si la impresión automática está habilitada
         const autoPrintEnabled = await container.printerService.isAutoPrintEnabled()
@@ -621,6 +682,8 @@ export function WeighingPanel() {
         setShowCompletedModal(true)
         cancelarSalida()
       }
+
+      } // cierre: if (empresaData.imprimeTickets)
 
         // Notificar que se registró una salida para actualizar lista de pendientes
         notifySalidaRegistrada()
@@ -841,6 +904,50 @@ export function WeighingPanel() {
         </Card>
       )}
 
+      {/* Límite mensual de empresa */}
+      {selectedEmpresa && empresaLimite && empresaLimite.habilitado && (
+        <Card className={`border ${
+          !empresaLimite.ilimitada && empresaLimite.limite_toneladas !== null && consumoMensual >= empresaLimite.limite_toneladas
+            ? 'bg-destructive/10 border-destructive/40'
+            : !empresaLimite.ilimitada && empresaLimite.limite_toneladas !== null && consumoMensual / empresaLimite.limite_toneladas >= 0.95
+            ? 'bg-orange-500/10 border-orange-500/40'
+            : !empresaLimite.ilimitada && empresaLimite.limite_toneladas !== null && consumoMensual / empresaLimite.limite_toneladas >= 0.8
+            ? 'bg-yellow-500/10 border-yellow-500/40'
+            : 'bg-green-500/10 border-green-500/30'
+        }`}>
+          <CardContent className="p-3">
+            {empresaLimite.ilimitada || empresaLimite.limite_toneladas === null ? (
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="w-2 h-2 rounded-full bg-green-500" />
+                <span>Sin límite mensual</span>
+              </div>
+            ) : (() => {
+              const porcentaje = Math.min((consumoMensual / empresaLimite.limite_toneladas!) * 100, 100)
+              const excedido = consumoMensual >= empresaLimite.limite_toneladas!
+              const colorBarra = excedido ? 'bg-destructive' : porcentaje >= 95 ? 'bg-orange-500' : porcentaje >= 80 ? 'bg-yellow-500' : 'bg-green-500'
+              return (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className={`font-medium ${excedido ? 'text-destructive' : 'text-foreground'}`}>
+                      {excedido ? '⛔ LÍMITE MENSUAL ALCANZADO' : '📊 Consumo mensual'}
+                    </span>
+                    <span className={`font-mono text-xs ${excedido ? 'text-destructive font-bold' : 'text-muted-foreground'}`}>
+                      {consumoMensual.toFixed(2)} t / {empresaLimite.limite_toneladas} t ({porcentaje.toFixed(1)}%)
+                    </span>
+                  </div>
+                  <div className="w-full bg-muted rounded-full h-2">
+                    <div
+                      className={`h-2 rounded-full transition-all duration-500 ${colorBarra}`}
+                      style={{ width: `${porcentaje}%` }}
+                    />
+                  </div>
+                </div>
+              )
+            })()}
+          </CardContent>
+        </Card>
+      )}
+
       {/* Form Section */}
       <Card className="bg-card border-border">
         <CardHeader className="pb-3">
@@ -998,16 +1105,23 @@ export function WeighingPanel() {
                 {isProcessingSalida ? 'Procesando...' : 'Registrar Salida e Imprimir'}
               </Button>
             </div>
-          ) : (
-            <Button
-              onClick={registrarEntrada}
-              className="w-full h-14 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-primary-foreground font-bold text-base shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-              disabled={!isScaleConnected || !selectedVehiculo || isProcessingEntrada}
-            >
-              <Scale className="w-5 h-5 mr-2" />
-              {isProcessingEntrada ? 'Procesando...' : 'Registrar Entrada'}
-            </Button>
-          )}
+          ) : (() => {
+            const limiteExcedido = !!(empresaLimite && empresaLimite.habilitado && !empresaLimite.ilimitada && empresaLimite.limite_toneladas !== null && consumoMensual >= empresaLimite.limite_toneladas)
+            return (
+              <Button
+                onClick={registrarEntrada}
+                className={`w-full h-14 font-bold text-base shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
+                  limiteExcedido
+                    ? 'bg-destructive hover:bg-destructive/90 text-white cursor-not-allowed'
+                    : 'bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-primary-foreground'
+                }`}
+                disabled={!isScaleConnected || !selectedVehiculo || isProcessingEntrada || limiteExcedido}
+              >
+                <Scale className="w-5 h-5 mr-2" />
+                {isProcessingEntrada ? 'Procesando...' : limiteExcedido ? 'LÍMITE MENSUAL ALCANZADO' : 'Registrar Entrada'}
+              </Button>
+            )
+          })()}
         </CardContent>
       </Card>
 

@@ -43,12 +43,8 @@ export class FolioSequence {
       return ResultFactory.fail(new Error('claveEmpresa debe ser un número positivo'))
     }
 
-    if (!props.prefijoEmpresa || props.prefijoEmpresa.length !== 4) {
-      return ResultFactory.fail(new Error('prefijoEmpresa debe tener exactamente 4 caracteres'))
-    }
-
-    if (!/^[A-Z]{4}$/.test(props.prefijoEmpresa)) {
-      return ResultFactory.fail(new Error('prefijoEmpresa debe contener solo letras mayúsculas'))
+    if (!props.prefijoEmpresa || !/^[A-Z]{2,20}(-[A-Z]{2,20})*$/.test(props.prefijoEmpresa)) {
+      return ResultFactory.fail(new Error('prefijoEmpresa debe contener solo letras mayúsculas y guiones (ej. MCUA o PALA-MCUA)'))
     }
 
     if (props.ultimoNumero < 0) {

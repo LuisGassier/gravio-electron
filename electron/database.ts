@@ -65,7 +65,8 @@ function createTables() {
       id TEXT PRIMARY KEY,
       empresa TEXT NOT NULL,
       clave_empresa INTEGER UNIQUE,
-      prefijo TEXT NOT NULL
+      prefijo TEXT NOT NULL,
+      imprime_tickets INTEGER NOT NULL DEFAULT 1
     )
   `)
 
@@ -210,6 +211,19 @@ function createTables() {
     )
   `)
 
+  // Tabla de límites mensuales por empresa (sincronizada desde Supabase)
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS empresa_limites (
+      id TEXT PRIMARY KEY,
+      clave_empresa INTEGER UNIQUE NOT NULL,
+      ilimitada INTEGER NOT NULL DEFAULT 1,
+      limite_toneladas REAL,
+      habilitado INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT,
+      updated_at TEXT
+    )
+  `)
+
   // Tabla de secuencias de folios (para generación offline)
   db.exec(`
     CREATE TABLE IF NOT EXISTS folio_sequences (
@@ -243,11 +257,39 @@ function createTables() {
     CREATE INDEX IF NOT EXISTS idx_empresa_clave ON empresa(clave_empresa);
     CREATE INDEX IF NOT EXISTS idx_conceptos_id ON conceptos(id);
     CREATE INDEX IF NOT EXISTS idx_folio_sequences_empresa ON folio_sequences(clave_empresa);
+    CREATE INDEX IF NOT EXISTS idx_empresa_limites_clave ON empresa_limites(clave_empresa);
   `)
 
   // Rehabilitar foreign keys (pero sin constraints estrictos para offline-first)
   // Las FKs son opcionales ya que en offline podemos tener datos sin referencias
   db.pragma('foreign_keys = OFF')
+
+  // Migraciones: agregar columnas nuevas si no existen
+  const empresaCols = db.pragma('table_info(empresa)') as { name: string }[]
+  if (!empresaCols.some(c => c.name === 'imprime_tickets')) {
+    db.exec('ALTER TABLE empresa ADD COLUMN imprime_tickets INTEGER NOT NULL DEFAULT 1')
+    console.log('✅ Migración: columna imprime_tickets agregada a empresa')
+  }
+
+  // Migración: crear tabla empresa_limites si no existe (para instalaciones previas)
+  const empresaLimitesExists = db.prepare(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='empresa_limites'"
+  ).get()
+  if (!empresaLimitesExists) {
+    db.exec(`
+      CREATE TABLE empresa_limites (
+        id TEXT PRIMARY KEY,
+        clave_empresa INTEGER UNIQUE NOT NULL,
+        ilimitada INTEGER NOT NULL DEFAULT 1,
+        limite_toneladas REAL,
+        habilitado INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT,
+        updated_at TEXT
+      )
+    `)
+    db.exec('CREATE INDEX IF NOT EXISTS idx_empresa_limites_clave ON empresa_limites(clave_empresa)')
+    console.log('✅ Migración: tabla empresa_limites creada')
+  }
 
   console.log('✅ Tablas de base de datos creadas (estructura compatible con Supabase)')
   console.log('⚠️  Foreign keys deshabilitadas para operación offline-first')

@@ -20,6 +20,7 @@ export class SupabaseEmpresaRepository implements IEmpresaRepository {
         empresa: empresa.empresa,
         clave_empresa: empresa.claveEmpresa,
         prefijo: empresa.prefijo,
+        imprime_tickets: empresa.imprimeTickets,
       });
 
       if (error) {
@@ -176,6 +177,7 @@ export class SupabaseEmpresaRepository implements IEmpresaRepository {
       empresa: row.empresa,
       claveEmpresa: row.clave_empresa,
       prefijo: row.prefijo,
+      imprimeTickets: row.imprime_tickets !== false,
     });
   }
 }

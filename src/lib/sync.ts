@@ -337,9 +337,9 @@ async function downloadCacheData() {
       } else if (empresas && empresas.length > 0) {
         for (const empresa of empresas) {
           await window.electron.db.query(
-            `INSERT OR REPLACE INTO empresa (id, empresa, clave_empresa, prefijo)
-             VALUES (?, ?, ?, ?)`,
-            [empresa.id, empresa.empresa, empresa.clave_empresa, empresa.prefijo]
+            `INSERT OR REPLACE INTO empresa (id, empresa, clave_empresa, prefijo, imprime_tickets)
+             VALUES (?, ?, ?, ?, ?)`,
+            [empresa.id, empresa.empresa, empresa.clave_empresa, empresa.prefijo, empresa.imprime_tickets !== false ? 1 : 0]
           )
         }
         console.log(`✅ Descargadas ${empresas.length} empresas`)
@@ -507,6 +507,31 @@ async function downloadCacheData() {
       // No interrumpir el flujo por este error
     }
     
+    // Descargar empresa_limites (siempre, tabla pequeña y crítica)
+    try {
+      const { data: empresaLimites, error: elError } = await supabase
+        .from('empresa_limites')
+        .select('*')
+        .limit(500)
+
+      if (elError) {
+        if (elError.code !== '42P01' && !elError.message.includes('does not exist')) {
+          console.error('❌ Error al descargar empresa_limites:', elError)
+        }
+      } else if (empresaLimites && empresaLimites.length > 0) {
+        for (const el of empresaLimites) {
+          await window.electron.db.query(
+            `INSERT OR REPLACE INTO empresa_limites (id, clave_empresa, ilimitada, limite_toneladas, habilitado, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            [el.id, el.clave_empresa, el.ilimitada ? 1 : 0, el.limite_toneladas ?? null, el.habilitado ? 1 : 0, el.created_at, el.updated_at]
+          )
+        }
+        console.log(`✅ Descargados ${empresaLimites.length} límites de empresa`)
+      }
+    } catch (error) {
+      console.error('❌ Error al sincronizar empresa_limites (continuando):', error)
+    }
+
     // Descargar usuarios (tabla 'usuarios' en Supabase)
     const { data: users, error: usersError } = await supabase
       .from('usuarios')
@@ -705,6 +730,45 @@ export async function initSync() {
     console.log(`📦 Caché precargado: ${cacheStats.empresas} empresas, ${cacheStats.conceptos} conceptos (${cacheStats.size})`)
   } catch (error) {
     console.warn('⚠️ Error al precargar caché:', error)
+  }
+
+  // 📡 Realtime: suscribirse a cambios en empresa_limites
+  if (supabase && syncStatus.isAuthenticated) {
+    supabase
+      .channel('empresa_limites_changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'empresa_limites' }, async (payload: { eventType: string; new: Record<string, unknown> | null; old: Record<string, unknown> | null }) => {
+        try {
+          const { catalogCache, invalidateEmpresaLimiteAndNotify } = await import('./catalogCache')
+          const record = (payload.new ?? payload.old) as any
+          if (!record) return
+
+          const claveEmpresa: number = record.clave_empresa
+
+          if (payload.eventType === 'DELETE') {
+            // Eliminar localmente
+            await window.electron.db.query(
+              'DELETE FROM empresa_limites WHERE clave_empresa = ?',
+              [claveEmpresa]
+            )
+          } else {
+            // INSERT o UPDATE: actualizar SQLite local
+            await window.electron.db.query(
+              `INSERT OR REPLACE INTO empresa_limites (id, clave_empresa, ilimitada, limite_toneladas, habilitado, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?)`,
+              [record.id, claveEmpresa, record.ilimitada ? 1 : 0, record.limite_toneladas ?? null, record.habilitado ? 1 : 0, record.created_at, record.updated_at]
+            )
+          }
+
+          // Invalidar caché y notificar a la UI
+          catalogCache.invalidateEmpresaLimite(claveEmpresa)
+          invalidateEmpresaLimiteAndNotify(claveEmpresa)
+          console.log(`📡 Realtime: empresa_limites actualizado para empresa ${claveEmpresa}`)
+        } catch (err) {
+          console.error('❌ Error procesando cambio Realtime de empresa_limites:', err)
+        }
+      })
+      .subscribe()
+    console.log('📡 Suscripción Realtime a empresa_limites activada')
   }
 
   // Iniciar sincronización automática SOLO si está habilitada

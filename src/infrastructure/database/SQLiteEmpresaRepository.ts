@@ -15,10 +15,10 @@ export class SQLiteEmpresaRepository implements IEmpresaRepository {
       }
 
       await window.electron.db.run(
-        `INSERT OR REPLACE INTO empresa 
-         (id, empresa, clave_empresa, prefijo) 
-         VALUES (?, ?, ?, ?)`,
-        [empresa.id, empresa.empresa, empresa.claveEmpresa, empresa.prefijo]
+        `INSERT OR REPLACE INTO empresa
+         (id, empresa, clave_empresa, prefijo, imprime_tickets)
+         VALUES (?, ?, ?, ?, ?)`,
+        [empresa.id, empresa.empresa, empresa.claveEmpresa, empresa.prefijo, empresa.imprimeTickets ? 1 : 0]
       );
 
       return ResultFactory.ok(empresa);
@@ -139,6 +139,7 @@ export class SQLiteEmpresaRepository implements IEmpresaRepository {
       empresa: row.empresa,
       claveEmpresa: row.clave_empresa,
       prefijo: row.prefijo,
+      imprimeTickets: row.imprime_tickets !== 0,
     });
   }
 }

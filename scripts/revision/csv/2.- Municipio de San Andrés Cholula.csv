@@ -1,0 +1,179 @@
+Folio,Camión (No. económ.),Operador,Ruta,Estancia (min),Fecha entrada,Hora entrada,Peso bruto,Peso camion,Peso RSU (t)
+MSAC-0002342,6,Chantes Formacio José Gerardo,San Andrés Cholula,12,1/6/2026,9:24:32,20840,11470,9.37
+MSAC-0002343,617,Jorge Luis López Daniel,San Andrés Cholula,11,1/6/2026,9:41:22,17650,10200,7.45
+MSAC-0002344,SR30311,Antelmo Cuautle Patle,San Andrés Cholula,9,1/6/2026,9:55:28,14680,10110,4.57
+MSAC-0002345,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,9,1/6/2026,9:59:02,21580,13820,7.76
+MSAC-0002346,6,Alberto Valencia Salazar,San Andrés Cholula,15,1/6/2026,10:00:17,18550,11380,7.17
+MSAC-0002347,4,Soto Cuautle Rafael,San Andrés Cholula,21,1/6/2026,18:02:46,21890,10280,11.61
+MSAC-0002348,5,García Martínez Luis Ángel,San Andrés Cholula,27,1/6/2026,18:05:37,21230,10130,11.10
+MSAC-0002349,4,Román Garita Dagoberto,San Andrés Cholula,27,1/6/2026,18:06:06,25330,13920,11.41
+MSAC-0002350,608,Chantes Formacio José Gerardo,San Andrés Cholula,28,1/6/2026,18:06:49,19730,11380,8.35
+MSAC-0002351,614,Pérez Cuautle Rogelio,San Andrés Cholula,37,1/6/2026,18:07:50,20220,11271,8.95
+MSAC-0002352,2,Coyopol Tentle Salvador,San Andrés Cholula,37,1/6/2026,18:09:32,19220,10961,8.26
+MSAC-0002353,601,Solis Ramírez Felipe,San Andrés Cholula,42,1/6/2026,18:14:08,24490,13711,10.78
+MSAC-0002354,1,José Guadalupe Formacio Sánchez,San Andrés Cholula,54,1/6/2026,18:18:51,19110,10101,9.01
+MSAC-0002355,613,Huerta Santiago Agustín,San Andrés Cholula,49,1/6/2026,18:26:50,19900,10981,8.92
+MSAC-0002356,5,Tomé Rodríguez Felipe De Jesús,San Andrés Cholula,55,1/6/2026,18:41:18,25421,13791,11.63
+MSAC-0002357,602,José Antonio Torres Formacio,San Andrés Cholula,41,1/6/2026,18:59:04,24481,13661,10.82
+MSAC-0002358,617,Jorge Luis López Daniel,San Andrés Cholula,26,1/6/2026,19:23:19,19731,10181,9.55
+MSAC-0002359,SR30311-06,Antelmo Cuautle Patle,San Andrés Cholula,22,1/6/2026,19:44:21,20031,10801,9.23
+MSAC-0002360,6,Alberto Valencia Salazar,San Andrés Cholula,19,2/6/2026,8:49:35,19990,11360,8.63
+MSAC-0002361,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,16,2/6/2026,9:20:50,26280,13670,12.61
+MSAC-0002362,613,Huerta Santiago Agustín,San Andrés Cholula,19,2/6/2026,9:43:17,14830,10980,3.85
+MSAC-0002363,3,Coyopol Tentle Salvador,San Andrés Cholula,15,2/6/2026,18:00:13,19610,10420,9.19
+MSAC-0002364,5,García Martínez Luis Ángel,San Andrés Cholula,15,2/6/2026,18:01:06,20150,10010,10.14
+MSAC-0002365,609,Luis Fernando Cuahuai Hernández,San Andrés Cholula,15,2/6/2026,18:02:19,16970,11230,5.74
+MSAC-0002366,4,Soto Cuautle Rafael,San Andrés Cholula,15,2/6/2026,18:02:46,20860,10080,10.78
+MSAC-0002367,604,Román Garita Dagoberto,San Andrés Cholula,15,2/6/2026,18:03:24,23980,13780,10.20
+MSAC-0002368,614,Pérez Cuautle Rogelio,San Andrés Cholula,29,2/6/2026,18:11:13,20390,11320,9.07
+MSAC-0002369,613,Huerta Santiago Agustín,San Andrés Cholula,26,2/6/2026,18:12:15,19270,11010,8.26
+MSAC-0002370,5,Tomé Rodríguez Felipe De Jesús,San Andrés Cholula,33,2/6/2026,18:13:32,24640,13920,10.72
+MSAC-0002371,601,Solis Ramírez Felipe,San Andrés Cholula,34,2/6/2026,18:13:57,25640,13570,12.07
+MSAC-0002372,608,Alberto Valencia Salazar,San Andrés Cholula,32,2/6/2026,18:22:06,20290,11280,9.01
+MSAC-0002373,1,José Guadalupe Formacio Sánchez,San Andrés Cholula,33,2/6/2026,18:23:15,19090,10120,8.97
+MSAC-0002374,617,Jorge Luis López Daniel,San Andrés Cholula,34,2/6/2026,18:24:32,18880,10240,8.64
+MSAC-0002377,6,Alberto Valencia Salazar,San Andrés Cholula,12,3/6/2026,8:35:08,16330,11250,5.08
+MSAC-0002378,4,Soto Cuautle Rafael,San Andrés Cholula,14,3/6/2026,8:49:44,17880,10010,7.87
+MSAC-0002379,617,Jorge Luis López Daniel,San Andrés Cholula,16,3/6/2026,9:05:49,14000,10300,3.70
+MSAC-0002380,3,Coyopol Tentle Salvador,San Andrés Cholula,17,3/6/2026,9:26:14,17640,10200,7.44
+MSAC-0002381,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,19,3/6/2026,9:29:24,23810,13660,10.15
+MSAC-0002382,616,Antelmo Cuautle Patle,San Andrés Cholula,25,3/6/2026,9:47:44,18940,10140,8.80
+MSAC-0002383,608,Chantes Formacio José Gerardo,San Andrés Cholula,10,3/6/2026,18:01:27,18550,11280,7.27
+MSAC-0002384,604,Román Garita Dagoberto,San Andrés Cholula,15,3/6/2026,18:03:33,23900,13790,10.11
+MSAC-0002385,613,Alberto Valencia Salazar,San Andrés Cholula,17,3/6/2026,18:06:19,18630,10990,7.64
+MSAC-0002386,1,José Guadalupe Formacio Sánchez,San Andrés Cholula,23,3/6/2026,18:13:20,18330,10140,8.19
+MSAC-0002387,4,Soto Cuautle Rafael,San Andrés Cholula,19,3/6/2026,18:21:28,19450,10020,9.43
+MSAC-0002396,609,Alberto Valencia Salazar,San Andrés Cholula,15,4/6/2026,8:10:48,17940,11260,6.68
+MSAC-0002397,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,21,4/6/2026,10:09:37,21680,13650,8.03
+MSAC-0002398,3,Coyopol Tentle Salvador,San Andrés Cholula,21,4/6/2026,18:03:34,17180,10140,7.04
+MSAC-0002399,613,Huerta Santiago Agustín,San Andrés Cholula,30,4/6/2026,18:07:30,19590,11030,8.56
+MSAC-0002402,5,García Martínez Luis Ángel,San Andrés Cholula,12,4/6/2026,19:24:37,18440,9980,8.46
+MSAC-0002403,608,Chantes Formacio José Gerardo,San Andrés Cholula,11,5/6/2026,8:40:11,18660,11410,7.25
+MSAC-0002404,01,José Guadalupe Formacio Sánchez,San Andrés Cholula,9,5/6/2026,8:41:08,17960,10120,7.84
+MSAC-0002405,04,Soto Cuautle Rafael,San Andrés Cholula,15,5/6/2026,9:01:20,20810,10000,10.81
+MSAC-0002406,5,Tomé Rodríguez Felipe De Jesús,San Andrés Cholula,13,5/6/2026,9:10:05,24640,13730,10.91
+MSAC-0002407,609,Naranjo Rodríguez Gabriel,San Andrés Cholula,13,5/6/2026,9:12:07,18210,11310,6.90
+MSAC-0002408,617,Jorge Luis López Daniel,San Andrés Cholula,20,5/6/2026,9:38:15,17000,10200,6.80
+MSAC-0002409,616,Antelmo Cuautle Patle,San Andrés Cholula,13,5/6/2026,9:48:50,19090,10140,8.95
+MSAC-0002410,601,Solis Ramírez Felipe,San Andrés Cholula,14,5/6/2026,18:00:19,22540,13560,8.98
+MSAC-0002411,SR30311,Román Garita Dagoberto,San Andrés Cholula,16,5/6/2026,18:01:40,20920,10080,10.84
+MSAC-0002422,R,Chantes Formacio José Gerardo,San Andrés Cholula,15,6/6/2026,9:41:36,20580,11490,9.09
+MSAC-0002423,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,15,6/6/2026,9:43:28,25120,13500,11.62
+MSAC-0002424,1,José Guadalupe Formacio Sánchez,San Andrés Cholula,14,6/6/2026,18:00:55,19870,10100,9.77
+MSAC-0002425,608,Chantes Formacio José Gerardo,San Andrés Cholula,2336,6/6/2026,18:01:26,19600,11330,8.27
+MSAC-0002426,SR30311,Román Garita Dagoberto,San Andrés Cholula,14,6/6/2026,18:02:37,19610,10060,9.55
+MSAC-0002427,6,Alberto Valencia Salazar,San Andrés Cholula,17,6/6/2026,18:05:02,19990,11170,8.82
+MSAC-0002428,616,Antelmo Cuautle Patle,San Andrés Cholula,13,6/6/2026,18:05:37,19560,10170,9.39
+MSAC-0002429,617,José Antonio Torres Formacio,San Andrés Cholula,18,6/6/2026,18:06:46,16930,10210,6.72
+MSAC-0002432,5,Tomé Rodríguez Felipe De Jesús,San Andrés Cholula,25,6/6/2026,18:11:58,24380,13600,10.78
+MSAC-0002433,601,Solis Ramírez Felipe,San Andrés Cholula,32,6/6/2026,18:12:25,23530,13460,10.07
+MSAC-0002434,614,Pérez Cuautle Rogelio,San Andrés Cholula,24,6/6/2026,18:31:41,17520,11130,6.39
+MSAC-0002435,609,Chantes Formacio José Gerardo,San Andrés Cholula,20,6/6/2026,18:32:46,19430,11230,8.20
+MSAC-0002436,613,García Martínez Sergio Alberto,San Andrés Cholula,21,6/6/2026,18:38:26,20460,10910,9.55
+MSAC-0002437,4,Soto Cuautle Rafael,San Andrés Cholula,22,6/6/2026,18:41:23,20410,10040,10.37
+MSAC-0002439,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,14,8/6/2026,9:53:24,22110,13590,8.52
+MSAC-0002440,609,Alberto Valencia Salazar,San Andrés Cholula,28,8/6/2026,9:59:21,20780,11340,9.44
+MSAC-0002441,616,Antelmo Cuautle Patle,San Andrés Cholula,20,8/6/2026,10:03:22,17000,10320,6.68
+MSAC-0002442,608,Chantes Formacio José Gerardo,San Andrés Cholula,11,8/6/2026,17:59:11,20610,11430,9.18
+MSAC-0002443,SR30311-06,García Martínez Sergio Alberto,San Andrés Cholula,27,8/6/2026,18:03:09,20880,10050,10.83
+MSAC-0002444,613,Huerta Santiago Agustín,San Andrés Cholula,35,8/6/2026,18:03:33,20070,11100,8.97
+MSAC-0002445,614,Pérez Cuautle Rogelio,San Andrés Cholula,42,8/6/2026,18:03:59,21480,11340,10.14
+MSAC-0002446,609,Román Garita Dagoberto,San Andrés Cholula,34,8/6/2026,18:05:33,18500,11460,7.04
+MSAC-0002447,6,Alberto Valencia Salazar,San Andrés Cholula,37,8/6/2026,18:06:28,19680,11310,8.37
+MSAC-0002449,1,José Guadalupe Formacio Sánchez,San Andrés Cholula,54,8/6/2026,18:09:42,17730,10280,7.45
+MSAC-0002450,601,Solis Ramírez Felipe,San Andrés Cholula,54,8/6/2026,18:13:48,25420,13530,11.89
+MSAC-0002451,4,Soto Cuautle Rafael,San Andrés Cholula,54,8/6/2026,18:14:13,22320,10080,12.24
+MSAC-0002452,602,García Martínez Julio César,San Andrés Cholula,57,8/6/2026,18:14:40,24790,13700,11.09
+MSAC-0002453,3,Coyopol Tentle Salvador,San Andrés Cholula,65,8/6/2026,18:55:15,19750,10040,9.71
+MSAC-0002454,616,Antelmo Cuautle Patle,San Andrés Cholula,55,8/6/2026,18:56:54,20810,10380,10.43
+MSAC-0002455,5,García Martínez Luis Ángel,San Andrés Cholula,57,8/6/2026,19:10:45,21110,10150,10.96
+MSAC-0002456,4,Soto Cuautle Rafael,San Andrés Cholula,17,9/6/2026,9:12:05,17950,10090,7.86
+MSAC-0002457,3,Coyopol Tentle Salvador,San Andrés Cholula,17,9/6/2026,9:25:07,17900,10060,7.84
+MSAC-0002458,604,Román Garita Dagoberto,San Andrés Cholula,18,9/6/2026,9:25:47,19200,13820,5.38
+MSAC-0002459,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,24,9/6/2026,9:32:43,24740,13760,10.98
+MSAC-0002460,5,García Martínez Luis Ángel,San Andrés Cholula,19,9/6/2026,17:51:38,19830,10180,9.65
+MSAC-0002461,6,Chantes Formacio José Gerardo,San Andrés Cholula,19,9/6/2026,17:53:27,17730,11200,6.53
+MSAC-0002462,609,Naranjo Rodríguez Gabriel,San Andrés Cholula,14,9/6/2026,18:00:38,19570,11310,8.26
+MSAC-0002463,1,José Guadalupe Formacio Sánchez,San Andrés Cholula,26,9/6/2026,18:01:22,20240,10200,10.04
+MSAC-0002464,SR30311-006,Tomé Rodríguez Felipe De Jesús,San Andrés Cholula,26,9/6/2026,18:01:58,19330,10110,9.22
+MSAC-0002474,608,Chantes Formacio José Gerardo,San Andrés Cholula,63,10/6/2026,9:53:07,21190,11370,9.82
+MSAC-0002475,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,65,10/6/2026,9:53:32,23690,13690,10.00
+MSAC-0002476,601,Solis Ramírez Felipe,San Andrés Cholula,15,10/6/2026,17:59:19,20850,13400,7.45
+MSAC-0002477,604,Román Garita Dagoberto,San Andrés Cholula,16,10/6/2026,17:59:46,22980,13700,9.28
+MSAC-0002478,7,José Guadalupe Formacio Sánchez,San Andrés Cholula,16,10/6/2026,18:00:52,19090,11450,7.64
+MSAC-0002479,616,Antelmo Cuautle Patle,San Andrés Cholula,30,10/6/2026,18:04:13,19700,10180,9.52
+MSAC-0002480,608,Chantes Formacio José Gerardo,San Andrés Cholula,30,10/6/2026,18:04:41,17730,11380,6.35
+MSAC-0002482,614,Pérez Cuautle Rogelio,San Andrés Cholula,41,10/6/2026,18:07:24,20540,11120,9.42
+MSAC-0002483,4,Soto Cuautle Rafael,San Andrés Cholula,39,10/6/2026,18:09:04,19620,10040,9.58
+MSAC-0002484,SR30311,Tomé Rodríguez Felipe De Jesús,San Andrés Cholula,43,10/6/2026,18:09:34,19040,10130,8.91
+MSAC-0002485,613,Huerta Santiago Agustín,San Andrés Cholula,42,10/6/2026,18:09:55,18510,11040,7.47
+MSAC-0002486,3,Coyopol Tentle Salvador,San Andrés Cholula,12,10/6/2026,19:06:20,18490,10000,8.49
+MSAC-0002487,602,García Martínez Julio César,San Andrés Cholula,10,10/6/2026,19:09:49,21950,13580,8.37
+MSAC-0002489,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,16,11/6/2026,9:52:28,20260,13640,6.62
+MSAC-0002490,604,Román Garita Dagoberto,San Andrés Cholula,17,11/6/2026,17:53:06,19550,13880,5.67
+MSAC-0002491,609,José Guadalupe Formacio Sánchez,San Andrés Cholula,19,11/6/2026,17:53:52,18590,11460,7.13
+MSAC-0002492,601,Solis Ramírez Felipe,San Andrés Cholula,24,11/6/2026,17:55:12,21640,13660,7.98
+MSAC-0002493,613,Huerta Santiago Agustín,San Andrés Cholula,27,11/6/2026,18:06:13,19340,11100,8.24
+MSAC-0002494,SR30311,Tomé Rodríguez Felipe De Jesús,San Andrés Cholula,27,11/6/2026,18:07:13,18060,10050,8.01
+MSAC-0002500,608,Chantes Formacio José Gerardo,San Andrés Cholula,11,12/6/2026,8:30:43,20010,11470,8.54
+MSAC-0002501,6,Alberto Valencia Salazar,San Andrés Cholula,15,12/6/2026,9:05:53,18930,11410,7.52
+MSAC-0002502,617,Jorge Luis López Daniel,San Andrés Cholula,15,12/6/2026,9:10:20,18850,10350,8.50
+MSAC-0002503,614,Pérez Cuautle Rogelio,San Andrés Cholula,23,12/6/2026,9:18:59,18430,11140,7.29
+MSAC-0002504,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,14,12/6/2026,9:57:32,24040,13830,10.21
+MSAC-0002505,604,Román Garita Dagoberto,San Andrés Cholula,17,12/6/2026,18:02:15,24390,13910,10.48
+MSAC-0002506,601,Solis Ramírez Felipe,San Andrés Cholula,21,12/6/2026,18:03:34,23120,13530,9.59
+MSAC-0002507,609,José Guadalupe Formacio Sánchez,San Andrés Cholula,19,12/6/2026,18:04:03,20020,11500,8.52
+MSAC-0002510,617,Jorge Luis López Daniel,San Andrés Cholula,32,12/6/2026,18:08:27,17850,10390,7.46
+MSAC-0002517,3,Alberto Valencia Salazar,San Andrés Cholula,13,13/6/2026,9:21:23,15730,10320,5.41
+MSAC-0002518,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,15,13/6/2026,9:43:37,23240,13730,9.51
+MSAC-0002519,608,Chantes Formacio José Gerardo,San Andrés Cholula,17,13/6/2026,9:52:19,20730,11350,9.38
+MSAC-0002520,609,José Guadalupe Formacio Sánchez,San Andrés Cholula,11,13/6/2026,18:00:20,20270,11390,8.88
+MSAC-0002521,5,García Martínez Luis Ángel,San Andrés Cholula,17,13/6/2026,18:01:10,18160,10040,8.12
+MSAC-0002522,7,Coyopol Tentle Salvador,San Andrés Cholula,17,13/6/2026,18:01:35,20310,11330,8.98
+MSAC-0002523,604,José Antonio Torres Formacio,San Andrés Cholula,35,13/6/2026,18:05:53,22310,13640,8.67
+MSAC-0002524,616,Antelmo Cuautle Patle,San Andrés Cholula,44,13/6/2026,18:06:15,20110,10260,9.85
+MSAC-0002525,608,Chantes Formacio José Gerardo,San Andrés Cholula,37,13/6/2026,18:06:43,19850,11370,8.48
+MSAC-0002526,601,Solis Ramírez Felipe,San Andrés Cholula,39,13/6/2026,18:07:09,22920,13420,9.50
+MSAC-0002527,4,Soto Cuautle Rafael,San Andrés Cholula,44,13/6/2026,18:08:09,21070,10030,11.04
+MSAC-0002528,613,Huerta Santiago Agustín,San Andrés Cholula,50,13/6/2026,18:08:49,20410,11000,9.41
+MSAC-0002529,SR30311,Tomé Rodríguez Felipe De Jesús,San Andrés Cholula,51,13/6/2026,18:09:18,19440,9990,9.45
+MSAC-0002530,614,Pérez Cuautle Rogelio,San Andrés Cholula,55,13/6/2026,18:09:41,20470,11120,9.35
+MSAC-0002532,609,José Guadalupe Formacio Sánchez,San Andrés Cholula,28,15/6/2026,9:14:21,21440,11510,9.93
+MSAC-0002533,6,Alberto Valencia Salazar,San Andrés Cholula,21,15/6/2026,9:48:25,19060,11450,7.61
+MSAC-0002534,617,Jorge Luis López Daniel,San Andrés Cholula,32,15/6/2026,9:51:27,18450,10430,8.02
+MSAC-0002535,616,Antelmo Cuautle Patle,San Andrés Cholula,26,15/6/2026,9:54:21,15710,10210,5.50
+MSAC-0002536,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,30,15/6/2026,10:08:49,23540,13820,9.72
+MSAC-0002537,3,Nuevo ( LUIS FERNANDO CUAHUEY),San Andrés Cholula,24,15/6/2026,18:06:25,19860,10130,9.73
+MSAC-0002538,604,Román Garita Dagoberto,San Andrés Cholula,22,15/6/2026,18:06:54,25240,13730,11.51
+MSAC-0002539,SR30311,Naranjo Rodríguez Gabriel,San Andrés Cholula,24,15/6/2026,18:07:33,19270,9980,9.29
+MSAC-0002540,4,Chantes Formacio José Gerardo,San Andrés Cholula,26,15/6/2026,18:08:35,22480,10080,12.40
+MSAC-0002541,613,Huerta Santiago Agustín,San Andrés Cholula,27,15/6/2026,18:09:16,19770,11030,8.74
+MSAC-0002552,608,García Martínez Luis Ángel,San Andrés Cholula,14,16/6/2026,8:35:45,16470,11270,5.20
+MSAC-0002553,7,Coyopol Tentle Salvador,San Andrés Cholula,13,16/6/2026,8:51:57,19900,11390,8.51
+MSAC-0002554,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,24,16/6/2026,9:07:43,24560,13760,10.80
+MSAC-0002555,604,Román Garita Dagoberto,San Andrés Cholula,18,16/6/2026,18:01:35,24250,13760,10.49
+MSAC-0002556,614,Pérez Cuautle Rogelio,San Andrés Cholula,25,16/6/2026,18:04:41,20000,11180,8.82
+MSAC-0002557,616,Antelmo Cuautle Patle,San Andrés Cholula,23,16/6/2026,18:05:39,20040,10310,9.73
+MSAC-0002558,608,García Martínez Luis Ángel,San Andrés Cholula,21,16/6/2026,18:06:40,16660,11270,5.39
+MSAC-0002559,5,Chantes Formacio José Gerardo,San Andrés Cholula,23,16/6/2026,18:07:10,19360,10020,9.34
+MSAC-0002560,3,Nuevo (LUIS FERNANDO),San Andrés Cholula,23,16/6/2026,18:08:53,18440,9920,8.52
+MSAC-0002569,610,Nuevo (LUIS FERNANDO),San Andrés Cholula,14,17/6/2026,9:13:32,18720,11110,7.61
+MSAC-0002570,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,19,17/6/2026,9:41:07,24960,13550,11.41
+MSAC-0002571,7,Coyopol Tentle Salvador,San Andrés Cholula,19,17/6/2026,9:52:33,18540,11530,7.01
+MSAC-0002572,SR30311,Román Garita Dagoberto,San Andrés Cholula,12,17/6/2026,18:05:09,19860,10020,9.84
+MSAC-0002573,1,Jorge Luis López Daniel,San Andrés Cholula,19,17/6/2026,18:06:20,18670,10110,8.56
+MSAC-0002574,4,Soto Cuautle Rafael,San Andrés Cholula,18,17/6/2026,18:07:41,21400,10010,11.39
+MSAC-0002575,616,Antelmo Cuautle Patle,San Andrés Cholula,20,17/6/2026,18:08:10,20780,10280,10.50
+MSAC-0002576,601,Solis Ramírez Felipe,San Andrés Cholula,19,17/6/2026,18:08:41,22050,13510,8.54
+MSAC-0002584,7,Coyopol Tentle Salvador,San Andrés Cholula,12,18/6/2026,9:03:48,20200,11430,8.77
+MSAC-0002585,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,9,18/6/2026,9:59:15,21470,13690,7.78
+MSAC-0002586,7,Coyopol Tentle Salvador,San Andrés Cholula,31,19/6/2026,9:23:55,19990,11440,8.55
+MSAC-0002587,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,23,19/6/2026,9:25:27,21040,13670,7.37
+MSAC-0002589,609,José Guadalupe Formacio Sánchez,San Andrés Cholula,16,19/6/2026,9:43:35,18620,11470,7.15
+MSAC-0002591,7,Coyopol Tentle Salvador,San Andrés Cholula,13,20/6/2026,9:35:05,20470,11380,9.09
+MSAC-0002592,5,García Martínez Luis Ángel,San Andrés Cholula,16,22/6/2026,9:19:59,17670,10260,7.41
+MSAC-0002593,603,Naranjo Rodríguez Gabriel,San Andrés Cholula,19,22/6/2026,9:38:01,24760,13650,11.11
+MSAC-0002595,609,José Guadalupe Formacio Sánchez,San Andrés Cholula,10,22/6/2026,9:48:57,14640,11380,3.26
+MSAC-0002598,7,José Antonio Torres Formacio,San Andrés Cholula,17,24/6/2026,8:03:45,20240,11470,8.77
+MSAC-0002599,4,Soto Cuautle Rafael,San Andrés Cholula,20,24/6/2026,8:04:28,20900,9970,10.90
+MSAC-0002600,608,Chantes Formacio José Gerardo,San Andrés Cholula,13,24/6/2026,8:28:21,19030,11470,7.56

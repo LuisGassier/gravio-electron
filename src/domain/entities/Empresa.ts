@@ -6,6 +6,7 @@ export interface EmpresaProps {
   empresa: string;
   claveEmpresa: number;
   prefijo: string;
+  imprimeTickets?: boolean;
 }
 
 export class Empresa {
@@ -13,35 +14,35 @@ export class Empresa {
   readonly empresa: string;
   readonly claveEmpresa: number;
   readonly prefijo: string;
+  readonly imprimeTickets: boolean;
 
   private constructor(
     id: string | undefined,
     empresa: string,
     claveEmpresa: number,
-    prefijo: string
+    prefijo: string,
+    imprimeTickets: boolean
   ) {
     this.id = id;
     this.empresa = empresa;
     this.claveEmpresa = claveEmpresa;
     this.prefijo = prefijo;
+    this.imprimeTickets = imprimeTickets;
   }
 
   static create(props: EmpresaProps): Result<Empresa> {
-    // Validar nombre de empresa
     if (!props.empresa || props.empresa.trim().length === 0) {
       return ResultFactory.fail(new Error('El nombre de la empresa es requerido'));
     }
 
-    // Validar clave empresa
     if (!props.claveEmpresa || props.claveEmpresa <= 0) {
       return ResultFactory.fail(new Error('La clave de empresa debe ser mayor a 0'));
     }
 
-    // Validar prefijo (4 letras mayúsculas)
-    const prefijoRegex = /^[A-Z]{4}$/;
+    const prefijoRegex = /^[A-Z]{2,20}(-[A-Z]{2,20})*$/;
     if (!props.prefijo || !prefijoRegex.test(props.prefijo)) {
       return ResultFactory.fail(
-        new Error('El prefijo debe ser exactamente 4 letras mayúsculas')
+        new Error('El prefijo debe contener solo letras mayúsculas y guiones (ej. MCUA o PALA-MCUA)')
       );
     }
 
@@ -50,7 +51,8 @@ export class Empresa {
         props.id,
         props.empresa.trim(),
         props.claveEmpresa,
-        props.prefijo.toUpperCase()
+        props.prefijo.toUpperCase(),
+        props.imprimeTickets ?? true
       )
     );
   }
@@ -61,6 +63,7 @@ export class Empresa {
       empresa: this.empresa,
       claveEmpresa: this.claveEmpresa,
       prefijo: this.prefijo,
+      imprimeTickets: this.imprimeTickets,
     };
   }
 }

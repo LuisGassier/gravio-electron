@@ -355,6 +355,7 @@ export default defineConfig([
 ```
 npm run build:electron
 ```
+https://github.com/LuisGassier/gravio-electron/blob/main/dist-builder
 ```
 subir release a GitHub con tag `vX.Y.Z`
 subir .exe a assets del release y latest.yml

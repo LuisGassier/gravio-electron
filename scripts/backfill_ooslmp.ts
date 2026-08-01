@@ -79,8 +79,15 @@ if (TARGET_TOTAL_KG <= 0) {
 // Example for Feb 2026:
 //   Local 2026-02-01 00:00:00 -> UTC 2026-02-01T06:00:00Z
 //   Local 2026-02-28 23:59:59 -> UTC 2026-03-01T05:59:59Z
-const START_DATE = new Date(Date.UTC(YEAR, MONTH - 1, 1, 6, 0, 0))
-const END_DATE = new Date(Date.UTC(YEAR, MONTH, 1, 5, 59, 59))
+// Allow partial-month generation via DAY_START / DAY_END (both inclusive)
+const DAY_START = parseInt(process.env.DAY_START || '1', 10)
+const defaultDayEnd = new Date(YEAR, MONTH, 0).getDate()
+const DAY_END = parseInt(process.env.DAY_END || String(defaultDayEnd), 10)
+
+// Compute START_DATE/END_DATE in UTC (local midnight -> UTC +6h semantics preserved)
+const START_DATE = new Date(Date.UTC(YEAR, MONTH - 1, Math.max(1, Math.min(31, DAY_START)), 6, 0, 0))
+// END_DATE uses DAY_END (inclusive). Use next day 05:59:59 UTC to match previous end semantics
+const END_DATE = new Date(Date.UTC(YEAR, MONTH - 1, Math.max(1, Math.min(31, DAY_END)) + 1, 5, 59, 59))
 
 const MONTH_NAMES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
                      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']

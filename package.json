@@ -1,7 +1,7 @@
 {
   "name": "gravio-electron",
   "private": true,
-  "version": "1.4.10",
+  "version": "1.6.1",
   "description": "Sistema de Gestión de Relleno Sanitario",
   "author": "Gravio",
   "main": "dist-electron/main.js",
