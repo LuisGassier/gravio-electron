@@ -108,6 +108,7 @@ interface VehicleSpec {
   capacidad_min: number // kg (waste capacity)
   capacidad_max: number
   viajes_por_dia_max: number
+  disponibleHasta?: string // YYYY-MM-DD (inclusive, México time) - último día en que el vehículo puede aparecer; undefined = sin límite
 }
 
 // 9 vehículos reales según especificación de OOSLMP:
@@ -122,7 +123,7 @@ const VEHICLES: VehicleSpec[] = [
   // 3 Compactadores de 1 eje
   { numero_economico: '2013', placa: 'SN43215', tipo: 'COMPACTADOR_1_EJE', peso_salida_min: 10200, peso_salida_max: 11700, capacidad_min: 9000, capacidad_max: 10000, viajes_por_dia_max: 12 },
   { numero_economico: '2013-2', placa: 'SN46198', tipo: 'COMPACTADOR_1_EJE', peso_salida_min: 10200, peso_salida_max: 11700, capacidad_min: 9000, capacidad_max: 10000, viajes_por_dia_max: 12 },
-  { numero_economico: '2010', placa: 'SM02293', tipo: 'COMPACTADOR_1_EJE', peso_salida_min: 10200, peso_salida_max: 11700, capacidad_min: 9000, capacidad_max: 10000, viajes_por_dia_max: 12 },
+  { numero_economico: '2010', placa: 'SM02293', tipo: 'COMPACTADOR_1_EJE', peso_salida_min: 10200, peso_salida_max: 11700, capacidad_min: 9000, capacidad_max: 10000, viajes_por_dia_max: 12, disponibleHasta: '2026-07-19' }, // En reparación (descompuesto) - no debe aparecer después del 19/jul/2026
 
   // 4 Volteo
   { numero_economico: '2015', placa: 'SP81281', tipo: 'VOLTEO', peso_salida_min: 6000, peso_salida_max: 7500, capacidad_min: 5500, capacidad_max: 6500, viajes_por_dia_max: 12 },
@@ -474,6 +475,9 @@ async function generateRecordsForDay(
   const loadFactor = getLoadFactor(dayOfWeek)
   const records: any[] = []
 
+  // Vehicles eligible for this day (excludes vehicles past their disponibleHasta cutoff)
+  const availableVehicles = VEHICLES.filter(v => !v.disponibleHasta || dayKey <= v.disponibleHasta)
+
   // Register physical records in global tracking
   existingPhysicalRecords.forEach(r => {
       const vid = r.numero_economico || 'UNKNOWN'
@@ -554,7 +558,7 @@ async function generateRecordsForDay(
     let selectedVehicle: VehicleSpec | null = null
     let minTripsCount = Infinity
 
-    for (const vehicle of VEHICLES) {
+    for (const vehicle of availableVehicles) {
       const dailyTripKey = `${vehicle.numero_economico}-${dayKey}`
       const currentTrips = GLOBAL_TRACKING.vehicleDailyTrips.get(dailyTripKey) || 0
 
@@ -567,7 +571,7 @@ async function generateRecordsForDay(
     if (!selectedVehicle) {
       // No more vehicles available with capacity - try to use vehicles one more time
       // Allow one vehicle to have 1 extra trip
-      for (const vehicle of VEHICLES) {
+      for (const vehicle of availableVehicles) {
         const dailyTripKey = `${vehicle.numero_economico}-${dayKey}`
         const currentTrips = GLOBAL_TRACKING.vehicleDailyTrips.get(dailyTripKey) || 0
 
