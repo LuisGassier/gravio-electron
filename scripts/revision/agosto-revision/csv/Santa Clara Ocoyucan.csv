@@ -1,0 +1,83 @@
+Folio,Camión (No. económ.),Operador,Ruta,Estancia (min),Fecha entrada,Hora entrada,Peso bruto,Peso camion,Peso RSU (t)
+MSCO-0000879,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,17,1/8/2026,8:47:08,16870,11120,5.750
+MSCO-0000880,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,16,1/8/2026,19:22:42,14680,11080,3.600
+MSCO-0000994,5,Rueda Tenahua Urbano,Santa Clara Ocoyucan,22,3/8/2026,8:46:14,16580,9830,6.750
+MSCO-0000995,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,14,3/8/2026,9:02:09,18120,11140,6.980
+MSCO-0000996,2,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,14,4/8/2026,8:25:39,18280,11080,7.200
+MSCO-0000997,5,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,17,4/8/2026,8:31:21,16590,9750,6.840
+MSCO-0000998,HB2186H,Rueda Tenahua Urbano,Santa Clara Ocoyucan,25,4/8/2026,8:43:13,16450,9530,6.920
+MSCO-0000999,4,David Flores Hernández,Santa Clara Ocoyucan,32,4/8/2026,18:22:56,18730,10890,7.840
+MSCO-0001000,5,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,14,4/8/2026,19:01:59,16570,9770,6.800
+MSCO-0001001,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,13,5/8/2026,8:44:05,17070,10920,6.150
+MSCO-0001002,NUEVO,David Flores Hernández,Santa Clara Ocoyucan,18,5/8/2026,9:41:30,14280,9540,4.740
+MSCO-0001004,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,13,5/8/2026,9:58:31,18530,10990,7.540
+MSCO-0001005,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,28,6/8/2026,8:03:12,17840,10660,7.180
+MSCO-0001006,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,13,6/8/2026,8:14:39,16620,11040,5.580
+MSCO-0001007,HT54602,David Flores Hernández,Santa Clara Ocoyucan,13,6/8/2026,9:08:02,17090,9840,7.250
+MSCO-0001008,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,15,6/8/2026,9:08:48,19250,10920,8.330
+MSCO-0001009,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,20,6/8/2026,18:10:13,19540,11050,8.490
+MSCO-0001010,5,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,19,6/8/2026,19:10:06,17900,9900,8.000
+MSCO-0001013,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,15,7/8/2026,9:41:05,16500,11050,5.450
+MSCO-0001014,2,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,14,7/8/2026,9:48:42,18030,11030,7.000
+MSCO-0001016,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,15,8/8/2026,9:50:24,15720,10920,4.800
+MSCO-0001017,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,17,8/8/2026,9:50:55,17100,10590,6.510
+MSCO-0001018,4,Sin operador,Santa Clara Ocoyucan,15,8/8/2026,9:54:39,18320,10970,7.350
+MSCO-0001019,5,David Flores Hernández,Santa Clara Ocoyucan,21,10/8/2026,8:02:14,18010,9760,8.250
+MSCO-0001020,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,12,10/8/2026,8:12:01,16810,10590,6.220
+MSCO-0001021,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,15,10/8/2026,9:36:34,16430,11080,5.350
+MSCO-0001022,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,12,10/8/2026,9:47:34,17760,10980,6.780
+MSCO-0001023,5,David Flores Hernández,Santa Clara Ocoyucan,19,11/8/2026,8:19:48,16630,9760,6.870
+MSCO-0001024,2,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,19,11/8/2026,9:51:38,17860,11140,6.720
+MSCO-0001025,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,16,11/8/2026,9:53:16,17040,10880,6.160
+MSCO-0001026,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,18,11/8/2026,9:53:40,17460,11070,6.390
+MSCO-0001027,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,15,12/8/2026,8:05:05,17120,10920,6.200
+MSCO-0001028,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,14,12/8/2026,8:33:25,17800,10580,7.220
+MSCO-0001029,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,18,12/8/2026,8:34:55,18730,11090,7.640
+MSCO-0001030,5,David Flores Hernández,Santa Clara Ocoyucan,18,12/8/2026,9:08:49,17520,9820,7.700
+MSCO-0001031,5,David Flores Hernández,Santa Clara Ocoyucan,16,12/8/2026,18:03:25,17270,9860,7.410
+MSCO-0001032,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,23,12/8/2026,18:07:04,19990,11050,8.940
+MSCO-0001033,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,16,13/8/2026,9:42:13,17500,10540,6.960
+MSCO-0001036,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,19,14/8/2026,8:48:28,16570,10700,5.870
+MSCO-0001037,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,26,14/8/2026,9:45:49,18380,10940,7.440
+MSCO-0001038,HT54602,David Flores Hernández,Santa Clara Ocoyucan,29,14/8/2026,9:51:36,16500,9710,6.790
+MSCO-0001039,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,30,14/8/2026,9:52:05,16180,10940,5.240
+MSCO-0001040,5,David Flores Hernández,Santa Clara Ocoyucan,24,15/8/2026,9:09:50,18290,9780,8.510
+MSCO-0001041,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,15,15/8/2026,9:50:48,16080,10680,5.400
+MSCO-0001042,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,14,15/8/2026,10:01:43,17770,10920,6.850
+MSCO-0001043,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,14,17/8/2026,8:40:48,18340,11070,7.270
+MSCO-0001044,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,12,17/8/2026,8:43:08,17540,10630,6.910
+MSCO-0001045,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,14,17/8/2026,8:50:32,17420,10950,6.470
+MSCO-0001046,5,David Flores Hernández,Santa Clara Ocoyucan,15,17/8/2026,10:15:17,15120,9680,5.440
+MSCO-0001047,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,64,17/8/2026,18:27:42,17830,11020,6.810
+MSCO-0001048,5,David Flores Hernández,Santa Clara Ocoyucan,45,17/8/2026,19:04:03,17610,9780,7.830
+MSCO-0001051,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,12,18/8/2026,9:58:31,15800,11080,4.720
+MSCO-0001053,5,David Flores Hernández,Santa Clara Ocoyucan,16,19/8/2026,8:00:28,17400,9820,7.580
+MSCO-0001055,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,14,19/8/2026,9:33:07,17250,10740,6.510
+MSCO-0001059,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,16,20/8/2026,8:02:25,15670,10840,4.830
+MSCO-0001063,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,18,21/8/2026,9:24:01,19260,11100,8.160
+MSCO-0001064,HB2186H,David Flores Hernández,Santa Clara Ocoyucan,19,21/8/2026,9:26:42,14730,9550,5.180
+MSCO-0001066,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,20,22/8/2026,9:08:45,16460,11160,5.300
+MSCO-0001067,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,19,22/8/2026,9:22:17,17710,10860,6.850
+MSCO-0001068,HB2186H,David Flores Hernández,Santa Clara Ocoyucan,13,22/8/2026,9:55:34,13790,9560,4.230
+MSCO-0001073,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,14,24/8/2026,9:50:08,17110,11250,5.860
+MSCO-0001074,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,15,25/8/2026,9:14:09,17890,11000,6.890
+MSCO-0001075,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,17,25/8/2026,9:52:37,19220,10980,8.240
+MSCO-0001076,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,13,25/8/2026,9:56:50,16630,10670,5.960
+MSCO-0001077,HB2186H,David Flores Hernández,Santa Clara Ocoyucan,13,25/8/2026,9:57:29,12630,9480,3.150
+MSCO-0001078,5,David Flores Hernández,Santa Clara Ocoyucan,31,26/8/2026,8:02:10,14880,9740,5.140
+MSCO-0001080,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,17,26/8/2026,9:47:55,16010,11070,4.940
+MSCO-0001081,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,25,26/8/2026,9:55:53,19180,11120,8.060
+MSCO-0001084,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,14,27/8/2026,8:00:19,17480,10660,6.820
+MSCO-0001085,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,16,27/8/2026,8:01:08,16680,10950,5.730
+MSCO-0001086,HB2186H,David Flores Hernández,Santa Clara Ocoyucan,14,27/8/2026,8:45:27,14500,9470,5.030
+MSCO-0001088,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,12,28/8/2026,9:26:47,16910,10990,5.920
+MSCO-0001089,4,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,14,28/8/2026,9:40:18,15840,10990,4.850
+MSCO-0001090,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,13,28/8/2026,9:44:09,16380,10590,5.790
+MSCO-0001091,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,13,29/8/2026,8:03:26,17450,10880,6.570
+MSCO-0001092,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,12,29/8/2026,8:51:51,16740,10530,6.210
+MSCO-0001093,3,José Arturo Vázquez Vázquez,Santa Clara Ocoyucan,15,8/31/26,8:14:59,17190,11000,6.190
+MSCO-0001094,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,16,8/31/26,8:28:09,16780,10750,6.030
+MSCO-0001095,5,Marco Antonio Flores Sosa,Santa Clara Ocoyucan,23,8/31/26,8:28:48,17240,9920,7.320
+MSCO-0001096,HB2186H,Flores Rico Roberto,Santa Clara Ocoyucan,42,8/31/26,8:41:03,13730,9510,4.220
+MSCO-0001097,1,Rueda Tenahua Urbano,Santa Clara Ocoyucan,16,8/31/26,18:04:34,15790,10650,5.140
+MSCO-0001098,5,David Flores Hernández,Santa Clara Ocoyucan,14,8/31/26,18:22:54,16810,9940,6.870

@@ -127,28 +127,16 @@ export function WeighingPanel() {
       })
     }
 
-    // 🔄 Auto-refresh SOLO si la sincronización automática está habilitada
-    let refreshInterval: ReturnType<typeof setInterval> | null = null
-
+    // 🔄 La sincronización periódica la maneja únicamente el scheduler global
+    // de src/lib/sync.ts (cada 30 min). Antes este componente tenía su propio
+    // setInterval de 30s que duplicaba el trabajo y multiplicaba el egress de
+    // Supabase por ~60x. Aquí solo disparamos una sincronización inicial.
     const autoSyncEnabled = localStorage.getItem('autoSyncEnabled') === 'true'
 
     if (autoSyncEnabled) {
-      // Sincronización inicial inmediata
       syncDataFromSupabase()
-
-      refreshInterval = setInterval(() => {
-        syncDataFromSupabase()
-      }, 30000) // 30 segundos
-
-      console.log('🔄 Auto-refresh de catálogos habilitado (cada 30s)')
     } else {
       console.log('📋 Auto-refresh de catálogos deshabilitado (modo manual)')
-    }
-
-    return () => {
-      if (refreshInterval) {
-        clearInterval(refreshInterval)
-      }
     }
   }, [])
 

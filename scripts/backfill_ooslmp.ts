@@ -1006,51 +1006,55 @@ async function getLastFolioBeforeMonth(): Promise<number> {
   return lastFolioNum
 }
 
-async function getGlobalMaxFolio(): Promise<number> {
-  const { data, error } = await supabase
-    .from('registros')
-    .select('folio')
-    .like('folio', 'OOSL-%')
-    .not('folio', 'is', null)
-    .limit(10000)
+/**
+ * Trae TODOS los folios OOSL-% existentes, paginando (Supabase limita cada
+ * response a 1000 filas por defecto). Un .limit(10000) fijo se quedaba corto
+ * frente a los 41k+ registros reales, dejando folios "invisibles" para el
+ * chequeo de colisión y causando duplicate key en cascada al renumerar.
+ */
+async function getAllExistingFolioNumbers(): Promise<Set<number>> {
+  const folioNumbers = new Set<number>()
+  const pageSize = 1000
+  let from = 0
 
-  if (error) {
-    console.error('❌ Error al obtener folio global máximo:', error)
-    throw error
-  }
+  while (true) {
+    const { data, error } = await supabase
+      .from('registros')
+      .select('folio')
+      .like('folio', 'OOSL-%')
+      .not('folio', 'is', null)
+      .range(from, from + pageSize - 1)
 
-  let maxFolioNum = 0
-  for (const row of data || []) {
-    const match = String(row.folio || '').match(/OOSL-(\d+)/)
-    if (match) {
-      const folioNum = parseInt(match[1], 10)
-      if (folioNum > maxFolioNum) maxFolioNum = folioNum
+    if (error) {
+      console.error('❌ Error al obtener folios existentes:', error)
+      throw error
     }
+
+    for (const row of data || []) {
+      const match = String(row.folio || '').match(/OOSL-(\d+)/)
+      if (match) folioNumbers.add(parseInt(match[1], 10))
+    }
+
+    if (!data || data.length < pageSize) break
+    from += pageSize
   }
 
+  return folioNumbers
+}
+
+async function getGlobalMaxFolio(): Promise<number> {
+  const folioNumbers = await getAllExistingFolioNumbers()
+  let maxFolioNum = 0
+  for (const folioNum of folioNumbers) {
+    if (folioNum > maxFolioNum) maxFolioNum = folioNum
+  }
   return maxFolioNum
 }
 
 async function renumberFoliosForMonth() {
   console.log('🔁 Renumerando folios físicos + virtuales en orden cronológico...')
 
-  const { data: existingFolios, error: existingFoliosError } = await supabase
-    .from('registros')
-    .select('folio')
-    .like('folio', 'OOSL-%')
-    .not('folio', 'is', null)
-    .limit(10000)
-
-  if (existingFoliosError) {
-    console.error('❌ Error obteniendo folios existentes:', existingFoliosError)
-    throw existingFoliosError
-  }
-
-  const usedFolioNumbers = new Set<number>()
-  for (const row of existingFolios || []) {
-    const match = String(row.folio || '').match(/OOSL-(\d+)/)
-    if (match) usedFolioNumbers.add(parseInt(match[1], 10))
-  }
+  const usedFolioNumbers = await getAllExistingFolioNumbers()
 
   let startFolio = 0
 

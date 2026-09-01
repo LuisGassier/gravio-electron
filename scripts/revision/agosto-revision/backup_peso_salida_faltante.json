@@ -1,0 +1,835 @@
+[
+  {
+    "id": "781565f4-622c-4942-939c-7b6054029d5d",
+    "folio": "PALA-0031314",
+    "clave_empresa": 1,
+    "numero_economico": "3195",
+    "operador": "Mendoza Trinidad Vicente",
+    "fecha_entrada": "2026-08-05T17:26:40.862+00:00",
+    "peso_entrada": 28410,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14533,
+      "fechaSalida": "2026-08-05T17:38:40.862Z",
+      "min": 13840,
+      "max": 15390,
+      "muestras": 585
+    }
+  },
+  {
+    "id": "7e5844e9-7751-4673-909c-b11deb613167",
+    "folio": "PALA-0031315",
+    "clave_empresa": 1,
+    "numero_economico": "3252",
+    "operador": "Tenorio Nuñez Ricardo",
+    "fecha_entrada": "2026-08-05T17:28:54.951+00:00",
+    "peso_entrada": 27590,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 15354,
+      "fechaSalida": "2026-08-05T17:46:54.951Z",
+      "min": 14700,
+      "max": 16310,
+      "muestras": 522
+    }
+  },
+  {
+    "id": "5f9da30b-8d47-4d0b-bb5b-a9d38e7e60fb",
+    "folio": "PALA-0031319",
+    "clave_empresa": 1,
+    "numero_economico": "3059",
+    "operador": "Martín Meza Sánchez",
+    "fecha_entrada": "2026-08-05T17:49:10.229+00:00",
+    "peso_entrada": 15950,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 17914,
+      "fechaSalida": "2026-08-05T18:06:10.229Z",
+      "min": 90,
+      "max": 21770,
+      "muestras": 1087
+    }
+  },
+  {
+    "id": "30e9c8f0-cc89-4dad-8be7-9bd807594d75",
+    "folio": "PALA-0031321",
+    "clave_empresa": 1,
+    "numero_economico": "3126",
+    "operador": "David Lara Álvarez",
+    "fecha_entrada": "2026-08-05T18:31:15.015+00:00",
+    "peso_entrada": 31280,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 19118,
+      "fechaSalida": "2026-08-05T18:48:15.015Z",
+      "min": 14560,
+      "max": 21380,
+      "muestras": 619
+    }
+  },
+  {
+    "id": "8d625c47-7947-4063-8f12-c8766cd4ade9",
+    "folio": "PALA-0031322",
+    "clave_empresa": 1,
+    "numero_economico": "3250",
+    "operador": "Sánchez Vázquez Michell Arath",
+    "fecha_entrada": "2026-08-05T18:32:15.776+00:00",
+    "peso_entrada": 26480,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14111,
+      "fechaSalida": "2026-08-05T18:50:15.776Z",
+      "min": 13980,
+      "max": 15610,
+      "muestras": 512
+    }
+  },
+  {
+    "id": "f39c08c1-c0e9-4c5f-a7c8-b966f88e5568",
+    "folio": "PALA-0031323",
+    "clave_empresa": 1,
+    "numero_economico": "3232",
+    "operador": "Ramos Huerta José Luis",
+    "fecha_entrada": "2026-08-05T18:46:08.279+00:00",
+    "peso_entrada": 25820,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14634,
+      "fechaSalida": "2026-08-05T19:05:08.279Z",
+      "min": 11990,
+      "max": 15310,
+      "muestras": 617
+    }
+  },
+  {
+    "id": "604910cc-6342-47f6-8b84-f4def02457d6",
+    "folio": "PALA-0031324",
+    "clave_empresa": 1,
+    "numero_economico": "3229",
+    "operador": "Cinto Cuanetl Niceforo",
+    "fecha_entrada": "2026-08-05T19:06:01.554+00:00",
+    "peso_entrada": 30210,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 3238,
+      "fechaSalida": "2026-08-05T19:22:01.554Z",
+      "min": 90,
+      "max": 15380,
+      "muestras": 480
+    }
+  },
+  {
+    "id": "517e88aa-0dc5-4e9b-9ca4-372b449564ba",
+    "folio": "PALA-0031325",
+    "clave_empresa": 1,
+    "numero_economico": "3233",
+    "operador": "Gómez Rosas Ricardo",
+    "fecha_entrada": "2026-08-05T19:07:14.635+00:00",
+    "peso_entrada": 24130,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 10157,
+      "fechaSalida": "2026-08-05T19:21:14.635Z",
+      "min": 860,
+      "max": 15670,
+      "muestras": 628
+    }
+  },
+  {
+    "id": "f2114265-168d-4dae-9bfc-bf2e9fee437a",
+    "folio": "PALA-0031326",
+    "clave_empresa": 1,
+    "numero_economico": "3059",
+    "operador": "Martín Meza Sánchez",
+    "fecha_entrada": "2026-08-05T19:11:44.743+00:00",
+    "peso_entrada": 15470,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 9345,
+      "fechaSalida": "2026-08-05T19:26:44.743Z",
+      "min": 90,
+      "max": 21770,
+      "muestras": 1087
+    }
+  },
+  {
+    "id": "3fd1f83f-fc0e-4ed4-92b7-81e10e7531dd",
+    "folio": "PALA-0031327",
+    "clave_empresa": 1,
+    "numero_economico": "3236",
+    "operador": "Vázquez Roberto Hernandez",
+    "fecha_entrada": "2026-08-05T19:15:02.002+00:00",
+    "peso_entrada": 28110,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 7942,
+      "fechaSalida": "2026-08-05T19:30:02.002Z",
+      "min": 20,
+      "max": 19480,
+      "muestras": 576
+    }
+  },
+  {
+    "id": "16ffbb45-5092-4d35-bcbe-63a4eda4a256",
+    "folio": "PALA-0031328",
+    "clave_empresa": 1,
+    "numero_economico": "3132",
+    "operador": "Pascual Morales Lucas",
+    "fecha_entrada": "2026-08-05T19:20:44.104+00:00",
+    "peso_entrada": 21020,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 13038,
+      "fechaSalida": "2026-08-05T19:33:44.104Z",
+      "min": 10890,
+      "max": 22760,
+      "muestras": 771
+    }
+  },
+  {
+    "id": "5d5fe97d-be14-4487-94b5-4317b9fa60c2",
+    "folio": "PALA-0031329",
+    "clave_empresa": 1,
+    "numero_economico": "3197",
+    "operador": "Cuautle Palacios Joaquín",
+    "fecha_entrada": "2026-08-05T19:26:28.206+00:00",
+    "peso_entrada": 25760,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 15723,
+      "fechaSalida": "2026-08-05T19:45:28.206Z",
+      "min": 13850,
+      "max": 15860,
+      "muestras": 440
+    }
+  },
+  {
+    "id": "5329938f-8482-4257-8c7a-60c08d069f71",
+    "folio": "PALA-0031330",
+    "clave_empresa": 1,
+    "numero_economico": "3235",
+    "operador": "Minero Sánchez Daniel",
+    "fecha_entrada": "2026-08-05T19:44:30.846+00:00",
+    "peso_entrada": 28320,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 20254,
+      "fechaSalida": "2026-08-05T19:57:30.846Z",
+      "min": 14510,
+      "max": 23210,
+      "muestras": 387
+    }
+  },
+  {
+    "id": "cce5d18c-d67f-4b47-b6a8-7cadf2c44414",
+    "folio": "PALA-0031331",
+    "clave_empresa": 1,
+    "numero_economico": "3201",
+    "operador": "López Rojas Pablo",
+    "fecha_entrada": "2026-08-05T19:58:24.123+00:00",
+    "peso_entrada": 27390,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 16741,
+      "fechaSalida": "2026-08-05T20:18:24.123Z",
+      "min": 14380,
+      "max": 19750,
+      "muestras": 427
+    }
+  },
+  {
+    "id": "5a4d17c3-9a08-4723-ae5c-92e903d3d5f3",
+    "folio": "PALA-0031332",
+    "clave_empresa": 1,
+    "numero_economico": "3122",
+    "operador": "García García César",
+    "fecha_entrada": "2026-08-05T20:00:26.542+00:00",
+    "peso_entrada": 26640,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14237,
+      "fechaSalida": "2026-08-05T20:17:26.542Z",
+      "min": 13980,
+      "max": 15820,
+      "muestras": 515
+    }
+  },
+  {
+    "id": "1b61cee8-1526-454e-b32a-cdc70701af8f",
+    "folio": "PALA-0031333",
+    "clave_empresa": 1,
+    "numero_economico": "3117",
+    "operador": "Hernández Gutiérrez Germán",
+    "fecha_entrada": "2026-08-05T20:26:55.808+00:00",
+    "peso_entrada": 30040,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 15443,
+      "fechaSalida": "2026-08-05T20:42:55.808Z",
+      "min": 14240,
+      "max": 15600,
+      "muestras": 468
+    }
+  },
+  {
+    "id": "567cd958-14c8-4b07-b4db-c8d0af6f8b51",
+    "folio": "PALA-0031334",
+    "clave_empresa": 1,
+    "numero_economico": "3248",
+    "operador": "Morales Ruiz Oscar",
+    "fecha_entrada": "2026-08-05T20:27:38.843+00:00",
+    "peso_entrada": 25930,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 7325,
+      "fechaSalida": "2026-08-05T20:41:38.843Z",
+      "min": 90,
+      "max": 15470,
+      "muestras": 520
+    }
+  },
+  {
+    "id": "42a40bf1-6aac-46bf-b1df-92f2078e9c68",
+    "folio": "PALA-0031335",
+    "clave_empresa": 1,
+    "numero_economico": "2753",
+    "operador": "Gerardo Benjamín Ramírez Rojas",
+    "fecha_entrada": "2026-08-05T20:37:14.524+00:00",
+    "peso_entrada": 9810,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 6414,
+      "fechaSalida": "2026-08-05T20:54:14.524Z",
+      "min": 6260,
+      "max": 6920,
+      "muestras": 191
+    }
+  },
+  {
+    "id": "ca11a7ce-a29e-4cdf-ac0e-7a42a7ae1c04",
+    "folio": "PALA-0031336",
+    "clave_empresa": 1,
+    "numero_economico": "3231",
+    "operador": "Mendoza Ayala José María",
+    "fecha_entrada": "2026-08-05T20:46:50.853+00:00",
+    "peso_entrada": 27660,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 16559,
+      "fechaSalida": "2026-08-05T21:06:50.853Z",
+      "min": 13820,
+      "max": 16900,
+      "muestras": 635
+    }
+  },
+  {
+    "id": "3f213896-921e-4e29-ad5a-a9fab5eddb64",
+    "folio": "PALA-0031337",
+    "clave_empresa": 1,
+    "numero_economico": "3256",
+    "operador": "Flores Tlapa Vicente",
+    "fecha_entrada": "2026-08-05T20:47:30.606+00:00",
+    "peso_entrada": 25100,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 15309,
+      "fechaSalida": "2026-08-05T21:07:30.606Z",
+      "min": 13770,
+      "max": 19570,
+      "muestras": 731
+    }
+  },
+  {
+    "id": "20a7d215-a477-4465-8201-cc2e5f515a8c",
+    "folio": "PALA-0031338",
+    "clave_empresa": 1,
+    "numero_economico": "3128",
+    "operador": "Luna Tobón Rey",
+    "fecha_entrada": "2026-08-05T20:49:57.84+00:00",
+    "peso_entrada": 28480,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 11865,
+      "fechaSalida": "2026-08-05T21:01:57.840Z",
+      "min": 10980,
+      "max": 15530,
+      "muestras": 416
+    }
+  },
+  {
+    "id": "9893ff9a-6a6b-49fe-8ea6-d64aa1761204",
+    "folio": "PALA-0031339",
+    "clave_empresa": 1,
+    "numero_economico": "3121",
+    "operador": "Cuaya Cuatana Miguel",
+    "fecha_entrada": "2026-08-05T20:51:33.034+00:00",
+    "peso_entrada": 29810,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 12676,
+      "fechaSalida": "2026-08-05T21:03:33.034Z",
+      "min": 11580.49,
+      "max": 15670,
+      "muestras": 387
+    }
+  },
+  {
+    "id": "7e647082-061d-4c2a-8f4e-9a93976f93dc",
+    "folio": "PALA-0031340",
+    "clave_empresa": 1,
+    "numero_economico": "3194",
+    "operador": "Córdova Patricio Gerardo",
+    "fecha_entrada": "2026-08-05T20:53:28.388+00:00",
+    "peso_entrada": 28980,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 13976,
+      "fechaSalida": "2026-08-05T21:05:28.388Z",
+      "min": 13630.49,
+      "max": 15920,
+      "muestras": 589
+    }
+  },
+  {
+    "id": "7b40e572-47f0-4f85-bd13-bd46b26875ee",
+    "folio": "PALA-0031341",
+    "clave_empresa": 1,
+    "numero_economico": "3249",
+    "operador": "Xilotl Coyotecatl Renato",
+    "fecha_entrada": "2026-08-05T20:55:34.182+00:00",
+    "peso_entrada": 29370,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14958,
+      "fechaSalida": "2026-08-05T21:10:34.182Z",
+      "min": 14640.49,
+      "max": 15530,
+      "muestras": 337
+    }
+  },
+  {
+    "id": "58dff28b-0692-4c67-a093-5dabfb5e8fbc",
+    "folio": "PALA-0031346",
+    "clave_empresa": 1,
+    "numero_economico": "3118",
+    "operador": "Tello Alvarado José Julián",
+    "fecha_entrada": "2026-08-05T21:35:41.456+00:00",
+    "peso_entrada": 27560,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 17674,
+      "fechaSalida": "2026-08-05T21:55:41.456Z",
+      "min": 13140,
+      "max": 26310,
+      "muestras": 662
+    }
+  },
+  {
+    "id": "068bdc5a-992a-4b32-8bd6-68635a584681",
+    "folio": "PALA-0031347",
+    "clave_empresa": 1,
+    "numero_economico": "3085",
+    "operador": "Ricardo García Flores",
+    "fecha_entrada": "2026-08-05T21:41:18.295+00:00",
+    "peso_entrada": 9050,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 6498,
+      "fechaSalida": "2026-08-05T21:54:18.295Z",
+      "min": 5880,
+      "max": 6610,
+      "muestras": 263
+    }
+  },
+  {
+    "id": "b7eb71eb-c28d-4020-ba85-860dc8b906d4",
+    "folio": "PALA-0031348",
+    "clave_empresa": 1,
+    "numero_economico": "3059",
+    "operador": "Martín Meza Sánchez",
+    "fecha_entrada": "2026-08-05T21:43:19.553+00:00",
+    "peso_entrada": 16500,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 17039,
+      "fechaSalida": "2026-08-05T22:00:19.553Z",
+      "min": 90,
+      "max": 21770,
+      "muestras": 1087
+    }
+  },
+  {
+    "id": "2e48fa2e-6e50-4857-9f23-3f92ef055eec",
+    "folio": "PALA-0031349",
+    "clave_empresa": 1,
+    "numero_economico": "3086",
+    "operador": "Rodolfo Ortiz Quitzihuil",
+    "fecha_entrada": "2026-08-05T21:48:44.031+00:00",
+    "peso_entrada": 9400,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 6280,
+      "fechaSalida": "2026-08-05T22:02:44.031Z",
+      "min": 6130,
+      "max": 6480,
+      "muestras": 191
+    }
+  },
+  {
+    "id": "0c24a06e-e923-4dd4-a1e1-ee91da052104",
+    "folio": "PALA-0031350",
+    "clave_empresa": 1,
+    "numero_economico": "3238",
+    "operador": "Joel Minero José Carmen",
+    "fecha_entrada": "2026-08-05T21:49:32.679+00:00",
+    "peso_entrada": 29800,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14632,
+      "fechaSalida": "2026-08-05T22:01:32.679Z",
+      "min": 14280,
+      "max": 15230,
+      "muestras": 381
+    }
+  },
+  {
+    "id": "376c63ae-b4ab-4a93-8100-1bc82f5ac15d",
+    "folio": "PALA-0031351",
+    "clave_empresa": 1,
+    "numero_economico": "3196",
+    "operador": "Luis Eduardo Sánchez Ánimas",
+    "fecha_entrada": "2026-08-05T22:09:01.859+00:00",
+    "peso_entrada": 30080,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 10519,
+      "fechaSalida": "2026-08-05T22:22:01.859Z",
+      "min": 7160,
+      "max": 15980,
+      "muestras": 499
+    }
+  },
+  {
+    "id": "03777bec-c070-43dd-9149-a5bea67fd992",
+    "folio": "PALA-0031352",
+    "clave_empresa": 1,
+    "numero_economico": "3200",
+    "operador": "García Escalante Adrián",
+    "fecha_entrada": "2026-08-05T22:11:22.326+00:00",
+    "peso_entrada": 25830,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 13036,
+      "fechaSalida": "2026-08-05T22:25:22.326Z",
+      "min": 11090,
+      "max": 15280,
+      "muestras": 343
+    }
+  },
+  {
+    "id": "a7deafad-e2f4-428d-a384-3bdd5bd0127f",
+    "folio": "PALA-0031353",
+    "clave_empresa": 1,
+    "numero_economico": "3202",
+    "operador": "Galloso De La Cruz Luis Ángel",
+    "fecha_entrada": "2026-08-05T22:15:10.187+00:00",
+    "peso_entrada": 31230,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14647,
+      "fechaSalida": "2026-08-05T22:29:10.187Z",
+      "min": 13530,
+      "max": 15560,
+      "muestras": 514
+    }
+  },
+  {
+    "id": "c4feeba7-2892-455a-b21f-b929423c1e82",
+    "folio": "PALA-0031354",
+    "clave_empresa": 1,
+    "numero_economico": "3234",
+    "operador": "Mendoza Castillo Javier",
+    "fecha_entrada": "2026-08-05T22:16:04.123+00:00",
+    "peso_entrada": 22290,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14009,
+      "fechaSalida": "2026-08-05T22:33:04.123Z",
+      "min": 13660,
+      "max": 15410,
+      "muestras": 722
+    }
+  },
+  {
+    "id": "2d4c4397-3de4-4f6d-98f7-2d26b4a21020",
+    "folio": "PALA-0031355",
+    "clave_empresa": 1,
+    "numero_economico": "3125",
+    "operador": "Sarmiento Cortés Carlos",
+    "fecha_entrada": "2026-08-05T22:33:04.364+00:00",
+    "peso_entrada": 30710,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 15825,
+      "fechaSalida": "2026-08-05T22:50:04.364Z",
+      "min": 14290,
+      "max": 16310,
+      "muestras": 663
+    }
+  },
+  {
+    "id": "5430bcac-1474-45b6-a687-64e4464a7b0c",
+    "folio": "PALA-0031356",
+    "clave_empresa": 1,
+    "numero_economico": "2766",
+    "operador": "Pablo Carreto Calderón",
+    "fecha_entrada": "2026-08-05T22:34:33.412+00:00",
+    "peso_entrada": 21510,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 15576,
+      "fechaSalida": "2026-08-05T22:51:33.412Z",
+      "min": 12900,
+      "max": 22660,
+      "muestras": 1071
+    }
+  },
+  {
+    "id": "d566d2c3-60c0-4d26-953d-3e7ecee3ef49",
+    "folio": "PALA-0031357",
+    "clave_empresa": 1,
+    "numero_economico": "3253",
+    "operador": "Ramos Hernández Paulino",
+    "fecha_entrada": "2026-08-05T22:37:08.399+00:00",
+    "peso_entrada": 28530,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 15414,
+      "fechaSalida": "2026-08-05T22:49:08.399Z",
+      "min": 14350,
+      "max": 18750,
+      "muestras": 479
+    }
+  },
+  {
+    "id": "f039cee4-4187-4b5c-b50c-3170d78019a9",
+    "folio": "PALA-0031358",
+    "clave_empresa": 1,
+    "numero_economico": "3255",
+    "operador": "Flores Tlapa Mario",
+    "fecha_entrada": "2026-08-05T22:46:18.688+00:00",
+    "peso_entrada": 30150,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 24076,
+      "fechaSalida": "2026-08-05T22:58:18.688Z",
+      "min": 11590,
+      "max": 24800,
+      "muestras": 660
+    }
+  },
+  {
+    "id": "087d916b-a18c-482e-a613-2a447600ba0c",
+    "folio": "PALA-0031359",
+    "clave_empresa": 1,
+    "numero_economico": "3230",
+    "operador": "Flores Apan Rodolfo",
+    "fecha_entrada": "2026-08-05T22:48:47.042+00:00",
+    "peso_entrada": 28940,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 13925,
+      "fechaSalida": "2026-08-05T23:01:47.042Z",
+      "min": 13570,
+      "max": 18980,
+      "muestras": 565
+    }
+  },
+  {
+    "id": "90fc2c2d-1d9a-4975-bf85-906a57544eb9",
+    "folio": "PALA-0033655",
+    "clave_empresa": 1,
+    "numero_economico": "3132",
+    "operador": "Pablo Carreto Calderón",
+    "fecha_entrada": "2026-08-25T20:51:18.356+00:00",
+    "peso_entrada": 15010,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 11573,
+      "fechaSalida": "2026-08-25T21:07:18.356Z",
+      "min": 10890,
+      "max": 22760,
+      "muestras": 771
+    }
+  },
+  {
+    "id": "1e5c28cd-c990-43a7-a105-9bc6dc2f3bb1",
+    "folio": "PALA-0033658",
+    "clave_empresa": 1,
+    "numero_economico": "3197",
+    "operador": "Cuautle Palacios Joaquín",
+    "fecha_entrada": "2026-08-25T21:05:39.322+00:00",
+    "peso_entrada": 27200,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14477,
+      "fechaSalida": "2026-08-25T21:17:39.322Z",
+      "min": 13850,
+      "max": 15860,
+      "muestras": 440
+    }
+  },
+  {
+    "id": "17c483ab-ed7d-4198-b5b4-ffa35f73a05a",
+    "folio": "PYJR-0000339",
+    "clave_empresa": 3,
+    "numero_economico": "SP28528",
+    "operador": "Maquiver Nieves Erik Gabriel",
+    "fecha_entrada": "2026-08-05T18:30:33.191+00:00",
+    "peso_entrada": 12170,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 7536,
+      "fechaSalida": "2026-08-05T18:47:33.191Z",
+      "min": 6550,
+      "max": 9330,
+      "muestras": 7
+    }
+  },
+  {
+    "id": "56d2a271-1919-4d36-8269-33c8306d08b0",
+    "folio": "PYJR-0000340",
+    "clave_empresa": 3,
+    "numero_economico": "2115",
+    "operador": "Mariano Benítez Lozano",
+    "fecha_entrada": "2026-08-05T19:10:03.597+00:00",
+    "peso_entrada": 15890,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 17332,
+      "fechaSalida": "2026-08-05T19:22:03.597Z",
+      "min": 12830,
+      "max": 18900,
+      "muestras": 25
+    }
+  },
+  {
+    "id": "7476e798-a83b-46da-ba95-a6129151dd6b",
+    "folio": "PYJR-0000341",
+    "clave_empresa": 3,
+    "numero_economico": "3044",
+    "operador": "Flores Rosas Alfredo",
+    "fecha_entrada": "2026-08-05T19:43:24.351+00:00",
+    "peso_entrada": 15360,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 6653,
+      "fechaSalida": "2026-08-05T20:00:24.351Z",
+      "min": 6580,
+      "max": 6920,
+      "muestras": 20
+    }
+  },
+  {
+    "id": "982bc8d9-8841-4e75-854c-759d929c14a2",
+    "folio": "OOSL-0001555",
+    "clave_empresa": 4,
+    "numero_economico": "2002",
+    "operador": "Carmona Vázquez Jesús San Vicente",
+    "fecha_entrada": "2026-08-05T19:23:37.722+00:00",
+    "peso_entrada": 8100,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 6385,
+      "fechaSalida": "2026-08-05T19:43:37.722Z",
+      "min": 6350,
+      "max": 6480,
+      "muestras": 12
+    }
+  },
+  {
+    "id": "59c745fc-248c-46ce-9d37-e3efb97b9319",
+    "folio": "CEAB-0000566",
+    "clave_empresa": 5,
+    "numero_economico": "2026",
+    "operador": "Soriano Rojas José Luis",
+    "fecha_entrada": "2026-08-05T19:57:43.859+00:00",
+    "peso_entrada": 31680,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14712,
+      "fechaSalida": "2026-08-05T20:15:43.859Z",
+      "min": 13940,
+      "max": 15470,
+      "muestras": 276
+    }
+  },
+  {
+    "id": "c548061b-b85d-4afb-9b10-a2d8a98b1d7d",
+    "folio": "PALA-MCUA-0000013",
+    "clave_empresa": 14,
+    "numero_economico": "SP78697",
+    "operador": "Tepale Romero Cristian Eduardo",
+    "fecha_entrada": "2026-08-05T19:09:15.796+00:00",
+    "peso_entrada": 26360,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14693,
+      "fechaSalida": "2026-08-05T19:27:15.796Z",
+      "min": 14560,
+      "max": 14770,
+      "muestras": 12
+    }
+  },
+  {
+    "id": "841144ca-4cf9-4222-84b5-31400b8e7211",
+    "folio": "PALA-MCUA-0000014",
+    "clave_empresa": 14,
+    "numero_economico": "3247 - SP80238",
+    "operador": "Luis Alberto Ramón Ramón",
+    "fecha_entrada": "2026-08-05T21:53:10.227+00:00",
+    "peso_entrada": 27540,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14754,
+      "fechaSalida": "2026-08-05T22:12:10.227Z",
+      "min": 14620,
+      "max": 14860,
+      "muestras": 10
+    }
+  },
+  {
+    "id": "b4379eec-c0b6-4524-b230-089815ffeb6c",
+    "folio": "PALA-MCUA-0000015",
+    "clave_empresa": 14,
+    "numero_economico": "3237- SP78693",
+    "operador": "Ramírez Galicia Gerardo",
+    "fecha_entrada": "2026-08-05T22:32:17.522+00:00",
+    "peso_entrada": 30250,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14770,
+      "fechaSalida": "2026-08-05T22:52:17.522Z",
+      "min": 14740,
+      "max": 14790,
+      "muestras": 3
+    }
+  },
+  {
+    "id": "084a8a82-b774-493b-9c31-2624519af4f9",
+    "folio": "PALA-MCUA-0000111",
+    "clave_empresa": 14,
+    "numero_economico": "SN20464 - 2861",
+    "operador": "Ramírez Galicia Gerardo",
+    "fecha_entrada": "2026-08-25T20:21:46.417+00:00",
+    "peso_entrada": 23330,
+    "peso_salida": null,
+    "calculado": {
+      "pesoSalida": 14088,
+      "fechaSalida": "2026-08-25T20:39:46.417Z",
+      "min": 13930,
+      "max": 14150,
+      "muestras": 3
+    }
+  }
+]

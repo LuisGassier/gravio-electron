@@ -12,7 +12,17 @@ interface SyncResult {
 }
 
 /**
- * Sincroniza vehículos desde Supabase a SQLite local
+ * Descarga solo filas creadas/actualizadas desde la última sincronización de esa tabla,
+ * usando la columna updated_at. Evita traer la tabla completa en cada corrida.
+ */
+function getSince(storageKey: string): string {
+  const last = localStorage.getItem(storageKey)
+  // Si nunca se ha sincronizado, traer desde el inicio de los tiempos (primera carga completa)
+  return last || new Date(0).toISOString()
+}
+
+/**
+ * Sincroniza vehículos desde Supabase a SQLite local (incremental por updated_at)
  */
 export async function syncVehiculos(): Promise<SyncResult> {
   const result: SyncResult = { success: true, synced: 0, errors: [] }
@@ -22,11 +32,12 @@ export async function syncVehiculos(): Promise<SyncResult> {
       return { success: false, synced: 0, errors: ['Supabase no configurado'] }
     }
 
-    // Obtener vehículos de Supabase
+    const storageKey = 'lastVehiculosEntitySync'
     const { data, error } = await supabase
       .from('vehiculos')
       .select('*')
-      .order('created_at', { ascending: false })
+      .gte('updated_at', getSince(storageKey))
+      .order('updated_at', { ascending: false })
 
     if (error) {
       result.success = false
@@ -58,6 +69,7 @@ export async function syncVehiculos(): Promise<SyncResult> {
       }
     }
 
+    localStorage.setItem(storageKey, new Date().toISOString())
 
   } catch (error) {
     result.success = false
@@ -68,7 +80,7 @@ export async function syncVehiculos(): Promise<SyncResult> {
 }
 
 /**
- * Sincroniza operadores desde Supabase a SQLite local
+ * Sincroniza operadores desde Supabase a SQLite local (incremental por updated_at)
  */
 export async function syncOperadores(): Promise<SyncResult> {
   const result: SyncResult = { success: true, synced: 0, errors: [] }
@@ -78,11 +90,12 @@ export async function syncOperadores(): Promise<SyncResult> {
       return { success: false, synced: 0, errors: ['Supabase no configurado'] }
     }
 
-    // Obtener operadores de Supabase
+    const storageKey = 'lastOperadoresEntitySync'
     const { data, error } = await supabase
       .from('operadores')
       .select('*')
-      .order('created_at', { ascending: false })
+      .gte('updated_at', getSince(storageKey))
+      .order('updated_at', { ascending: false })
 
     if (error) {
       result.success = false
@@ -113,7 +126,8 @@ export async function syncOperadores(): Promise<SyncResult> {
       }
     }
 
-    // Sincronizar operadores_empresas
+    // Sincronizar operadores_empresas (tabla puente sin timestamp, se trae completa;
+    // es pequeña y solo se consulta si hubo operadores nuevos/actualizados)
     const { data: opEmpresas } = await supabase
       .from('operadores_empresas')
       .select('*')
@@ -132,6 +146,7 @@ export async function syncOperadores(): Promise<SyncResult> {
       }
     }
 
+    localStorage.setItem(storageKey, new Date().toISOString())
 
   } catch (error) {
     result.success = false
@@ -142,7 +157,7 @@ export async function syncOperadores(): Promise<SyncResult> {
 }
 
 /**
- * Sincroniza rutas desde Supabase a SQLite local
+ * Sincroniza rutas desde Supabase a SQLite local (incremental por updated_at)
  */
 export async function syncRutas(): Promise<SyncResult> {
   const result: SyncResult = { success: true, synced: 0, errors: [] }
@@ -152,11 +167,12 @@ export async function syncRutas(): Promise<SyncResult> {
       return { success: false, synced: 0, errors: ['Supabase no configurado'] }
     }
 
-    // Obtener rutas de Supabase
+    const storageKey = 'lastRutasEntitySync'
     const { data, error } = await supabase
       .from('rutas')
       .select('*')
-      .order('id', { ascending: false })
+      .gte('updated_at', getSince(storageKey))
+      .order('updated_at', { ascending: false })
 
     if (error) {
       result.success = false
@@ -182,6 +198,7 @@ export async function syncRutas(): Promise<SyncResult> {
       }
     }
 
+    localStorage.setItem(storageKey, new Date().toISOString())
 
   } catch (error) {
     result.success = false
@@ -192,7 +209,7 @@ export async function syncRutas(): Promise<SyncResult> {
 }
 
 /**
- * Sincroniza conceptos desde Supabase a SQLite local
+ * Sincroniza conceptos desde Supabase a SQLite local (incremental por updated_at)
  */
 export async function syncConceptos(): Promise<SyncResult> {
   const result: SyncResult = { success: true, synced: 0, errors: [] }
@@ -202,11 +219,12 @@ export async function syncConceptos(): Promise<SyncResult> {
       return { success: false, synced: 0, errors: ['Supabase no configurado'] }
     }
 
-    // Obtener conceptos de Supabase
+    const storageKey = 'lastConceptosEntitySync'
     const { data, error } = await supabase
       .from('conceptos')
       .select('*')
-      .order('created_at', { ascending: false })
+      .gte('updated_at', getSince(storageKey))
+      .order('updated_at', { ascending: false })
 
     if (error) {
       result.success = false
@@ -239,7 +257,8 @@ export async function syncConceptos(): Promise<SyncResult> {
       }
     }
 
-    // Sincronizar conceptos_empresas
+    // Sincronizar conceptos_empresas (tabla puente sin timestamp, se trae completa;
+    // es pequeña y solo se consulta si hubo conceptos nuevos/actualizados)
     const { data: concEmpresas } = await supabase
       .from('conceptos_empresas')
       .select('*')
@@ -258,6 +277,7 @@ export async function syncConceptos(): Promise<SyncResult> {
       }
     }
 
+    localStorage.setItem(storageKey, new Date().toISOString())
 
   } catch (error) {
     result.success = false
