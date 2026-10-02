@@ -69,6 +69,7 @@ export class SyncRegistrosUseCase {
       }
 
       if (!remoteResult.success) {
+        await this.localRepository.markSyncFailed(registroId, remoteResult.error.message);
         return ResultFactory.fail(remoteResult.error);
       }
 
@@ -148,13 +149,20 @@ export class SyncRegistrosUseCase {
                 registroId: registro.id || 'unknown',
                 error: remoteResult.error.message,
               });
+              if (registro.id) {
+                await this.localRepository.markSyncFailed(registro.id, remoteResult.error.message);
+              }
             }
           } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
             failed++;
             errors.push({
               registroId: registro.id || 'unknown',
-              error: error instanceof Error ? error.message : String(error),
+              error: message,
             });
+            if (registro.id) {
+              await this.localRepository.markSyncFailed(registro.id, message);
+            }
           }
         }
       }

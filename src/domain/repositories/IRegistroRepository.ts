@@ -57,6 +57,12 @@ export interface IRegistroRepository {
   markAsSynced(id: string): Promise<Result<void>>;
 
   /**
+   * Registra un intento de sync fallido (incrementa contador + guarda error).
+   * Tras varios intentos, el registro deja de reintentarse automáticamente.
+   */
+  markSyncFailed(id: string, error: string): Promise<Result<void>>;
+
+  /**
    * Obtiene registros por rango de fechas
    */
   findByDateRange(startDate: Date, endDate: Date): Promise<Result<Registro[]>>;

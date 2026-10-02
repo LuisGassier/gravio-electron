@@ -134,6 +134,9 @@ function createTables() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS registros (
       id TEXT PRIMARY KEY,
+      id_offline TEXT,
+      sync_attempts INTEGER DEFAULT 0,
+      sync_last_error TEXT,
       clave_ruta INTEGER,
       placa_vehiculo TEXT NOT NULL,
       numero_economico TEXT,
@@ -166,6 +169,35 @@ function createTables() {
     if (!hasRegistradoPor) {
       db.exec('ALTER TABLE registros ADD COLUMN registrado_por TEXT')
       console.log('✅ Columna registrado_por agregada a tabla registros')
+    }
+
+    // id_offline: huella estable generada al crear el registro localmente.
+    // A diferencia de `id` (que Supabase también puede originar), id_offline
+    // nunca cambia y es la clave de conflicto del upsert hacia Supabase —
+    // evita que un mismo registro reintentado indefinidamente por causa de
+    // un fallo permanente (folio ya no vigente, límite roto, etc.) quede
+    // huérfano por depender de que `id` exista ya en el servidor.
+    const hasIdOffline = tableInfo.some((col: any) => col.name === 'id_offline')
+    if (!hasIdOffline) {
+      db.exec('ALTER TABLE registros ADD COLUMN id_offline TEXT')
+      db.exec('UPDATE registros SET id_offline = id WHERE id_offline IS NULL')
+      console.log('✅ Columna id_offline agregada a tabla registros')
+    }
+
+    // Contador de intentos de sync fallidos + último error, para frenar el
+    // reintento infinito de un registro que nunca podrá sincronizar
+    // (ver incidente de egress anómalo 2026-09-01: 235 registros
+    // reintentados cada 5 min indefinidamente por un bug ya corregido).
+    const hasSyncAttempts = tableInfo.some((col: any) => col.name === 'sync_attempts')
+    if (!hasSyncAttempts) {
+      db.exec('ALTER TABLE registros ADD COLUMN sync_attempts INTEGER DEFAULT 0')
+      console.log('✅ Columna sync_attempts agregada a tabla registros')
+    }
+
+    const hasSyncLastError = tableInfo.some((col: any) => col.name === 'sync_last_error')
+    if (!hasSyncLastError) {
+      db.exec('ALTER TABLE registros ADD COLUMN sync_last_error TEXT')
+      console.log('✅ Columna sync_last_error agregada a tabla registros')
     }
   } catch (error) {
     console.warn('⚠️ Error al verificar/agregar columna registrado_por:', error)
@@ -244,7 +276,8 @@ function createTables() {
     CREATE INDEX IF NOT EXISTS idx_registros_id ON registros(id);
     CREATE INDEX IF NOT EXISTS idx_registros_fecha_entrada ON registros(fecha_entrada);
     CREATE INDEX IF NOT EXISTS idx_registros_pending ON registros(peso_salida) WHERE peso_salida IS NULL;
-    CREATE INDEX IF NOT EXISTS idx_registros_unsynced ON registros(sincronizado, updated_at) WHERE sincronizado = 0;
+    CREATE INDEX IF NOT EXISTS idx_registros_unsynced ON registros(sincronizado, updated_at) WHERE sincronizado = 0 AND sync_attempts < 5;
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_registros_id_offline ON registros(id_offline) WHERE id_offline IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_registros_empresa_folio ON registros(clave_empresa, folio DESC) WHERE folio IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_registros_folio_lookup ON registros(folio) WHERE folio IS NOT NULL;
     -- Unique constraint on folio per empresa (prevents duplicates)

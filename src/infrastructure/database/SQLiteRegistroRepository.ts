@@ -72,15 +72,16 @@ export class SQLiteRegistroRepository implements IRegistroRepository {
 
       const query = `
         INSERT INTO registros (
-          id, folio, clave_ruta, ruta, placa_vehiculo, numero_economico,
+          id, id_offline, folio, clave_ruta, ruta, placa_vehiculo, numero_economico,
           clave_operador, operador, clave_empresa, clave_concepto, concepto_id,
           peso_entrada, peso_salida, fecha_entrada, fecha_salida, tipo_pesaje, observaciones,
           sincronizado, fecha_registro, created_at, updated_at, registrado_por
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `;
 
       const params = [
         id,
+        id, // id_offline: huella estable, nunca cambia después de la creación local
         registro.folio || null,
         registro.claveRuta,
         registro.ruta,
@@ -110,6 +111,7 @@ export class SQLiteRegistroRepository implements IRegistroRepository {
       const savedRegistro = Registro.create({
         ...registro.toObject(),
         id,
+        idOffline: id, // huella estable, igual al id generado en esta creación local
         fechaRegistro: new Date(now),
         createdAt: new Date(now),
         updatedAt: new Date(now),
@@ -316,8 +318,9 @@ export class SQLiteRegistroRepository implements IRegistroRepository {
   async findUnsynchronized(): Promise<Result<Registro[]>> {
     try {
       const query = `
-        SELECT * FROM registros 
+        SELECT * FROM registros
         WHERE sincronizado = 0
+        AND sync_attempts < 5
         ORDER BY created_at ASC
       `;
 
@@ -344,8 +347,8 @@ export class SQLiteRegistroRepository implements IRegistroRepository {
   async markAsSynced(id: string): Promise<Result<void>> {
     try {
       const query = `
-        UPDATE registros 
-        SET sincronizado = 1, updated_at = ?
+        UPDATE registros
+        SET sincronizado = 1, sync_attempts = 0, sync_last_error = NULL, updated_at = ?
         WHERE id = ?
       `;
 
@@ -354,6 +357,28 @@ export class SQLiteRegistroRepository implements IRegistroRepository {
       return ResultFactory.ok(undefined);
     } catch (error) {
       return ResultFactory.fromError(error);
+    }
+  }
+
+  /**
+   * Registra un intento de sync fallido: incrementa el contador y guarda el
+   * error. Tras 5 intentos, findUnsynchronized() deja de traer el registro
+   * automáticamente (protección contra reintento infinito, ver incidente de
+   * egress anómalo 2026-09-01).
+   */
+  async markSyncFailed(id: string, error: string): Promise<Result<void>> {
+    try {
+      const query = `
+        UPDATE registros
+        SET sync_attempts = sync_attempts + 1, sync_last_error = ?, updated_at = ?
+        WHERE id = ?
+      `;
+
+      await window.electron.db.run(query, [error.slice(0, 500), new Date().toISOString(), id]);
+
+      return ResultFactory.ok(undefined);
+    } catch (err) {
+      return ResultFactory.fromError(err);
     }
   }
 
@@ -438,6 +463,7 @@ export class SQLiteRegistroRepository implements IRegistroRepository {
     try {
       const props: RegistroProps = {
         id: row.id,
+        idOffline: row.id_offline || row.id,
         folio: row.folio || undefined,
         claveRuta: row.clave_ruta,
         ruta: row.ruta,

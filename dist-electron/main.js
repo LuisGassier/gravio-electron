@@ -66,7 +66,7 @@ function Uv() {
   }
   Ts = r;
   function r(i) {
-    e.hasOwnProperty("O_SYMLINK") && process.version.match(/^v0\.6\.[0-2]|^v0\.5\./) && u(i), i.lutimes || o(i), i.chown = d(i.chown), i.fchown = d(i.fchown), i.lchown = d(i.lchown), i.chmod = c(i.chmod), i.fchmod = c(i.fchmod), i.lchmod = c(i.lchmod), i.chownSync = f(i.chownSync), i.fchownSync = f(i.fchownSync), i.lchownSync = f(i.lchownSync), i.chmodSync = s(i.chmodSync), i.fchmodSync = s(i.fchmodSync), i.lchmodSync = s(i.lchmodSync), i.stat = m(i.stat), i.fstat = m(i.fstat), i.lstat = m(i.lstat), i.statSync = y(i.statSync), i.fstatSync = y(i.fstatSync), i.lstatSync = y(i.lstatSync), i.chmod && !i.lchmod && (i.lchmod = function(h, g, p) {
+    e.hasOwnProperty("O_SYMLINK") && process.version.match(/^v0\.6\.[0-2]|^v0\.5\./) && c(i), i.lutimes || o(i), i.chown = d(i.chown), i.fchown = d(i.fchown), i.lchown = d(i.lchown), i.chmod = u(i.chmod), i.fchmod = u(i.fchmod), i.lchmod = u(i.lchmod), i.chownSync = f(i.chownSync), i.fchownSync = f(i.fchownSync), i.lchownSync = f(i.lchownSync), i.chmodSync = s(i.chmodSync), i.fchmodSync = s(i.fchmodSync), i.lchmodSync = s(i.lchmodSync), i.stat = m(i.stat), i.fstat = m(i.fstat), i.lstat = m(i.lstat), i.statSync = y(i.statSync), i.fstatSync = y(i.fstatSync), i.lstatSync = y(i.lstatSync), i.chmod && !i.lchmod && (i.lchmod = function(h, g, p) {
       p && process.nextTick(p);
     }, i.lchmodSync = function() {
     }), i.chown && !i.lchown && (i.lchown = function(h, g, p, E) {
@@ -116,7 +116,7 @@ function Uv() {
           }
       };
     })(i.readSync);
-    function u(h) {
+    function c(h) {
       h.lchmod = function(g, p, E) {
         h.open(
           g,
@@ -182,7 +182,7 @@ function Uv() {
       }, h.lutimesSync = function() {
       });
     }
-    function c(h) {
+    function u(h) {
       return h && function(g, p, E) {
         return h.call(i, g, p, function(b) {
           v(b) && (b = null), E && E.apply(this, arguments);
@@ -252,10 +252,10 @@ function jv() {
     function n(r, i) {
       if (!(this instanceof n)) return new n(r, i);
       e.call(this);
-      var u = this;
+      var c = this;
       this.path = r, this.fd = null, this.readable = !0, this.paused = !1, this.flags = "r", this.mode = 438, this.bufferSize = 64 * 1024, i = i || {};
-      for (var o = Object.keys(i), c = 0, s = o.length; c < s; c++) {
-        var d = o[c];
+      for (var o = Object.keys(i), u = 0, s = o.length; u < s; u++) {
+        var d = o[u];
         this[d] = i[d];
       }
       if (this.encoding && this.setEncoding(this.encoding), this.start !== void 0) {
@@ -271,23 +271,23 @@ function jv() {
       }
       if (this.fd !== null) {
         process.nextTick(function() {
-          u._read();
+          c._read();
         });
         return;
       }
       a.open(this.path, this.flags, this.mode, function(f, m) {
         if (f) {
-          u.emit("error", f), u.readable = !1;
+          c.emit("error", f), c.readable = !1;
           return;
         }
-        u.fd = m, u.emit("open", m), u._read();
+        c.fd = m, c.emit("open", m), c._read();
       });
     }
     function l(r, i) {
       if (!(this instanceof l)) return new l(r, i);
       e.call(this), this.path = r, this.fd = null, this.writable = !0, this.flags = "w", this.encoding = "binary", this.mode = 438, this.bytesWritten = 0, i = i || {};
-      for (var u = Object.keys(i), o = 0, c = u.length; o < c; o++) {
-        var s = u[o];
+      for (var c = Object.keys(i), o = 0, u = c.length; o < u; o++) {
+        var s = c[o];
         this[s] = i[s];
       }
       if (this.start !== void 0) {
@@ -328,7 +328,7 @@ function gt() {
   Vl = 1;
   var e = At, t = Uv(), a = jv(), n = Mv(), l = Ku, r, i;
   typeof Symbol == "function" && typeof Symbol.for == "function" ? (r = Symbol.for("graceful-fs.queue"), i = Symbol.for("graceful-fs.previous")) : (r = "___graceful-fs.queue", i = "___graceful-fs.previous");
-  function u() {
+  function c() {
   }
   function o(h, g) {
     Object.defineProperty(h, r, {
@@ -337,8 +337,8 @@ function gt() {
       }
     });
   }
-  var c = u;
-  if (l.debuglog ? c = l.debuglog("gfs4") : /\bgfs4\b/i.test(process.env.NODE_DEBUG || "") && (c = function() {
+  var u = c;
+  if (l.debuglog ? u = l.debuglog("gfs4") : /\bgfs4\b/i.test(process.env.NODE_DEBUG || "") && (u = function() {
     var h = l.format.apply(l, arguments);
     h = "GFS4: " + h.split(/\n/).join(`
 GFS4: `), console.error(h);
@@ -361,7 +361,7 @@ GFS4: `), console.error(h);
         value: h
       }), g;
     })(e.closeSync), /\bgfs4\b/i.test(process.env.NODE_DEBUG || "") && process.on("exit", function() {
-      c(e[r]), Ty.equal(e[r].length, 0);
+      u(e[r]), Ty.equal(e[r].length, 0);
     });
   }
   Ot[r] || o(Ot, e[r]), zn = d(n(e)), process.env.TEST_GRACEFUL_FS_GLOBAL_PATCH && !e.__patched && (zn = d(e), e.__patched = !0);
@@ -525,7 +525,7 @@ GFS4: `), console.error(h);
     return h;
   }
   function f(h) {
-    c("ENQUEUE", h[0].name, h[1]), e[r].push(h), v();
+    u("ENQUEUE", h[0].name, h[1]), e[r].push(h), v();
   }
   var m;
   function y() {
@@ -537,14 +537,14 @@ GFS4: `), console.error(h);
     if (clearTimeout(m), m = void 0, e[r].length !== 0) {
       var h = e[r].shift(), g = h[0], p = h[1], E = h[2], b = h[3], $ = h[4];
       if (b === void 0)
-        c("RETRY", g.name, p), g.apply(null, p);
+        u("RETRY", g.name, p), g.apply(null, p);
       else if (Date.now() - b >= 6e4) {
-        c("TIMEOUT", g.name, p);
+        u("TIMEOUT", g.name, p);
         var _ = p.pop();
         typeof _ == "function" && _.call(null, E);
       } else {
         var w = Date.now() - $, T = Math.max($ - b, 1), P = Math.min(T * 1.2, 100);
-        w >= P ? (c("RETRY", g.name, p), g.apply(null, p.concat([b]))) : e[r].push(h);
+        w >= P ? (u("RETRY", g.name, p), g.apply(null, p.concat([b]))) : e[r].push(h);
       }
       m === void 0 && (m = setTimeout(v, 0));
     }
@@ -594,25 +594,25 @@ function Jr() {
       e[l] = t(a[l]);
     }), e.exists = function(l, r) {
       return typeof r == "function" ? a.exists(l, r) : new Promise((i) => a.exists(l, i));
-    }, e.read = function(l, r, i, u, o, c) {
-      return typeof c == "function" ? a.read(l, r, i, u, o, c) : new Promise((s, d) => {
-        a.read(l, r, i, u, o, (f, m, y) => {
+    }, e.read = function(l, r, i, c, o, u) {
+      return typeof u == "function" ? a.read(l, r, i, c, o, u) : new Promise((s, d) => {
+        a.read(l, r, i, c, o, (f, m, y) => {
           if (f) return d(f);
           s({ bytesRead: m, buffer: y });
         });
       });
     }, e.write = function(l, r, ...i) {
-      return typeof i[i.length - 1] == "function" ? a.write(l, r, ...i) : new Promise((u, o) => {
-        a.write(l, r, ...i, (c, s, d) => {
-          if (c) return o(c);
-          u({ bytesWritten: s, buffer: d });
+      return typeof i[i.length - 1] == "function" ? a.write(l, r, ...i) : new Promise((c, o) => {
+        a.write(l, r, ...i, (u, s, d) => {
+          if (u) return o(u);
+          c({ bytesWritten: s, buffer: d });
         });
       });
     }, typeof a.writev == "function" && (e.writev = function(l, r, ...i) {
-      return typeof i[i.length - 1] == "function" ? a.writev(l, r, ...i) : new Promise((u, o) => {
-        a.writev(l, r, ...i, (c, s, d) => {
-          if (c) return o(c);
-          u({ bytesWritten: s, buffers: d });
+      return typeof i[i.length - 1] == "function" ? a.writev(l, r, ...i) : new Promise((c, o) => {
+        a.writev(l, r, ...i, (u, s, d) => {
+          if (u) return o(u);
+          c({ bytesWritten: s, buffers: d });
         });
       });
     }), typeof a.realpath.native == "function" ? e.realpath.native = t(a.realpath.native) : process.emitWarning(
@@ -684,11 +684,11 @@ function Cy() {
   Xl = 1;
   const e = gt();
   function t(n, l, r, i) {
-    e.open(n, "r+", (u, o) => {
-      if (u) return i(u);
-      e.futimes(o, l, r, (c) => {
+    e.open(n, "r+", (c, o) => {
+      if (c) return i(c);
+      e.futimes(o, l, r, (u) => {
         e.close(o, (s) => {
-          i && i(c || s);
+          i && i(u || s);
         });
       });
     });
@@ -733,7 +733,7 @@ function Qr() {
       if (g) return h(g);
       const { srcStat: E, destStat: b } = p;
       if (b) {
-        if (c(E, b)) {
+        if (u(E, b)) {
           const $ = t.basename(f), _ = t.basename(m);
           return y === "move" && $ !== _ && $.toLowerCase() === _.toLowerCase() ? h(null, { srcStat: E, destStat: b, isChangingCase: !0 }) : h(new Error("Source and destination must not be the same."));
         }
@@ -748,7 +748,7 @@ function Qr() {
   function i(f, m, y, v) {
     const { srcStat: h, destStat: g } = l(f, m, v);
     if (g) {
-      if (c(h, g)) {
+      if (u(h, g)) {
         const p = t.basename(f), E = t.basename(m);
         if (y === "move" && p !== E && p.toLowerCase() === E.toLowerCase())
           return { srcStat: h, destStat: g, isChangingCase: !0 };
@@ -763,10 +763,10 @@ function Qr() {
       throw new Error(d(f, m, y));
     return { srcStat: h, destStat: g };
   }
-  function u(f, m, y, v, h) {
+  function c(f, m, y, v, h) {
     const g = t.resolve(t.dirname(f)), p = t.resolve(t.dirname(y));
     if (p === g || p === t.parse(p).root) return h();
-    e.stat(p, { bigint: !0 }, (E, b) => E ? E.code === "ENOENT" ? h() : h(E) : c(m, b) ? h(new Error(d(f, y, v))) : u(f, m, p, v, h));
+    e.stat(p, { bigint: !0 }, (E, b) => E ? E.code === "ENOENT" ? h() : h(E) : u(m, b) ? h(new Error(d(f, y, v))) : c(f, m, p, v, h));
   }
   function o(f, m, y, v) {
     const h = t.resolve(t.dirname(f)), g = t.resolve(t.dirname(y));
@@ -778,11 +778,11 @@ function Qr() {
       if (E.code === "ENOENT") return;
       throw E;
     }
-    if (c(m, p))
+    if (u(m, p))
       throw new Error(d(f, y, v));
     return o(f, m, g, v);
   }
-  function c(f, m) {
+  function u(f, m) {
     return m.ino && m.dev && m.ino === f.ino && m.dev === f.dev;
   }
   function s(f, m) {
@@ -795,10 +795,10 @@ function Qr() {
   return Ds = {
     checkPaths: r,
     checkPathsSync: i,
-    checkParentPaths: u,
+    checkParentPaths: c,
     checkParentPathsSync: o,
     isSrcSubdir: s,
-    areIdentical: c
+    areIdentical: u
   }, Ds;
 }
 var Ls, Yl;
@@ -817,10 +817,10 @@ function Gv() {
     ), r.checkPaths(q, M, "copy", K, (F, Y) => {
       if (F) return L(F);
       const { srcStat: B, destStat: W } = Y;
-      r.checkParentPaths(q, B, M, "copy", (Z) => Z ? L(Z) : K.filter ? o(u, W, q, M, K, L) : u(W, q, M, K, L));
+      r.checkParentPaths(q, B, M, "copy", (Z) => Z ? L(Z) : K.filter ? o(c, W, q, M, K, L) : c(W, q, M, K, L));
     });
   }
-  function u(q, M, K, L, F) {
+  function c(q, M, K, L, F) {
     const Y = t.dirname(K);
     n(Y, (B, W) => {
       if (B) return F(B);
@@ -831,7 +831,7 @@ function Gv() {
   function o(q, M, K, L, F, Y) {
     Promise.resolve(F.filter(K, L)).then((B) => B ? q(M, K, L, F, Y) : Y(), (B) => Y(B));
   }
-  function c(q, M, K, L, F) {
+  function u(q, M, K, L, F) {
     return L.filter ? o(s, q, M, K, L, F) : s(q, M, K, L, F);
   }
   function s(q, M, K, L, F) {
@@ -887,7 +887,7 @@ function Gv() {
     r.checkPaths(B, W, "copy", F, (Z, V) => {
       if (Z) return Y(Z);
       const { destStat: C } = V;
-      c(C, B, W, F, (j) => j ? Y(j) : w(q, K, L, F, Y));
+      u(C, B, W, F, (j) => j ? Y(j) : w(q, K, L, F, Y));
     });
   }
   function P(q, M, K, L, F) {
@@ -925,18 +925,18 @@ function Bv() {
     const q = t.dirname(P);
     return e.existsSync(q) || a(q), o(w, T, P, G);
   }
-  function u(w, T, P, G) {
+  function c(w, T, P, G) {
     if (!(G.filter && !G.filter(T, P)))
       return o(w, T, P, G);
   }
   function o(w, T, P, G) {
     const M = (G.dereference ? e.statSync : e.lstatSync)(T);
     if (M.isDirectory()) return g(M, w, T, P, G);
-    if (M.isFile() || M.isCharacterDevice() || M.isBlockDevice()) return c(M, w, T, P, G);
+    if (M.isFile() || M.isCharacterDevice() || M.isBlockDevice()) return u(M, w, T, P, G);
     if (M.isSymbolicLink()) return $(w, T, P, G);
     throw M.isSocket() ? new Error(`Cannot copy a socket file: ${T}`) : M.isFIFO() ? new Error(`Cannot copy a FIFO pipe: ${T}`) : new Error(`Unknown file: ${T}`);
   }
-  function c(w, T, P, G, q) {
+  function u(w, T, P, G, q) {
     return T ? s(w, P, G, q) : d(w, P, G, q);
   }
   function s(w, T, P, G) {
@@ -975,7 +975,7 @@ function Bv() {
   }
   function b(w, T, P, G) {
     const q = t.join(T, w), M = t.join(P, w), { destStat: K } = l.checkPathsSync(q, M, "copy", G);
-    return u(K, q, M, G);
+    return c(K, q, M, G);
   }
   function $(w, T, P, G) {
     let q = e.readlinkSync(T);
@@ -1046,26 +1046,26 @@ function Hv() {
       if (g && g.code === "ENOENT")
         return h(null);
       if (g && g.code === "EPERM" && n)
-        return u(y, v, g, h);
-      if (p && p.isDirectory())
         return c(y, v, g, h);
+      if (p && p.isDirectory())
+        return u(y, v, g, h);
       v.unlink(y, (E) => {
         if (E) {
           if (E.code === "ENOENT")
             return h(null);
           if (E.code === "EPERM")
-            return n ? u(y, v, E, h) : c(y, v, E, h);
+            return n ? c(y, v, E, h) : u(y, v, E, h);
           if (E.code === "EISDIR")
-            return c(y, v, E, h);
+            return u(y, v, E, h);
         }
         return h(E);
       });
     });
   }
-  function u(y, v, h, g) {
+  function c(y, v, h, g) {
     a(y), a(v), a(typeof g == "function"), v.chmod(y, 438, (p) => {
       p ? g(p.code === "ENOENT" ? null : h) : v.stat(y, (E, b) => {
-        E ? g(E.code === "ENOENT" ? null : h) : b.isDirectory() ? c(y, v, h, g) : v.unlink(y, g);
+        E ? g(E.code === "ENOENT" ? null : h) : b.isDirectory() ? u(y, v, h, g) : v.unlink(y, g);
       });
     });
   }
@@ -1088,7 +1088,7 @@ function Hv() {
     }
     g.isDirectory() ? f(y, v, h) : v.unlinkSync(y);
   }
-  function c(y, v, h, g) {
+  function u(y, v, h, g) {
     a(y), a(v), a(typeof g == "function"), v.rmdir(y, (p) => {
       p && (p.code === "ENOTEMPTY" || p.code === "EEXIST" || p.code === "EPERM") ? s(y, v, g) : p && p.code === "ENOTDIR" ? g(h) : g(p);
     });
@@ -1180,23 +1180,23 @@ function zv() {
   if (tf) return js;
   tf = 1;
   const e = wt().fromPromise, t = /* @__PURE__ */ Jr(), a = Ge, n = /* @__PURE__ */ Mt(), l = /* @__PURE__ */ es(), r = e(async function(o) {
-    let c;
+    let u;
     try {
-      c = await t.readdir(o);
+      u = await t.readdir(o);
     } catch {
       return n.mkdirs(o);
     }
-    return Promise.all(c.map((s) => l.remove(a.join(o, s))));
+    return Promise.all(u.map((s) => l.remove(a.join(o, s))));
   });
-  function i(u) {
+  function i(c) {
     let o;
     try {
-      o = t.readdirSync(u);
+      o = t.readdirSync(c);
     } catch {
-      return n.mkdirsSync(u);
+      return n.mkdirsSync(c);
     }
-    o.forEach((c) => {
-      c = a.join(u, c), l.removeSync(c);
+    o.forEach((u) => {
+      u = a.join(c, u), l.removeSync(u);
     });
   }
   return js = {
@@ -1211,41 +1211,41 @@ function Kv() {
   if (rf) return Ms;
   rf = 1;
   const e = wt().fromCallback, t = Ge, a = gt(), n = /* @__PURE__ */ Mt();
-  function l(i, u) {
+  function l(i, c) {
     function o() {
-      a.writeFile(i, "", (c) => {
-        if (c) return u(c);
-        u();
+      a.writeFile(i, "", (u) => {
+        if (u) return c(u);
+        c();
       });
     }
-    a.stat(i, (c, s) => {
-      if (!c && s.isFile()) return u();
+    a.stat(i, (u, s) => {
+      if (!u && s.isFile()) return c();
       const d = t.dirname(i);
       a.stat(d, (f, m) => {
         if (f)
           return f.code === "ENOENT" ? n.mkdirs(d, (y) => {
-            if (y) return u(y);
+            if (y) return c(y);
             o();
-          }) : u(f);
+          }) : c(f);
         m.isDirectory() ? o() : a.readdir(d, (y) => {
-          if (y) return u(y);
+          if (y) return c(y);
         });
       });
     });
   }
   function r(i) {
-    let u;
+    let c;
     try {
-      u = a.statSync(i);
+      c = a.statSync(i);
     } catch {
     }
-    if (u && u.isFile()) return;
+    if (c && c.isFile()) return;
     const o = t.dirname(i);
     try {
       a.statSync(o).isDirectory() || a.readdirSync(o);
-    } catch (c) {
-      if (c && c.code === "ENOENT") n.mkdirsSync(o);
-      else throw c;
+    } catch (u) {
+      if (u && u.code === "ENOENT") n.mkdirsSync(o);
+      else throw u;
     }
     a.writeFileSync(i, "");
   }
@@ -1259,34 +1259,34 @@ function Xv() {
   if (nf) return xs;
   nf = 1;
   const e = wt().fromCallback, t = Ge, a = gt(), n = /* @__PURE__ */ Mt(), l = Cr().pathExists, { areIdentical: r } = /* @__PURE__ */ Qr();
-  function i(o, c, s) {
+  function i(o, u, s) {
     function d(f, m) {
       a.link(f, m, (y) => {
         if (y) return s(y);
         s(null);
       });
     }
-    a.lstat(c, (f, m) => {
+    a.lstat(u, (f, m) => {
       a.lstat(o, (y, v) => {
         if (y)
           return y.message = y.message.replace("lstat", "ensureLink"), s(y);
         if (m && r(v, m)) return s(null);
-        const h = t.dirname(c);
+        const h = t.dirname(u);
         l(h, (g, p) => {
           if (g) return s(g);
-          if (p) return d(o, c);
+          if (p) return d(o, u);
           n.mkdirs(h, (E) => {
             if (E) return s(E);
-            d(o, c);
+            d(o, u);
           });
         });
       });
     });
   }
-  function u(o, c) {
+  function c(o, u) {
     let s;
     try {
-      s = a.lstatSync(c);
+      s = a.lstatSync(u);
     } catch {
     }
     try {
@@ -1295,12 +1295,12 @@ function Xv() {
     } catch (m) {
       throw m.message = m.message.replace("lstat", "ensureLink"), m;
     }
-    const d = t.dirname(c);
-    return a.existsSync(d) || n.mkdirsSync(d), a.linkSync(o, c);
+    const d = t.dirname(u);
+    return a.existsSync(d) || n.mkdirsSync(d), a.linkSync(o, u);
   }
   return xs = {
     createLink: e(i),
-    createLinkSync: u
+    createLinkSync: c
   }, xs;
 }
 var Vs, af;
@@ -1308,39 +1308,39 @@ function Wv() {
   if (af) return Vs;
   af = 1;
   const e = Ge, t = gt(), a = Cr().pathExists;
-  function n(r, i, u) {
+  function n(r, i, c) {
     if (e.isAbsolute(r))
-      return t.lstat(r, (o) => o ? (o.message = o.message.replace("lstat", "ensureSymlink"), u(o)) : u(null, {
+      return t.lstat(r, (o) => o ? (o.message = o.message.replace("lstat", "ensureSymlink"), c(o)) : c(null, {
         toCwd: r,
         toDst: r
       }));
     {
-      const o = e.dirname(i), c = e.join(o, r);
-      return a(c, (s, d) => s ? u(s) : d ? u(null, {
-        toCwd: c,
+      const o = e.dirname(i), u = e.join(o, r);
+      return a(u, (s, d) => s ? c(s) : d ? c(null, {
+        toCwd: u,
         toDst: r
-      }) : t.lstat(r, (f) => f ? (f.message = f.message.replace("lstat", "ensureSymlink"), u(f)) : u(null, {
+      }) : t.lstat(r, (f) => f ? (f.message = f.message.replace("lstat", "ensureSymlink"), c(f)) : c(null, {
         toCwd: r,
         toDst: e.relative(o, r)
       })));
     }
   }
   function l(r, i) {
-    let u;
+    let c;
     if (e.isAbsolute(r)) {
-      if (u = t.existsSync(r), !u) throw new Error("absolute srcpath does not exist");
+      if (c = t.existsSync(r), !c) throw new Error("absolute srcpath does not exist");
       return {
         toCwd: r,
         toDst: r
       };
     } else {
-      const o = e.dirname(i), c = e.join(o, r);
-      if (u = t.existsSync(c), u)
+      const o = e.dirname(i), u = e.join(o, r);
+      if (c = t.existsSync(u), c)
         return {
-          toCwd: c,
+          toCwd: u,
           toDst: r
         };
-      if (u = t.existsSync(r), !u) throw new Error("relative srcpath does not exist");
+      if (c = t.existsSync(r), !c) throw new Error("relative srcpath does not exist");
       return {
         toCwd: r,
         toDst: e.relative(o, r)
@@ -1359,9 +1359,9 @@ function Yv() {
   const e = gt();
   function t(n, l, r) {
     if (r = typeof l == "function" ? l : r, l = typeof l == "function" ? !1 : l, l) return r(null, l);
-    e.lstat(n, (i, u) => {
+    e.lstat(n, (i, c) => {
       if (i) return r(null, "file");
-      l = u && u.isDirectory() ? "dir" : "file", r(null, l);
+      l = c && c.isDirectory() ? "dir" : "file", r(null, l);
     });
   }
   function a(n, l) {
@@ -1383,7 +1383,7 @@ var Bs, of;
 function Jv() {
   if (of) return Bs;
   of = 1;
-  const e = wt().fromCallback, t = Ge, a = /* @__PURE__ */ Jr(), n = /* @__PURE__ */ Mt(), l = n.mkdirs, r = n.mkdirsSync, i = /* @__PURE__ */ Wv(), u = i.symlinkPaths, o = i.symlinkPathsSync, c = /* @__PURE__ */ Yv(), s = c.symlinkType, d = c.symlinkTypeSync, f = Cr().pathExists, { areIdentical: m } = /* @__PURE__ */ Qr();
+  const e = wt().fromCallback, t = Ge, a = /* @__PURE__ */ Jr(), n = /* @__PURE__ */ Mt(), l = n.mkdirs, r = n.mkdirsSync, i = /* @__PURE__ */ Wv(), c = i.symlinkPaths, o = i.symlinkPathsSync, u = /* @__PURE__ */ Yv(), s = u.symlinkType, d = u.symlinkTypeSync, f = Cr().pathExists, { areIdentical: m } = /* @__PURE__ */ Qr();
   function y(g, p, E, b) {
     b = typeof E == "function" ? E : b, E = typeof E == "function" ? !1 : E, a.lstat(p, ($, _) => {
       !$ && _.isSymbolicLink() ? Promise.all([
@@ -1396,7 +1396,7 @@ function Jv() {
     });
   }
   function v(g, p, E, b) {
-    u(g, p, ($, _) => {
+    c(g, p, ($, _) => {
       if ($) return b($);
       g = _.toDst, s(_.toCwd, E, (w, T) => {
         if (w) return b(w);
@@ -1461,8 +1461,8 @@ function Wu() {
   uf = 1;
   function e(a, { EOL: n = `
 `, finalEOL: l = !0, replacer: r = null, spaces: i } = {}) {
-    const u = l ? n : "";
-    return JSON.stringify(a, r, i).replace(/\n/g, n) + u;
+    const c = l ? n : "";
+    return JSON.stringify(a, r, i).replace(/\n/g, n) + c;
   }
   function t(a) {
     return Buffer.isBuffer(a) && (a = a.toString("utf8")), a.replace(/^\uFEFF/, "");
@@ -1508,12 +1508,12 @@ function Zv() {
       return null;
     }
   }
-  async function u(s, d, f = {}) {
+  async function c(s, d, f = {}) {
     const m = f.fs || e, y = a(d, f);
     await t.fromCallback(m.writeFile)(s, y, f);
   }
-  const o = t.fromPromise(u);
-  function c(s, d, f = {}) {
+  const o = t.fromPromise(c);
+  function u(s, d, f = {}) {
     const m = f.fs || e, y = a(d, f);
     return m.writeFileSync(s, y, f);
   }
@@ -1521,7 +1521,7 @@ function Zv() {
     readFile: r,
     readFileSync: i,
     writeFile: o,
-    writeFileSync: c
+    writeFileSync: u
   }, Ks;
 }
 var Xs, ff;
@@ -1542,23 +1542,23 @@ function Yu() {
   if (df) return Ws;
   df = 1;
   const e = wt().fromCallback, t = gt(), a = Ge, n = /* @__PURE__ */ Mt(), l = Cr().pathExists;
-  function r(u, o, c, s) {
-    typeof c == "function" && (s = c, c = "utf8");
-    const d = a.dirname(u);
+  function r(c, o, u, s) {
+    typeof u == "function" && (s = u, u = "utf8");
+    const d = a.dirname(c);
     l(d, (f, m) => {
       if (f) return s(f);
-      if (m) return t.writeFile(u, o, c, s);
+      if (m) return t.writeFile(c, o, u, s);
       n.mkdirs(d, (y) => {
         if (y) return s(y);
-        t.writeFile(u, o, c, s);
+        t.writeFile(c, o, u, s);
       });
     });
   }
-  function i(u, ...o) {
-    const c = a.dirname(u);
-    if (t.existsSync(c))
-      return t.writeFileSync(u, ...o);
-    n.mkdirsSync(c), t.writeFileSync(u, ...o);
+  function i(c, ...o) {
+    const u = a.dirname(c);
+    if (t.existsSync(u))
+      return t.writeFileSync(c, ...o);
+    n.mkdirsSync(u), t.writeFileSync(c, ...o);
   }
   return Ws = {
     outputFile: e(r),
@@ -1599,7 +1599,7 @@ function i_() {
   if (gf) return Zs;
   gf = 1;
   const e = gt(), t = Ge, a = Xu().copy, n = es().remove, l = Mt().mkdirp, r = Cr().pathExists, i = /* @__PURE__ */ Qr();
-  function u(f, m, y, v) {
+  function c(f, m, y, v) {
     typeof y == "function" && (v = y, y = {}), y = y || {};
     const h = y.overwrite || y.clobber || !1;
     i.checkPaths(f, m, "move", y, (g, p) => {
@@ -1607,8 +1607,8 @@ function i_() {
       const { srcStat: E, isChangingCase: b = !1 } = p;
       i.checkParentPaths(f, E, m, "move", ($) => {
         if ($) return v($);
-        if (o(m)) return c(f, m, h, b, v);
-        l(t.dirname(m), (_) => _ ? v(_) : c(f, m, h, b, v));
+        if (o(m)) return u(f, m, h, b, v);
+        l(t.dirname(m), (_) => _ ? v(_) : u(f, m, h, b, v));
       });
     });
   }
@@ -1616,7 +1616,7 @@ function i_() {
     const m = t.dirname(f);
     return t.parse(m).root === m;
   }
-  function c(f, m, y, v, h) {
+  function u(f, m, y, v, h) {
     if (v) return s(f, m, y, h);
     if (y)
       return n(m, (g) => g ? h(g) : s(f, m, y, h));
@@ -1631,7 +1631,7 @@ function i_() {
       errorOnExist: !0
     }, (g) => g ? v(g) : n(f, v));
   }
-  return Zs = u, Zs;
+  return Zs = c, Zs;
 }
 var eo, yf;
 function a_() {
@@ -1641,20 +1641,20 @@ function a_() {
   function i(d, f, m) {
     m = m || {};
     const y = m.overwrite || m.clobber || !1, { srcStat: v, isChangingCase: h = !1 } = r.checkPathsSync(d, f, "move", m);
-    return r.checkParentPathsSync(d, v, f, "move"), u(f) || l(t.dirname(f)), o(d, f, y, h);
+    return r.checkParentPathsSync(d, v, f, "move"), c(f) || l(t.dirname(f)), o(d, f, y, h);
   }
-  function u(d) {
+  function c(d) {
     const f = t.dirname(d);
     return t.parse(f).root === f;
   }
   function o(d, f, m, y) {
-    if (y) return c(d, f, m);
+    if (y) return u(d, f, m);
     if (m)
-      return n(f), c(d, f, m);
+      return n(f), u(d, f, m);
     if (e.existsSync(f)) throw new Error("dest already exists.");
-    return c(d, f, m);
+    return u(d, f, m);
   }
-  function c(d, f, m) {
+  function u(d, f, m) {
     try {
       e.renameSync(d, f);
     } catch (y) {
@@ -1730,11 +1730,11 @@ function Ju() {
           }
       };
       let i = null;
-      return new Promise((u, o) => {
-        let c = null;
+      return new Promise((c, o) => {
+        let u = null;
         if (i = () => {
           try {
-            c != null && (c(), c = null);
+            u != null && (u(), u = null);
           } finally {
             o(new a());
           }
@@ -1742,11 +1742,11 @@ function Ju() {
           i();
           return;
         }
-        this.onCancel(i), l(u, o, (s) => {
-          c = s;
+        this.onCancel(i), l(c, o, (s) => {
+          u = s;
         });
-      }).then((u) => (r(), u)).catch((u) => {
-        throw r(), u;
+      }).then((c) => (r(), c)).catch((c) => {
+        throw r(), c;
       });
     }
     removeParentCancelHandler() {
@@ -1790,7 +1790,7 @@ function o_() {
     if (f === "string" && s.length > 0)
       return i(s);
     if (f === "number" && isFinite(s))
-      return d.long ? o(s) : u(s);
+      return d.long ? o(s) : c(s);
     throw new Error(
       "val is not a non-empty string or a valid number. val=" + JSON.stringify(s)
     );
@@ -1847,15 +1847,15 @@ function o_() {
       }
     }
   }
-  function u(s) {
+  function c(s) {
     var d = Math.abs(s);
     return d >= n ? Math.round(s / n) + "d" : d >= a ? Math.round(s / a) + "h" : d >= t ? Math.round(s / t) + "m" : d >= e ? Math.round(s / e) + "s" : s + "ms";
   }
   function o(s) {
     var d = Math.abs(s);
-    return d >= n ? c(s, d, n, "day") : d >= a ? c(s, d, a, "hour") : d >= t ? c(s, d, t, "minute") : d >= e ? c(s, d, e, "second") : s + " ms";
+    return d >= n ? u(s, d, n, "day") : d >= a ? u(s, d, a, "hour") : d >= t ? u(s, d, t, "minute") : d >= e ? u(s, d, e, "second") : s + " ms";
   }
-  function c(s, d, f, m) {
+  function u(s, d, f, m) {
     var y = d >= f * 1.5;
     return Math.round(s / f) + " " + m + (y ? "s" : "");
   }
@@ -1866,7 +1866,7 @@ function Dy() {
   if (Sf) return ao;
   Sf = 1;
   function e(t) {
-    n.debug = n, n.default = n, n.coerce = c, n.disable = u, n.enable = r, n.enabled = o, n.humanize = o_(), n.destroy = s, Object.keys(t).forEach((d) => {
+    n.debug = n, n.default = n, n.coerce = u, n.disable = c, n.enable = r, n.enabled = o, n.humanize = o_(), n.destroy = s, Object.keys(t).forEach((d) => {
       n[d] = t[d];
     }), n.names = [], n.skips = [], n.formatters = {};
     function a(d) {
@@ -1928,7 +1928,7 @@ function Dy() {
         y++;
       return y === f.length;
     }
-    function u() {
+    function c() {
       const d = [
         ...n.names,
         ...n.skips.map((f) => "-" + f)
@@ -1944,7 +1944,7 @@ function Dy() {
           return !0;
       return !1;
     }
-    function c(d) {
+    function u(d) {
       return d instanceof Error ? d.stack || d.message : d;
     }
     function s() {
@@ -2055,12 +2055,12 @@ function c_() {
     function n(o) {
       if (o[0] = (this.useColors ? "%c" : "") + this.namespace + (this.useColors ? " %c" : " ") + o[0] + (this.useColors ? "%c " : " ") + "+" + e.exports.humanize(this.diff), !this.useColors)
         return;
-      const c = "color: " + this.color;
-      o.splice(1, 0, c, "color: inherit");
+      const u = "color: " + this.color;
+      o.splice(1, 0, u, "color: inherit");
       let s = 0, d = 0;
       o[0].replace(/%[a-zA-Z%]/g, (f) => {
         f !== "%%" && (s++, f === "%c" && (d = s));
-      }), o.splice(d, 0, c);
+      }), o.splice(d, 0, u);
     }
     t.log = console.debug || console.log || (() => {
     });
@@ -2085,12 +2085,12 @@ function c_() {
       }
     }
     e.exports = Dy()(t);
-    const { formatters: u } = e.exports;
-    u.j = function(o) {
+    const { formatters: c } = e.exports;
+    c.j = function(o) {
       try {
         return JSON.stringify(o);
-      } catch (c) {
-        return "[UnexpectedJSONParseError]: " + c.message;
+      } catch (u) {
+        return "[UnexpectedJSONParseError]: " + u.message;
       }
     };
   })(Yn, Yn.exports)), Yn.exports;
@@ -2117,14 +2117,14 @@ function l_() {
       has16m: o >= 3
     };
   }
-  function i(o, c) {
+  function i(o, u) {
     if (l === 0)
       return 0;
     if (a("color=16m") || a("color=full") || a("color=truecolor"))
       return 3;
     if (a("color=256"))
       return 2;
-    if (o && !c && l === void 0)
+    if (o && !u && l === void 0)
       return 0;
     const s = l || 0;
     if (n.TERM === "dumb")
@@ -2150,12 +2150,12 @@ function l_() {
     }
     return /-256(color)?$/i.test(n.TERM) ? 2 : /^screen|^xterm|^vt100|^vt220|^rxvt|color|ansi|cygwin|linux/i.test(n.TERM) || "COLORTERM" in n ? 1 : s;
   }
-  function u(o) {
-    const c = i(o, o && o.isTTY);
-    return r(c);
+  function c(o) {
+    const u = i(o, o && o.isTTY);
+    return r(u);
   }
   return oo = {
-    supportsColor: u,
+    supportsColor: c,
     stdout: r(i(!0, t.isatty(1))),
     stderr: r(i(!0, t.isatty(2)))
   }, oo;
@@ -2164,7 +2164,7 @@ var Pf;
 function f_() {
   return Pf || (Pf = 1, (function(e, t) {
     const a = Ny, n = Ku;
-    t.init = s, t.log = u, t.formatArgs = r, t.save = o, t.load = c, t.useColors = l, t.destroy = n.deprecate(
+    t.init = s, t.log = c, t.formatArgs = r, t.save = o, t.load = u, t.useColors = l, t.destroy = n.deprecate(
       () => {
       },
       "Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`."
@@ -2272,14 +2272,14 @@ function f_() {
     function i() {
       return t.inspectOpts.hideDate ? "" : (/* @__PURE__ */ new Date()).toISOString() + " ";
     }
-    function u(...f) {
+    function c(...f) {
       return process.stderr.write(n.formatWithOptions(t.inspectOpts, ...f) + `
 `);
     }
     function o(f) {
       f ? process.env.DEBUG = f : delete process.env.DEBUG;
     }
-    function c() {
+    function u() {
       return process.env.DEBUG;
     }
     function s(f) {
@@ -2345,9 +2345,9 @@ function Ly() {
 var Of;
 function h_() {
   if (Of) return at;
-  Of = 1, Object.defineProperty(at, "__esModule", { value: !0 }), at.DigestTransform = at.HttpExecutor = at.HttpError = void 0, at.createHttpError = c, at.parseJson = f, at.configureRequestOptionsFromUrl = y, at.configureRequestUrl = v, at.safeGetHeader = p, at.configureRequestOptions = b, at.safeStringifyJson = $;
-  const e = Ln, t = d_(), a = At, n = Dn, l = Yr, r = Ju(), i = ts(), u = Ly(), o = (0, t.default)("electron-builder");
-  function c(_, w = null) {
+  Of = 1, Object.defineProperty(at, "__esModule", { value: !0 }), at.DigestTransform = at.HttpExecutor = at.HttpError = void 0, at.createHttpError = u, at.parseJson = f, at.configureRequestOptionsFromUrl = y, at.configureRequestUrl = v, at.safeGetHeader = p, at.configureRequestOptions = b, at.safeStringifyJson = $;
+  const e = Ln, t = d_(), a = At, n = Dn, l = Yr, r = Ju(), i = ts(), c = Ly(), o = (0, t.default)("electron-builder");
+  function u(_, w = null) {
     return new d(_.statusCode || -1, `${_.statusCode} ${_.statusMessage}` + (w == null ? "" : `
 ` + JSON.stringify(w, null, "  ")) + `
 Headers: ` + $(_.headers), w);
@@ -2427,7 +2427,7 @@ Headers: ` + $(_.headers), w);
     handleResponse(w, T, P, G, q, M, K) {
       var L;
       if (o.enabled && o(`Response: ${w.statusCode} ${w.statusMessage}, request options: ${$(T)}`), w.statusCode === 404) {
-        q(c(w, `method: ${T.method || "GET"} url: ${T.protocol || "https:"}//${T.hostname}${T.port ? `:${T.port}` : ""}${T.path}
+        q(u(w, `method: ${T.method || "GET"} url: ${T.protocol || "https:"}//${T.hostname}${T.port ? `:${T.port}` : ""}${T.path}
 
 Please double check that your authentication token is correct. Due to security reasons, actual status maybe not reported, but 404.
 `));
@@ -2451,7 +2451,7 @@ Please double check that your authentication token is correct. Due to security r
         try {
           if (w.statusCode != null && w.statusCode >= 400) {
             const Z = p(w, "content-type"), V = Z != null && (Array.isArray(Z) ? Z.find((C) => C.includes("json")) != null : Z.includes("json"));
-            q(c(w, `method: ${T.method || "GET"} url: ${T.protocol || "https:"}//${T.hostname}${T.port ? `:${T.port}` : ""}${T.path}
+            q(u(w, `method: ${T.method || "GET"} url: ${T.protocol || "https:"}//${T.hostname}${T.port ? `:${T.port}` : ""}${T.path}
 
           Data:
           ${V ? JSON.stringify(JSON.parse(W)) : W}
@@ -2592,7 +2592,7 @@ Please double check that your authentication token is correct. Due to security r
     const T = [];
     if (_.options.onProgress != null) {
       const M = p(w, "content-length");
-      M != null && T.push(new u.ProgressCallbackTransform(parseInt(M, 10), _.options.cancellationToken, _.options.onProgress));
+      M != null && T.push(new c.ProgressCallbackTransform(parseInt(M, 10), _.options.cancellationToken, _.options.onProgress));
     }
     const P = _.options.sha512;
     P != null ? T.push(new h(P, "sha512", P.length === 128 && !P.includes("+") && !P.includes("Z") && !P.includes("=") ? "hex" : "base64")) : _.options.sha2 != null && T.push(new h(_.options.sha2, "sha256", "hex"));
@@ -2643,8 +2643,8 @@ function p_() {
   on.MemoLazy = e;
   function t(a, n) {
     if (typeof a == "object" && a !== null && (typeof n == "object" && n !== null)) {
-      const i = Object.keys(a), u = Object.keys(n);
-      return i.length === u.length && i.every((o) => t(a[o], n[o]));
+      const i = Object.keys(a), c = Object.keys(n);
+      return i.length === c.length && i.every((o) => t(a[o], n[o]));
     }
     return a === n;
   }
@@ -2695,14 +2695,14 @@ function g_() {
   if (Df) return Qn;
   Df = 1, Object.defineProperty(Qn, "__esModule", { value: !0 }), Qn.retry = t;
   const e = Ju();
-  async function t(a, n, l, r = 0, i = 0, u) {
+  async function t(a, n, l, r = 0, i = 0, c) {
     var o;
-    const c = new e.CancellationToken();
+    const u = new e.CancellationToken();
     try {
       return await a();
     } catch (s) {
-      if ((!((o = u?.(s)) !== null && o !== void 0) || o) && n > 0 && !c.cancelled)
-        return await new Promise((d) => setTimeout(d, l + r * i)), await t(a, n - 1, l, r, i + 1, u);
+      if ((!((o = c?.(s)) !== null && o !== void 0) || o) && n > 0 && !u.cancelled)
+        return await new Promise((d) => setTimeout(d, l + r * i)), await t(a, n - 1, l, r, i + 1, c);
       throw s;
     }
   }
@@ -2716,12 +2716,12 @@ function y_() {
     let a = !1, n = null, l = "", r = 0;
     t = t.trim();
     const i = /* @__PURE__ */ new Map();
-    for (let u = 0; u <= t.length; u++) {
-      if (u === t.length) {
+    for (let c = 0; c <= t.length; c++) {
+      if (c === t.length) {
         n !== null && i.set(n, l);
         break;
       }
-      const o = t[u];
+      const o = t[c];
       if (a) {
         if (o === '"') {
           a = !1;
@@ -2733,9 +2733,9 @@ function y_() {
           continue;
         }
         if (o === "\\") {
-          u++;
-          const c = parseInt(t.slice(u, u + 2), 16);
-          Number.isNaN(c) ? l += t[u] : (u++, l += String.fromCharCode(c));
+          c++;
+          const u = parseInt(t.slice(c, c + 2), 16);
+          Number.isNaN(u) ? l += t[c] : (c++, l += String.fromCharCode(u));
           continue;
         }
         if (n === null && o === "=") {
@@ -2750,14 +2750,14 @@ function y_() {
       if (o === " " && !a) {
         if (l.length === 0)
           continue;
-        if (u > r) {
-          let c = u;
-          for (; t[c] === " "; )
-            c++;
-          r = c;
+        if (c > r) {
+          let u = c;
+          for (; t[u] === " "; )
+            u++;
+          r = u;
         }
         if (r >= t.length || t[r] === "," || t[r] === ";" || n === null && t[r] === "=" || n !== null && t[r] === "+") {
-          u = r - 1;
+          c = r - 1;
           continue;
         }
       }
@@ -2787,7 +2787,7 @@ function v_() {
       this.version = m.version, m.format === "ascii" ? this.ascii = f : this.binary = f;
     }
     static v5(f, m) {
-      return c(f, "sha1", 80, m);
+      return u(f, "sha1", 80, m);
     }
     toString() {
       return this.ascii == null && (this.ascii = s(this.binary)), this.ascii;
@@ -2799,7 +2799,7 @@ function v_() {
       if (typeof f == "string")
         return f = f.toLowerCase(), /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-([a-f0-9]{12})$/.test(f) ? f === "00000000-0000-0000-0000-000000000000" ? { version: void 0, variant: "nil", format: "ascii" } : {
           version: (l[f[14] + f[15]] & 240) >> 4,
-          variant: u((l[f[19] + f[20]] & 224) >> 5),
+          variant: c((l[f[19] + f[20]] & 224) >> 5),
           format: "ascii"
         } : !1;
       if (Buffer.isBuffer(f)) {
@@ -2810,7 +2810,7 @@ function v_() {
           ;
         return y === 16 ? { version: void 0, variant: "nil", format: "binary" } : {
           version: (f[m + 6] & 240) >> 4,
-          variant: u((f[m + 8] & 224) >> 5),
+          variant: c((f[m + 8] & 224) >> 5),
           format: "binary"
         };
       }
@@ -2826,7 +2826,7 @@ function v_() {
     }
   }
   $r.UUID = i, i.OID = i.parse("6ba7b812-9dad-11d1-80b4-00c04fd430c8");
-  function u(d) {
+  function c(d) {
     switch (d) {
       case 0:
       case 1:
@@ -2845,7 +2845,7 @@ function v_() {
   (function(d) {
     d[d.ASCII = 0] = "ASCII", d[d.BINARY = 1] = "BINARY", d[d.OBJECT = 2] = "OBJECT";
   })(o || (o = {}));
-  function c(d, f, m, y, v = o.ASCII) {
+  function u(d, f, m, y, v = o.ASCII) {
     const h = (0, e.createHash)(f);
     if (typeof d != "string" && !Buffer.isBuffer(d))
       throw (0, t.newError)(a, "ERR_INVALID_UUID_NAME");
@@ -2876,7 +2876,7 @@ function __() {
     (function(t) {
       t.parser = function(O, I) {
         return new n(O, I);
-      }, t.SAXParser = n, t.SAXStream = s, t.createStream = c, t.MAX_BUFFER_LENGTH = 64 * 1024;
+      }, t.SAXParser = n, t.SAXStream = s, t.createStream = u, t.MAX_BUFFER_LENGTH = 64 * 1024;
       var a = [
         "comment",
         "sgmlDecl",
@@ -2972,25 +2972,25 @@ function __() {
           i(this);
         }
       };
-      var u;
+      var c;
       try {
-        u = require("stream").Stream;
+        c = require("stream").Stream;
       } catch {
-        u = function() {
+        c = function() {
         };
       }
-      u || (u = function() {
+      c || (c = function() {
       });
       var o = t.EVENTS.filter(function(O) {
         return O !== "error" && O !== "end";
       });
-      function c(O, I) {
+      function u(O, I) {
         return new s(O, I);
       }
       function s(O, I) {
         if (!(this instanceof s))
           return new s(O, I);
-        u.apply(this), this._parser = new n(O, I), this.writable = !0, this.readable = !0;
+        c.apply(this), this._parser = new n(O, I), this.writable = !0, this.readable = !0;
         var Q = this;
         this._parser.onend = function() {
           Q.emit("end");
@@ -3011,7 +3011,7 @@ function __() {
           });
         });
       }
-      s.prototype = Object.create(u.prototype, {
+      s.prototype = Object.create(c.prototype, {
         constructor: {
           value: s
         }
@@ -3031,7 +3031,7 @@ function __() {
         return !Q._parser["on" + O] && o.indexOf(O) !== -1 && (Q._parser["on" + O] = function() {
           var H = arguments.length === 1 ? [arguments[0]] : Array.apply(null, arguments);
           H.splice(0, 0, O), Q.emit.apply(Q, H);
-        }), u.prototype.on.call(Q, O, I);
+        }), c.prototype.on.call(Q, O, I);
       };
       var d = "[CDATA[", f = "DOCTYPE", m = "http://www.w3.org/XML/1998/namespace", y = "http://www.w3.org/2000/xmlns/", v = { xml: m, xmlns: y }, h = /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/, g = /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/, p = /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/, E = /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/;
       function b(O) {
@@ -3783,49 +3783,49 @@ function E_() {
         throw (0, t.newError)(`Invalid element name: ${o}`, "ERR_XML_ELEMENT_INVALID_NAME");
     }
     attribute(o) {
-      const c = this.attributes === null ? null : this.attributes[o];
-      if (c == null)
+      const u = this.attributes === null ? null : this.attributes[o];
+      if (u == null)
         throw (0, t.newError)(`No attribute "${o}"`, "ERR_XML_MISSED_ATTRIBUTE");
-      return c;
+      return u;
     }
     removeAttribute(o) {
       this.attributes !== null && delete this.attributes[o];
     }
-    element(o, c = !1, s = null) {
-      const d = this.elementOrNull(o, c);
+    element(o, u = !1, s = null) {
+      const d = this.elementOrNull(o, u);
       if (d === null)
         throw (0, t.newError)(s || `No element "${o}"`, "ERR_XML_MISSED_ELEMENT");
       return d;
     }
-    elementOrNull(o, c = !1) {
+    elementOrNull(o, u = !1) {
       if (this.elements === null)
         return null;
       for (const s of this.elements)
-        if (r(s, o, c))
+        if (r(s, o, u))
           return s;
       return null;
     }
-    getElements(o, c = !1) {
-      return this.elements === null ? [] : this.elements.filter((s) => r(s, o, c));
+    getElements(o, u = !1) {
+      return this.elements === null ? [] : this.elements.filter((s) => r(s, o, u));
     }
-    elementValueOrEmpty(o, c = !1) {
-      const s = this.elementOrNull(o, c);
+    elementValueOrEmpty(o, u = !1) {
+      const s = this.elementOrNull(o, u);
       return s === null ? "" : s.value;
     }
   }
   Fr.XElement = a;
   const n = new RegExp(/^[A-Za-z_][:A-Za-z0-9_-]*$/i);
-  function l(u) {
-    return n.test(u);
+  function l(c) {
+    return n.test(c);
   }
-  function r(u, o, c) {
-    const s = u.name;
-    return s === o || c === !0 && s.length === o.length && s.toLowerCase() === o.toLowerCase();
+  function r(c, o, u) {
+    const s = c.name;
+    return s === o || u === !0 && s.length === o.length && s.toLowerCase() === o.toLowerCase();
   }
-  function i(u) {
+  function i(c) {
     let o = null;
-    const c = e.parser(!0, {}), s = [];
-    return c.onopentag = (d) => {
+    const u = e.parser(!0, {}), s = [];
+    return u.onopentag = (d) => {
       const f = new a(d.name);
       if (f.attributes = d.attributes, o === null)
         o = f;
@@ -3834,16 +3834,16 @@ function E_() {
         m.elements == null && (m.elements = []), m.elements.push(f);
       }
       s.push(f);
-    }, c.onclosetag = () => {
+    }, u.onclosetag = () => {
       s.pop();
-    }, c.ontext = (d) => {
+    }, u.ontext = (d) => {
       s.length > 0 && (s[s.length - 1].value = d);
-    }, c.oncdata = (d) => {
+    }, u.oncdata = (d) => {
       const f = s[s.length - 1];
       f.value = d, f.isCData = !0;
-    }, c.onerror = (d) => {
+    }, u.onerror = (d) => {
       throw d;
-    }, c.write(u), o;
+    }, u.write(c), o;
   }
   return Fr;
 }
@@ -3897,17 +3897,17 @@ function rt() {
     } }), Object.defineProperty(e, "githubUrl", { enumerable: !0, get: function() {
       return i.githubUrl;
     } });
-    var u = g_();
+    var c = g_();
     Object.defineProperty(e, "retry", { enumerable: !0, get: function() {
-      return u.retry;
+      return c.retry;
     } });
     var o = y_();
     Object.defineProperty(e, "parseDn", { enumerable: !0, get: function() {
       return o.parseDn;
     } });
-    var c = v_();
+    var u = v_();
     Object.defineProperty(e, "UUID", { enumerable: !0, get: function() {
-      return c.UUID;
+      return u.UUID;
     } });
     var s = E_();
     Object.defineProperty(e, "parseXml", { enumerable: !0, get: function() {
@@ -3933,16 +3933,16 @@ function kn() {
   function a(i) {
     return Array.isArray(i) ? i : e(i) ? [] : [i];
   }
-  function n(i, u) {
-    var o, c, s, d;
-    if (u)
-      for (d = Object.keys(u), o = 0, c = d.length; o < c; o += 1)
-        s = d[o], i[s] = u[s];
+  function n(i, c) {
+    var o, u, s, d;
+    if (c)
+      for (d = Object.keys(c), o = 0, u = d.length; o < u; o += 1)
+        s = d[o], i[s] = c[s];
     return i;
   }
-  function l(i, u) {
-    var o = "", c;
-    for (c = 0; c < u; c += 1)
+  function l(i, c) {
+    var o = "", u;
+    for (u = 0; u < c; u += 1)
       o += i;
     return o;
   }
@@ -3973,11 +3973,11 @@ function w_() {
   if (xf) return lo;
   xf = 1;
   var e = kn();
-  function t(l, r, i, u, o) {
-    var c = "", s = "", d = Math.floor(o / 2) - 1;
-    return u - r > d && (c = " ... ", r = u - d + c.length), i - u > d && (s = " ...", i = u + d - s.length), {
-      str: c + l.slice(r, i).replace(/\t/g, "→") + s,
-      pos: u - r + c.length
+  function t(l, r, i, c, o) {
+    var u = "", s = "", d = Math.floor(o / 2) - 1;
+    return c - r > d && (u = " ... ", r = c - d + u.length), i - c > d && (s = " ...", i = c + d - s.length), {
+      str: u + l.slice(r, i).replace(/\t/g, "→") + s,
+      pos: c - r + u.length
       // relative position
     };
   }
@@ -3987,27 +3987,27 @@ function w_() {
   function n(l, r) {
     if (r = Object.create(r || null), !l.buffer) return null;
     r.maxLength || (r.maxLength = 79), typeof r.indent != "number" && (r.indent = 1), typeof r.linesBefore != "number" && (r.linesBefore = 3), typeof r.linesAfter != "number" && (r.linesAfter = 2);
-    for (var i = /\r?\n|\r|\0/g, u = [0], o = [], c, s = -1; c = i.exec(l.buffer); )
-      o.push(c.index), u.push(c.index + c[0].length), l.position <= c.index && s < 0 && (s = u.length - 2);
-    s < 0 && (s = u.length - 1);
+    for (var i = /\r?\n|\r|\0/g, c = [0], o = [], u, s = -1; u = i.exec(l.buffer); )
+      o.push(u.index), c.push(u.index + u[0].length), l.position <= u.index && s < 0 && (s = c.length - 2);
+    s < 0 && (s = c.length - 1);
     var d = "", f, m, y = Math.min(l.line + r.linesAfter, o.length).toString().length, v = r.maxLength - (r.indent + y + 3);
     for (f = 1; f <= r.linesBefore && !(s - f < 0); f++)
       m = t(
         l.buffer,
-        u[s - f],
+        c[s - f],
         o[s - f],
-        l.position - (u[s] - u[s - f]),
+        l.position - (c[s] - c[s - f]),
         v
       ), d = e.repeat(" ", r.indent) + a((l.line - f + 1).toString(), y) + " | " + m.str + `
 ` + d;
-    for (m = t(l.buffer, u[s], o[s], l.position, v), d += e.repeat(" ", r.indent) + a((l.line + 1).toString(), y) + " | " + m.str + `
+    for (m = t(l.buffer, c[s], o[s], l.position, v), d += e.repeat(" ", r.indent) + a((l.line + 1).toString(), y) + " | " + m.str + `
 `, d += e.repeat("-", r.indent + y + 3 + m.pos) + `^
 `, f = 1; f <= r.linesAfter && !(s + f >= o.length); f++)
       m = t(
         l.buffer,
-        u[s + f],
+        c[s + f],
         o[s + f],
-        l.position - (u[s] - u[s + f]),
+        l.position - (c[s] - c[s + f]),
         v
       ), d += e.repeat(" ", r.indent) + a((l.line + f + 1).toString(), y) + " | " + m.str + `
 `;
@@ -4037,20 +4037,20 @@ function ht() {
   ];
   function n(r) {
     var i = {};
-    return r !== null && Object.keys(r).forEach(function(u) {
-      r[u].forEach(function(o) {
-        i[String(o)] = u;
+    return r !== null && Object.keys(r).forEach(function(c) {
+      r[c].forEach(function(o) {
+        i[String(o)] = c;
       });
     }), i;
   }
   function l(r, i) {
-    if (i = i || {}, Object.keys(i).forEach(function(u) {
-      if (t.indexOf(u) === -1)
-        throw new e('Unknown option "' + u + '" is met in definition of "' + r + '" YAML type.');
+    if (i = i || {}, Object.keys(i).forEach(function(c) {
+      if (t.indexOf(c) === -1)
+        throw new e('Unknown option "' + c + '" is met in definition of "' + r + '" YAML type.');
     }), this.options = i, this.tag = r, this.kind = i.kind || null, this.resolve = i.resolve || function() {
       return !0;
-    }, this.construct = i.construct || function(u) {
-      return u;
+    }, this.construct = i.construct || function(c) {
+      return c;
     }, this.instanceOf = i.instanceOf || null, this.predicate = i.predicate || null, this.represent = i.represent || null, this.representName = i.representName || null, this.defaultStyle = i.defaultStyle || null, this.multi = i.multi || !1, this.styleAliases = n(i.styleAliases || null), a.indexOf(this.kind) === -1)
       throw new e('Unknown kind "' + this.kind + '" is specified for "' + r + '" YAML type.');
   }
@@ -4062,13 +4062,13 @@ function ky() {
   Gf = 1;
   var e = qn(), t = ht();
   function a(r, i) {
-    var u = [];
+    var c = [];
     return r[i].forEach(function(o) {
-      var c = u.length;
-      u.forEach(function(s, d) {
-        s.tag === o.tag && s.kind === o.kind && s.multi === o.multi && (c = d);
-      }), u[c] = o;
-    }), u;
+      var u = c.length;
+      c.forEach(function(s, d) {
+        s.tag === o.tag && s.kind === o.kind && s.multi === o.multi && (u = d);
+      }), c[u] = o;
+    }), c;
   }
   function n() {
     var r = {
@@ -4082,11 +4082,11 @@ function ky() {
         mapping: [],
         fallback: []
       }
-    }, i, u;
-    function o(c) {
-      c.multi ? (r.multi[c.kind].push(c), r.multi.fallback.push(c)) : r[c.kind][c.tag] = r.fallback[c.tag] = c;
+    }, i, c;
+    function o(u) {
+      u.multi ? (r.multi[u.kind].push(u), r.multi.fallback.push(u)) : r[u.kind][u.tag] = r.fallback[u.tag] = u;
     }
-    for (i = 0, u = arguments.length; i < u; i += 1)
+    for (i = 0, c = arguments.length; i < c; i += 1)
       arguments[i].forEach(o);
     return r;
   }
@@ -4094,16 +4094,16 @@ function ky() {
     return this.extend(r);
   }
   return l.prototype.extend = function(i) {
-    var u = [], o = [];
+    var c = [], o = [];
     if (i instanceof t)
       o.push(i);
     else if (Array.isArray(i))
       o = o.concat(i);
     else if (i && (Array.isArray(i.implicit) || Array.isArray(i.explicit)))
-      i.implicit && (u = u.concat(i.implicit)), i.explicit && (o = o.concat(i.explicit));
+      i.implicit && (c = c.concat(i.implicit)), i.explicit && (o = o.concat(i.explicit));
     else
       throw new e("Schema.extend argument should be a Type, [ Type ], or a schema definition ({ implicit: [...], explicit: [...] })");
-    u.forEach(function(s) {
+    c.forEach(function(s) {
       if (!(s instanceof t))
         throw new e("Specified list of YAML types (or a single Type object) contains a non-Type object.");
       if (s.loadKind && s.loadKind !== "scalar")
@@ -4114,8 +4114,8 @@ function ky() {
       if (!(s instanceof t))
         throw new e("Specified list of YAML types (or a single Type object) contains a non-Type object.");
     });
-    var c = Object.create(l.prototype);
-    return c.implicit = (this.implicit || []).concat(u), c.explicit = (this.explicit || []).concat(o), c.compiledImplicit = a(c, "implicit"), c.compiledExplicit = a(c, "explicit"), c.compiledTypeMap = n(c.compiledImplicit, c.compiledExplicit), c;
+    var u = Object.create(l.prototype);
+    return u.implicit = (this.implicit || []).concat(c), u.explicit = (this.explicit || []).concat(o), u.compiledImplicit = a(u, "implicit"), u.compiledExplicit = a(u, "explicit"), u.compiledTypeMap = n(u.compiledImplicit, u.compiledExplicit), u;
   }, ho = l, ho;
 }
 var po, Bf;
@@ -4259,12 +4259,12 @@ function Vy() {
   }
   function r(o) {
     if (o === null) return !1;
-    var c = o.length, s = 0, d = !1, f;
-    if (!c) return !1;
+    var u = o.length, s = 0, d = !1, f;
+    if (!u) return !1;
     if (f = o[s], (f === "-" || f === "+") && (f = o[++s]), f === "0") {
-      if (s + 1 === c) return !0;
+      if (s + 1 === u) return !0;
       if (f = o[++s], f === "b") {
-        for (s++; s < c; s++)
+        for (s++; s < u; s++)
           if (f = o[s], f !== "_") {
             if (f !== "0" && f !== "1") return !1;
             d = !0;
@@ -4272,7 +4272,7 @@ function Vy() {
         return d && f !== "_";
       }
       if (f === "x") {
-        for (s++; s < c; s++)
+        for (s++; s < u; s++)
           if (f = o[s], f !== "_") {
             if (!a(o.charCodeAt(s))) return !1;
             d = !0;
@@ -4280,7 +4280,7 @@ function Vy() {
         return d && f !== "_";
       }
       if (f === "o") {
-        for (s++; s < c; s++)
+        for (s++; s < u; s++)
           if (f = o[s], f !== "_") {
             if (!n(o.charCodeAt(s))) return !1;
             d = !0;
@@ -4289,7 +4289,7 @@ function Vy() {
       }
     }
     if (f === "_") return !1;
-    for (; s < c; s++)
+    for (; s < u; s++)
       if (f = o[s], f !== "_") {
         if (!l(o.charCodeAt(s)))
           return !1;
@@ -4298,23 +4298,23 @@ function Vy() {
     return !(!d || f === "_");
   }
   function i(o) {
-    var c = o, s = 1, d;
-    if (c.indexOf("_") !== -1 && (c = c.replace(/_/g, "")), d = c[0], (d === "-" || d === "+") && (d === "-" && (s = -1), c = c.slice(1), d = c[0]), c === "0") return 0;
+    var u = o, s = 1, d;
+    if (u.indexOf("_") !== -1 && (u = u.replace(/_/g, "")), d = u[0], (d === "-" || d === "+") && (d === "-" && (s = -1), u = u.slice(1), d = u[0]), u === "0") return 0;
     if (d === "0") {
-      if (c[1] === "b") return s * parseInt(c.slice(2), 2);
-      if (c[1] === "x") return s * parseInt(c.slice(2), 16);
-      if (c[1] === "o") return s * parseInt(c.slice(2), 8);
+      if (u[1] === "b") return s * parseInt(u.slice(2), 2);
+      if (u[1] === "x") return s * parseInt(u.slice(2), 16);
+      if (u[1] === "o") return s * parseInt(u.slice(2), 8);
     }
-    return s * parseInt(c, 10);
+    return s * parseInt(u, 10);
   }
-  function u(o) {
+  function c(o) {
     return Object.prototype.toString.call(o) === "[object Number]" && o % 1 === 0 && !e.isNegativeZero(o);
   }
   return Eo = new t("tag:yaml.org,2002:int", {
     kind: "scalar",
     resolve: r,
     construct: i,
-    predicate: u,
+    predicate: c,
     represent: {
       binary: function(o) {
         return o >= 0 ? "0b" + o.toString(2) : "-0b" + o.toString(2).slice(1);
@@ -4353,14 +4353,14 @@ function Gy() {
     o[o.length - 1] === "_");
   }
   function l(o) {
-    var c, s;
-    return c = o.replace(/_/g, "").toLowerCase(), s = c[0] === "-" ? -1 : 1, "+-".indexOf(c[0]) >= 0 && (c = c.slice(1)), c === ".inf" ? s === 1 ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY : c === ".nan" ? NaN : s * parseFloat(c, 10);
+    var u, s;
+    return u = o.replace(/_/g, "").toLowerCase(), s = u[0] === "-" ? -1 : 1, "+-".indexOf(u[0]) >= 0 && (u = u.slice(1)), u === ".inf" ? s === 1 ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY : u === ".nan" ? NaN : s * parseFloat(u, 10);
   }
   var r = /^[-+]?[0-9]+e/;
-  function i(o, c) {
+  function i(o, u) {
     var s;
     if (isNaN(o))
-      switch (c) {
+      switch (u) {
         case "lowercase":
           return ".nan";
         case "uppercase":
@@ -4369,7 +4369,7 @@ function Gy() {
           return ".NaN";
       }
     else if (Number.POSITIVE_INFINITY === o)
-      switch (c) {
+      switch (u) {
         case "lowercase":
           return ".inf";
         case "uppercase":
@@ -4378,7 +4378,7 @@ function Gy() {
           return ".Inf";
       }
     else if (Number.NEGATIVE_INFINITY === o)
-      switch (c) {
+      switch (u) {
         case "lowercase":
           return "-.inf";
         case "uppercase":
@@ -4390,14 +4390,14 @@ function Gy() {
       return "-0.0";
     return s = o.toString(10), r.test(s) ? s.replace("e", ".e") : s;
   }
-  function u(o) {
+  function c(o) {
     return Object.prototype.toString.call(o) === "[object Number]" && (o % 1 !== 0 || e.isNegativeZero(o));
   }
   return wo = new t("tag:yaml.org,2002:float", {
     kind: "scalar",
     resolve: n,
     construct: l,
-    predicate: u,
+    predicate: c,
     represent: i,
     defaultStyle: "lowercase"
   }), wo;
@@ -4430,16 +4430,16 @@ function zy() {
     return i === null ? !1 : t.exec(i) !== null || a.exec(i) !== null;
   }
   function l(i) {
-    var u, o, c, s, d, f, m, y = 0, v = null, h, g, p;
-    if (u = t.exec(i), u === null && (u = a.exec(i)), u === null) throw new Error("Date resolve error");
-    if (o = +u[1], c = +u[2] - 1, s = +u[3], !u[4])
-      return new Date(Date.UTC(o, c, s));
-    if (d = +u[4], f = +u[5], m = +u[6], u[7]) {
-      for (y = u[7].slice(0, 3); y.length < 3; )
+    var c, o, u, s, d, f, m, y = 0, v = null, h, g, p;
+    if (c = t.exec(i), c === null && (c = a.exec(i)), c === null) throw new Error("Date resolve error");
+    if (o = +c[1], u = +c[2] - 1, s = +c[3], !c[4])
+      return new Date(Date.UTC(o, u, s));
+    if (d = +c[4], f = +c[5], m = +c[6], c[7]) {
+      for (y = c[7].slice(0, 3); y.length < 3; )
         y += "0";
       y = +y;
     }
-    return u[9] && (h = +u[10], g = +(u[11] || 0), v = (h * 60 + g) * 6e4, u[9] === "-" && (v = -v)), p = new Date(Date.UTC(o, c, s, d, f, m, y)), v && p.setTime(p.getTime() - v), p;
+    return c[9] && (h = +c[10], g = +(c[11] || 0), v = (h * 60 + g) * 6e4, c[9] === "-" && (v = -v)), p = new Date(Date.UTC(o, u, s, d, f, m, y)), v && p.setTime(p.getTime() - v), p;
   }
   function r(i) {
     return i.toISOString();
@@ -4473,25 +4473,25 @@ function Xy() {
 \r`;
   function a(i) {
     if (i === null) return !1;
-    var u, o, c = 0, s = i.length, d = t;
+    var c, o, u = 0, s = i.length, d = t;
     for (o = 0; o < s; o++)
-      if (u = d.indexOf(i.charAt(o)), !(u > 64)) {
-        if (u < 0) return !1;
-        c += 6;
+      if (c = d.indexOf(i.charAt(o)), !(c > 64)) {
+        if (c < 0) return !1;
+        u += 6;
       }
-    return c % 8 === 0;
+    return u % 8 === 0;
   }
   function n(i) {
-    var u, o, c = i.replace(/[\r\n=]/g, ""), s = c.length, d = t, f = 0, m = [];
-    for (u = 0; u < s; u++)
-      u % 4 === 0 && u && (m.push(f >> 16 & 255), m.push(f >> 8 & 255), m.push(f & 255)), f = f << 6 | d.indexOf(c.charAt(u));
+    var c, o, u = i.replace(/[\r\n=]/g, ""), s = u.length, d = t, f = 0, m = [];
+    for (c = 0; c < s; c++)
+      c % 4 === 0 && c && (m.push(f >> 16 & 255), m.push(f >> 8 & 255), m.push(f & 255)), f = f << 6 | d.indexOf(u.charAt(c));
     return o = s % 4 * 6, o === 0 ? (m.push(f >> 16 & 255), m.push(f >> 8 & 255), m.push(f & 255)) : o === 18 ? (m.push(f >> 10 & 255), m.push(f >> 2 & 255)) : o === 12 && m.push(f >> 4 & 255), new Uint8Array(m);
   }
   function l(i) {
-    var u = "", o = 0, c, s, d = i.length, f = t;
-    for (c = 0; c < d; c++)
-      c % 3 === 0 && c && (u += f[o >> 18 & 63], u += f[o >> 12 & 63], u += f[o >> 6 & 63], u += f[o & 63]), o = (o << 8) + i[c];
-    return s = d % 3, s === 0 ? (u += f[o >> 18 & 63], u += f[o >> 12 & 63], u += f[o >> 6 & 63], u += f[o & 63]) : s === 2 ? (u += f[o >> 10 & 63], u += f[o >> 4 & 63], u += f[o << 2 & 63], u += f[64]) : s === 1 && (u += f[o >> 2 & 63], u += f[o << 4 & 63], u += f[64], u += f[64]), u;
+    var c = "", o = 0, u, s, d = i.length, f = t;
+    for (u = 0; u < d; u++)
+      u % 3 === 0 && u && (c += f[o >> 18 & 63], c += f[o >> 12 & 63], c += f[o >> 6 & 63], c += f[o & 63]), o = (o << 8) + i[u];
+    return s = d % 3, s === 0 ? (c += f[o >> 18 & 63], c += f[o >> 12 & 63], c += f[o >> 6 & 63], c += f[o & 63]) : s === 2 ? (c += f[o >> 10 & 63], c += f[o >> 4 & 63], c += f[o << 2 & 63], c += f[64]) : s === 1 && (c += f[o >> 2 & 63], c += f[o << 4 & 63], c += f[64], c += f[64]), c;
   }
   function r(i) {
     return Object.prototype.toString.call(i) === "[object Uint8Array]";
@@ -4511,11 +4511,11 @@ function Wy() {
   var e = ht(), t = Object.prototype.hasOwnProperty, a = Object.prototype.toString;
   function n(r) {
     if (r === null) return !0;
-    var i = [], u, o, c, s, d, f = r;
-    for (u = 0, o = f.length; u < o; u += 1) {
-      if (c = f[u], d = !1, a.call(c) !== "[object Object]") return !1;
-      for (s in c)
-        if (t.call(c, s))
+    var i = [], c, o, u, s, d, f = r;
+    for (c = 0, o = f.length; c < o; c += 1) {
+      if (u = f[c], d = !1, a.call(u) !== "[object Object]") return !1;
+      for (s in u)
+        if (t.call(u, s))
           if (!d) d = !0;
           else return !1;
       if (!d) return !1;
@@ -4540,19 +4540,19 @@ function Yy() {
   var e = ht(), t = Object.prototype.toString;
   function a(l) {
     if (l === null) return !0;
-    var r, i, u, o, c, s = l;
-    for (c = new Array(s.length), r = 0, i = s.length; r < i; r += 1) {
-      if (u = s[r], t.call(u) !== "[object Object]" || (o = Object.keys(u), o.length !== 1)) return !1;
-      c[r] = [o[0], u[o[0]]];
+    var r, i, c, o, u, s = l;
+    for (u = new Array(s.length), r = 0, i = s.length; r < i; r += 1) {
+      if (c = s[r], t.call(c) !== "[object Object]" || (o = Object.keys(c), o.length !== 1)) return !1;
+      u[r] = [o[0], c[o[0]]];
     }
     return !0;
   }
   function n(l) {
     if (l === null) return [];
-    var r, i, u, o, c, s = l;
-    for (c = new Array(s.length), r = 0, i = s.length; r < i; r += 1)
-      u = s[r], o = Object.keys(u), c[r] = [o[0], u[o[0]]];
-    return c;
+    var r, i, c, o, u, s = l;
+    for (u = new Array(s.length), r = 0, i = s.length; r < i; r += 1)
+      c = s[r], o = Object.keys(c), u[r] = [o[0], c[o[0]]];
+    return u;
   }
   return No = new e("tag:yaml.org,2002:pairs", {
     kind: "sequence",
@@ -4601,7 +4601,7 @@ var od;
 function $_() {
   if (od) return ei;
   od = 1;
-  var e = kn(), t = qn(), a = w_(), n = Qu(), l = Object.prototype.hasOwnProperty, r = 1, i = 2, u = 3, o = 4, c = 1, s = 2, d = 3, f = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x84\x86-\x9F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/, m = /[\x85\u2028\u2029]/, y = /[,\[\]\{\}]/, v = /^(?:!|!!|![a-z\-]+!)$/i, h = /^(?:!|[^,\[\]\{\}])(?:%[0-9a-f]{2}|[0-9a-z\-#;\/\?:@&=\+\$,_\.!~\*'\(\)\[\]])*$/i;
+  var e = kn(), t = qn(), a = w_(), n = Qu(), l = Object.prototype.hasOwnProperty, r = 1, i = 2, c = 3, o = 4, u = 1, s = 2, d = 3, f = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x84\x86-\x9F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/, m = /[\x85\u2028\u2029]/, y = /[,\[\]\{\}]/, v = /^(?:!|!!|![a-z\-]+!)$/i, h = /^(?:!|[^,\[\]\{\}])(?:%[0-9a-f]{2}|[0-9a-z\-#;\/\?:@&=\+\$,_\.!~\*'\(\)\[\]])*$/i;
   function g(S) {
     return Object.prototype.toString.call(S);
   }
@@ -4820,7 +4820,7 @@ function $_() {
     B(S, "unexpected end of the stream within a flow collection");
   }
   function A(S, te) {
-    var ie, pe, ae = c, de = !1, le = !1, me = te, ve = 0, qe = !1, Fe, $e;
+    var ie, pe, ae = u, de = !1, le = !1, me = te, ve = 0, qe = !1, Fe, $e;
     if ($e = S.input.charCodeAt(S.position), $e === 124)
       pe = !1;
     else if ($e === 62)
@@ -4829,7 +4829,7 @@ function $_() {
       return !1;
     for (S.kind = "scalar", S.result = ""; $e !== 0; )
       if ($e = S.input.charCodeAt(++S.position), $e === 43 || $e === 45)
-        c === ae ? ae = $e === 43 ? d : s : B(S, "repeat of a chomping mode identifier");
+        u === ae ? ae = $e === 43 ? d : s : B(S, "repeat of a chomping mode identifier");
       else if ((Fe = T($e)) >= 0)
         Fe === 0 ? B(S, "bad explicit indentation width of a block scalar; it cannot be less than one") : le ? B(S, "repeat of an indentation width identifier") : (me = te + Fe - 1, le = !0);
       else
@@ -4852,7 +4852,7 @@ function $_() {
       }
       if (S.lineIndent < me) {
         ae === d ? S.result += e.repeat(`
-`, de ? 1 + ve : ve) : ae === c && de && (S.result += `
+`, de ? 1 + ve : ve) : ae === u && de && (S.result += `
 `);
         break;
       }
@@ -4874,7 +4874,7 @@ function $_() {
         de.push(null), ve = S.input.charCodeAt(S.position);
         continue;
       }
-      if (ie = S.line, ye(S, te, u, !1, !0), de.push(S.result), R(S, !0, -1), ve = S.input.charCodeAt(S.position), (S.line === ie || S.lineIndent > te) && ve !== 0)
+      if (ie = S.line, ye(S, te, c, !1, !0), de.push(S.result), R(S, !0, -1), ve = S.input.charCodeAt(S.position), (S.line === ie || S.lineIndent > te) && ve !== 0)
         B(S, "bad indentation of a sequence entry");
       else if (S.lineIndent < te)
         break;
@@ -4948,7 +4948,7 @@ function $_() {
   }
   function ye(S, te, ie, pe, ae) {
     var de, le, me, ve = 1, qe = !1, Fe = !1, $e, U, ne, se, oe, ce;
-    if (S.listener !== null && S.listener("open", S), S.tag = null, S.anchor = null, S.kind = null, S.result = null, de = le = me = o === ie || u === ie, pe && R(S, !0, -1) && (qe = !0, S.lineIndent > te ? ve = 1 : S.lineIndent === te ? ve = 0 : S.lineIndent < te && (ve = -1)), ve === 1)
+    if (S.listener !== null && S.listener("open", S), S.tag = null, S.anchor = null, S.kind = null, S.result = null, de = le = me = o === ie || c === ie, pe && R(S, !0, -1) && (qe = !0, S.lineIndent > te ? ve = 1 : S.lineIndent === te ? ve = 0 : S.lineIndent < te && (ve = -1)), ve === 1)
       for (; J(S) || re(S); )
         R(S, !0, -1) ? (qe = !0, me = de, S.lineIndent > te ? ve = 1 : S.lineIndent === te ? ve = 0 : S.lineIndent < te && (ve = -1)) : me = !1;
     if (me && (me = qe || ae), (ve === 1 || o === ie) && (r === ie || i === ie ? oe = te : oe = te + 1, ce = S.position - S.lineStart, ve === 1 ? me && (k(S, ce) || X(S, ce, oe)) || H(S, oe) ? Fe = !0 : (le && A(S, oe) || I(S, oe) || Q(S, oe) ? Fe = !0 : fe(S) ? (Fe = !0, (S.tag !== null || S.anchor !== null) && B(S, "alias node should not have any properties")) : O(S, oe, r === ie) && (Fe = !0, S.tag === null && (S.tag = "?")), S.anchor !== null && (S.anchorMap[S.anchor] = S.result)) : ve === 0 && (Fe = me && k(S, ce))), S.tag === null)
@@ -5034,7 +5034,7 @@ var Ao = {}, cd;
 function S_() {
   if (cd) return Ao;
   cd = 1;
-  var e = kn(), t = qn(), a = Qu(), n = Object.prototype.toString, l = Object.prototype.hasOwnProperty, r = 65279, i = 9, u = 10, o = 13, c = 32, s = 33, d = 34, f = 35, m = 37, y = 38, v = 39, h = 42, g = 44, p = 45, E = 58, b = 61, $ = 62, _ = 63, w = 64, T = 91, P = 93, G = 96, q = 123, M = 124, K = 125, L = {};
+  var e = kn(), t = qn(), a = Qu(), n = Object.prototype.toString, l = Object.prototype.hasOwnProperty, r = 65279, i = 9, c = 10, o = 13, u = 32, s = 33, d = 34, f = 35, m = 37, y = 38, v = 39, h = 42, g = 44, p = 45, E = 58, b = 61, $ = 62, _ = 63, w = 64, T = 91, P = 93, G = 96, q = 123, M = 124, K = 125, L = {};
   L[0] = "\\0", L[7] = "\\a", L[8] = "\\b", L[9] = "\\t", L[10] = "\\n", L[11] = "\\v", L[12] = "\\f", L[13] = "\\r", L[27] = "\\e", L[34] = '\\"', L[92] = "\\\\", L[133] = "\\N", L[160] = "\\_", L[8232] = "\\L", L[8233] = "\\P";
   var F = [
     "y",
@@ -5096,13 +5096,13 @@ function S_() {
     return !1;
   }
   function N(U) {
-    return U === c || U === i;
+    return U === u || U === i;
   }
   function x(U) {
     return 32 <= U && U <= 126 || 161 <= U && U <= 55295 && U !== 8232 && U !== 8233 || 57344 <= U && U <= 65533 && U !== r || 65536 <= U && U <= 1114111;
   }
   function O(U) {
-    return x(U) && U !== r && U !== o && U !== u;
+    return x(U) && U !== r && U !== o && U !== c;
   }
   function I(U, ne, se) {
     var oe = O(U), ce = oe && !N(U);
@@ -5139,7 +5139,7 @@ function S_() {
       }
     else {
       for (we = 0; we < U.length; Re >= 65536 ? we += 2 : we++) {
-        if (Re = A(U, we), Re === u)
+        if (Re = A(U, we), Re === c)
           We = !0, kr && (Me = Me || // Foldable line = too long, and not more-indented.
           we - Tt - 1 > oe && U[Tt + 1] !== " ", Tt = we);
         else if (!x(Re))
@@ -5233,7 +5233,7 @@ function S_() {
   function ae(U, ne, se, oe) {
     var ce = "", ge = U.tag, he, _e, we;
     for (he = 0, _e = se.length; he < _e; he += 1)
-      we = se[he], U.replacer && (we = U.replacer.call(se, String(he), we)), (ve(U, ne + 1, we, !0, !0, !1, !0) || typeof we > "u" && ve(U, ne + 1, null, !0, !0, !1, !0)) && ((!oe || ce !== "") && (ce += D(U, ne)), U.dump && u === U.dump.charCodeAt(0) ? ce += "-" : ce += "- ", ce += U.dump);
+      we = se[he], U.replacer && (we = U.replacer.call(se, String(he), we)), (ve(U, ne + 1, we, !0, !0, !1, !0) || typeof we > "u" && ve(U, ne + 1, null, !0, !0, !1, !0)) && ((!oe || ce !== "") && (ce += D(U, ne)), U.dump && c === U.dump.charCodeAt(0) ? ce += "-" : ce += "- ", ce += U.dump);
     U.tag = ge, U.dump = ce || "[]";
   }
   function de(U, ne, se) {
@@ -5251,7 +5251,7 @@ function S_() {
     else if (U.sortKeys)
       throw new t("sortKeys must be a boolean or a function");
     for (_e = 0, we = he.length; _e < we; _e += 1)
-      Me = "", (!oe || ce !== "") && (Me += D(U, ne)), Re = he[_e], He = se[Re], U.replacer && (He = U.replacer.call(se, Re, He)), ve(U, ne + 1, Re, !0, !0, !0) && (We = U.tag !== null && U.tag !== "?" || U.dump && U.dump.length > 1024, We && (U.dump && u === U.dump.charCodeAt(0) ? Me += "?" : Me += "? "), Me += U.dump, We && (Me += D(U, ne)), ve(U, ne + 1, He, !0, We) && (U.dump && u === U.dump.charCodeAt(0) ? Me += ":" : Me += ": ", Me += U.dump, ce += Me));
+      Me = "", (!oe || ce !== "") && (Me += D(U, ne)), Re = he[_e], He = se[Re], U.replacer && (He = U.replacer.call(se, Re, He)), ve(U, ne + 1, Re, !0, !0, !0) && (We = U.tag !== null && U.tag !== "?" || U.dump && U.dump.length > 1024, We && (U.dump && c === U.dump.charCodeAt(0) ? Me += "?" : Me += "? "), Me += U.dump, We && (Me += D(U, ne)), ve(U, ne + 1, He, !0, We) && (U.dump && c === U.dump.charCodeAt(0) ? Me += ":" : Me += ": ", Me += U.dump, ce += Me));
     U.tag = ge, U.dump = ce || "{}";
   }
   function me(U, ne, se) {
@@ -5413,7 +5413,7 @@ function Fn() {
       MAX_LENGTH: l
     } = rs(), r = ns();
     t = e.exports = {};
-    const i = t.re = [], u = t.safeRe = [], o = t.src = [], c = t.safeSrc = [], s = t.t = {};
+    const i = t.re = [], c = t.safeRe = [], o = t.src = [], u = t.safeSrc = [], s = t.t = {};
     let d = 0;
     const f = "[a-zA-Z0-9-]", m = [
       ["\\s", 1],
@@ -5425,7 +5425,7 @@ function Fn() {
       return h;
     }, v = (h, g, p) => {
       const E = y(g), b = d++;
-      r(h, b, g), s[h] = b, o[b] = g, c[b] = E, i[b] = new RegExp(g, p ? "g" : void 0), u[b] = new RegExp(E, p ? "g" : void 0);
+      r(h, b, g), s[h] = b, o[b] = g, u[b] = E, i[b] = new RegExp(g, p ? "g" : void 0), c[b] = new RegExp(E, p ? "g" : void 0);
     };
     v("NUMERICIDENTIFIER", "0|[1-9]\\d*"), v("NUMERICIDENTIFIERLOOSE", "\\d+"), v("NONNUMERICIDENTIFIER", `\\d*[a-zA-Z-]${f}*`), v("MAINVERSION", `(${o[s.NUMERICIDENTIFIER]})\\.(${o[s.NUMERICIDENTIFIER]})\\.(${o[s.NUMERICIDENTIFIER]})`), v("MAINVERSIONLOOSE", `(${o[s.NUMERICIDENTIFIERLOOSE]})\\.(${o[s.NUMERICIDENTIFIERLOOSE]})\\.(${o[s.NUMERICIDENTIFIERLOOSE]})`), v("PRERELEASEIDENTIFIER", `(?:${o[s.NONNUMERICIDENTIFIER]}|${o[s.NUMERICIDENTIFIER]})`), v("PRERELEASEIDENTIFIERLOOSE", `(?:${o[s.NONNUMERICIDENTIFIER]}|${o[s.NUMERICIDENTIFIERLOOSE]})`), v("PRERELEASE", `(?:-(${o[s.PRERELEASEIDENTIFIER]}(?:\\.${o[s.PRERELEASEIDENTIFIER]})*))`), v("PRERELEASELOOSE", `(?:-?(${o[s.PRERELEASEIDENTIFIERLOOSE]}(?:\\.${o[s.PRERELEASEIDENTIFIERLOOSE]})*))`), v("BUILDIDENTIFIER", `${f}+`), v("BUILD", `(?:\\+(${o[s.BUILDIDENTIFIER]}(?:\\.${o[s.BUILDIDENTIFIER]})*))`), v("FULLPLAIN", `v?${o[s.MAINVERSION]}${o[s.PRERELEASE]}?${o[s.BUILD]}?`), v("FULL", `^${o[s.FULLPLAIN]}$`), v("LOOSEPLAIN", `[v=\\s]*${o[s.MAINVERSIONLOOSE]}${o[s.PRERELEASELOOSE]}?${o[s.BUILD]}?`), v("LOOSE", `^${o[s.LOOSEPLAIN]}$`), v("GTLT", "((?:<|>)?=?)"), v("XRANGEIDENTIFIERLOOSE", `${o[s.NUMERICIDENTIFIERLOOSE]}|x|X|\\*`), v("XRANGEIDENTIFIER", `${o[s.NUMERICIDENTIFIER]}|x|X|\\*`), v("XRANGEPLAIN", `[v=\\s]*(${o[s.XRANGEIDENTIFIER]})(?:\\.(${o[s.XRANGEIDENTIFIER]})(?:\\.(${o[s.XRANGEIDENTIFIER]})(?:${o[s.PRERELEASE]})?${o[s.BUILD]}?)?)?`), v("XRANGEPLAINLOOSE", `[v=\\s]*(${o[s.XRANGEIDENTIFIERLOOSE]})(?:\\.(${o[s.XRANGEIDENTIFIERLOOSE]})(?:\\.(${o[s.XRANGEIDENTIFIERLOOSE]})(?:${o[s.PRERELEASELOOSE]})?${o[s.BUILD]}?)?)?`), v("XRANGE", `^${o[s.GTLT]}\\s*${o[s.XRANGEPLAIN]}$`), v("XRANGELOOSE", `^${o[s.GTLT]}\\s*${o[s.XRANGEPLAINLOOSE]}$`), v("COERCEPLAIN", `(^|[^\\d])(\\d{1,${a}})(?:\\.(\\d{1,${a}}))?(?:\\.(\\d{1,${a}}))?`), v("COERCE", `${o[s.COERCEPLAIN]}(?:$|[^\\d])`), v("COERCEFULL", o[s.COERCEPLAIN] + `(?:${o[s.PRERELEASE]})?(?:${o[s.BUILD]})?(?:$|[^\\d])`), v("COERCERTL", o[s.COERCE], !0), v("COERCERTLFULL", o[s.COERCEFULL], !0), v("LONETILDE", "(?:~>?)"), v("TILDETRIM", `(\\s*)${o[s.LONETILDE]}\\s+`, !0), t.tildeTrimReplace = "$1~", v("TILDE", `^${o[s.LONETILDE]}${o[s.XRANGEPLAIN]}$`), v("TILDELOOSE", `^${o[s.LONETILDE]}${o[s.XRANGEPLAINLOOSE]}$`), v("LONECARET", "(?:\\^)"), v("CARETTRIM", `(\\s*)${o[s.LONECARET]}\\s+`, !0), t.caretTrimReplace = "$1^", v("CARET", `^${o[s.LONECARET]}${o[s.XRANGEPLAIN]}$`), v("CARETLOOSE", `^${o[s.LONECARET]}${o[s.XRANGEPLAINLOOSE]}$`), v("COMPARATORLOOSE", `^${o[s.GTLT]}\\s*(${o[s.LOOSEPLAIN]})$|^$`), v("COMPARATOR", `^${o[s.GTLT]}\\s*(${o[s.FULLPLAIN]})$|^$`), v("COMPARATORTRIM", `(\\s*)${o[s.GTLT]}\\s*(${o[s.LOOSEPLAIN]}|${o[s.XRANGEPLAIN]})`, !0), t.comparatorTrimReplace = "$1$2$3", v("HYPHENRANGE", `^\\s*(${o[s.XRANGEPLAIN]})\\s+-\\s+(${o[s.XRANGEPLAIN]})\\s*$`), v("HYPHENRANGELOOSE", `^\\s*(${o[s.XRANGEPLAINLOOSE]})\\s+-\\s+(${o[s.XRANGEPLAINLOOSE]})\\s*$`), v("STAR", "(<|>)?=?\\s*\\*"), v("GTE0", "^\\s*>=\\s*0\\.0\\.0\\s*$"), v("GTE0PRE", "^\\s*>=\\s*0\\.0\\.0-0\\s*$");
   })(ti, ti.exports)), ti.exports;
@@ -5457,23 +5457,23 @@ function pt() {
   if (gd) return qo;
   gd = 1;
   const e = ns(), { MAX_LENGTH: t, MAX_SAFE_INTEGER: a } = rs(), { safeRe: n, t: l } = Fn(), r = el(), { compareIdentifiers: i } = Qy();
-  class u {
-    constructor(c, s) {
-      if (s = r(s), c instanceof u) {
-        if (c.loose === !!s.loose && c.includePrerelease === !!s.includePrerelease)
-          return c;
-        c = c.version;
-      } else if (typeof c != "string")
-        throw new TypeError(`Invalid version. Must be a string. Got type "${typeof c}".`);
-      if (c.length > t)
+  class c {
+    constructor(u, s) {
+      if (s = r(s), u instanceof c) {
+        if (u.loose === !!s.loose && u.includePrerelease === !!s.includePrerelease)
+          return u;
+        u = u.version;
+      } else if (typeof u != "string")
+        throw new TypeError(`Invalid version. Must be a string. Got type "${typeof u}".`);
+      if (u.length > t)
         throw new TypeError(
           `version is longer than ${t} characters`
         );
-      e("SemVer", c, s), this.options = s, this.loose = !!s.loose, this.includePrerelease = !!s.includePrerelease;
-      const d = c.trim().match(s.loose ? n[l.LOOSE] : n[l.FULL]);
+      e("SemVer", u, s), this.options = s, this.loose = !!s.loose, this.includePrerelease = !!s.includePrerelease;
+      const d = u.trim().match(s.loose ? n[l.LOOSE] : n[l.FULL]);
       if (!d)
-        throw new TypeError(`Invalid Version: ${c}`);
-      if (this.raw = c, this.major = +d[1], this.minor = +d[2], this.patch = +d[3], this.major > a || this.major < 0)
+        throw new TypeError(`Invalid Version: ${u}`);
+      if (this.raw = u, this.major = +d[1], this.minor = +d[2], this.patch = +d[3], this.major > a || this.major < 0)
         throw new TypeError("Invalid major version");
       if (this.minor > a || this.minor < 0)
         throw new TypeError("Invalid minor version");
@@ -5494,27 +5494,27 @@ function pt() {
     toString() {
       return this.version;
     }
-    compare(c) {
-      if (e("SemVer.compare", this.version, this.options, c), !(c instanceof u)) {
-        if (typeof c == "string" && c === this.version)
+    compare(u) {
+      if (e("SemVer.compare", this.version, this.options, u), !(u instanceof c)) {
+        if (typeof u == "string" && u === this.version)
           return 0;
-        c = new u(c, this.options);
+        u = new c(u, this.options);
       }
-      return c.version === this.version ? 0 : this.compareMain(c) || this.comparePre(c);
+      return u.version === this.version ? 0 : this.compareMain(u) || this.comparePre(u);
     }
-    compareMain(c) {
-      return c instanceof u || (c = new u(c, this.options)), this.major < c.major ? -1 : this.major > c.major ? 1 : this.minor < c.minor ? -1 : this.minor > c.minor ? 1 : this.patch < c.patch ? -1 : this.patch > c.patch ? 1 : 0;
+    compareMain(u) {
+      return u instanceof c || (u = new c(u, this.options)), this.major < u.major ? -1 : this.major > u.major ? 1 : this.minor < u.minor ? -1 : this.minor > u.minor ? 1 : this.patch < u.patch ? -1 : this.patch > u.patch ? 1 : 0;
     }
-    comparePre(c) {
-      if (c instanceof u || (c = new u(c, this.options)), this.prerelease.length && !c.prerelease.length)
+    comparePre(u) {
+      if (u instanceof c || (u = new c(u, this.options)), this.prerelease.length && !u.prerelease.length)
         return -1;
-      if (!this.prerelease.length && c.prerelease.length)
+      if (!this.prerelease.length && u.prerelease.length)
         return 1;
-      if (!this.prerelease.length && !c.prerelease.length)
+      if (!this.prerelease.length && !u.prerelease.length)
         return 0;
       let s = 0;
       do {
-        const d = this.prerelease[s], f = c.prerelease[s];
+        const d = this.prerelease[s], f = u.prerelease[s];
         if (e("prerelease compare", s, d, f), d === void 0 && f === void 0)
           return 0;
         if (f === void 0)
@@ -5526,11 +5526,11 @@ function pt() {
         return i(d, f);
       } while (++s);
     }
-    compareBuild(c) {
-      c instanceof u || (c = new u(c, this.options));
+    compareBuild(u) {
+      u instanceof c || (u = new c(u, this.options));
       let s = 0;
       do {
-        const d = this.build[s], f = c.build[s];
+        const d = this.build[s], f = u.build[s];
         if (e("build compare", s, d, f), d === void 0 && f === void 0)
           return 0;
         if (f === void 0)
@@ -5544,8 +5544,8 @@ function pt() {
     }
     // preminor will bump the version up to the next minor release, and immediately
     // down to pre-release. premajor and prepatch work the same way.
-    inc(c, s, d) {
-      if (c.startsWith("pre")) {
+    inc(u, s, d) {
+      if (u.startsWith("pre")) {
         if (!s && d === !1)
           throw new Error("invalid increment argument: identifier is empty");
         if (s) {
@@ -5554,7 +5554,7 @@ function pt() {
             throw new Error(`invalid identifier: ${s}`);
         }
       }
-      switch (c) {
+      switch (u) {
         case "premajor":
           this.prerelease.length = 0, this.patch = 0, this.minor = 0, this.major++, this.inc("pre", s, d);
           break;
@@ -5606,12 +5606,12 @@ function pt() {
           break;
         }
         default:
-          throw new Error(`invalid increment argument: ${c}`);
+          throw new Error(`invalid increment argument: ${u}`);
       }
       return this.raw = this.format(), this.build.length && (this.raw += `+${this.build.join(".")}`), this;
     }
   }
-  return qo = u, qo;
+  return qo = c, qo;
 }
 var Fo, yd;
 function Zr() {
@@ -5676,12 +5676,12 @@ function N_() {
     const l = e(a, null, !0), r = e(n, null, !0), i = l.compare(r);
     if (i === 0)
       return null;
-    const u = i > 0, o = u ? l : r, c = u ? r : l, s = !!o.prerelease.length;
-    if (!!c.prerelease.length && !s) {
-      if (!c.patch && !c.minor)
+    const c = i > 0, o = c ? l : r, u = c ? r : l, s = !!o.prerelease.length;
+    if (!!u.prerelease.length && !s) {
+      if (!u.patch && !u.minor)
         return "major";
-      if (c.compareMain(o) === 0)
-        return c.minor && !c.patch ? "minor" : "patch";
+      if (u.compareMain(o) === 0)
+        return u.minor && !u.patch ? "minor" : "patch";
     }
     const f = s ? "pre" : "";
     return l.major !== r.major ? f + "major" : l.minor !== r.minor ? f + "minor" : l.patch !== r.patch ? f + "patch" : "prerelease";
@@ -5810,26 +5810,26 @@ function t0() {
   if (Ud) return ic;
   Ud = 1;
   const e = Zy(), t = e0(), a = is(), n = nl(), l = rl(), r = il();
-  return ic = (u, o, c, s) => {
+  return ic = (c, o, u, s) => {
     switch (o) {
       case "===":
-        return typeof u == "object" && (u = u.version), typeof c == "object" && (c = c.version), u === c;
+        return typeof c == "object" && (c = c.version), typeof u == "object" && (u = u.version), c === u;
       case "!==":
-        return typeof u == "object" && (u = u.version), typeof c == "object" && (c = c.version), u !== c;
+        return typeof c == "object" && (c = c.version), typeof u == "object" && (u = u.version), c !== u;
       case "":
       case "=":
       case "==":
-        return e(u, c, s);
+        return e(c, u, s);
       case "!=":
-        return t(u, c, s);
+        return t(c, u, s);
       case ">":
-        return a(u, c, s);
+        return a(c, u, s);
       case ">=":
-        return n(u, c, s);
+        return n(c, u, s);
       case "<":
-        return l(u, c, s);
+        return l(c, u, s);
       case "<=":
-        return r(u, c, s);
+        return r(c, u, s);
       default:
         throw new TypeError(`Invalid operator: ${o}`);
     }
@@ -5846,20 +5846,20 @@ function F_() {
     if (typeof r == "number" && (r = String(r)), typeof r != "string")
       return null;
     i = i || {};
-    let u = null;
+    let c = null;
     if (!i.rtl)
-      u = r.match(i.includePrerelease ? a[n.COERCEFULL] : a[n.COERCE]);
+      c = r.match(i.includePrerelease ? a[n.COERCEFULL] : a[n.COERCE]);
     else {
       const m = i.includePrerelease ? a[n.COERCERTLFULL] : a[n.COERCERTL];
       let y;
-      for (; (y = m.exec(r)) && (!u || u.index + u[0].length !== r.length); )
-        (!u || y.index + y[0].length !== u.index + u[0].length) && (u = y), m.lastIndex = y.index + y[1].length + y[2].length;
+      for (; (y = m.exec(r)) && (!c || c.index + c[0].length !== r.length); )
+        (!c || y.index + y[0].length !== c.index + c[0].length) && (c = y), m.lastIndex = y.index + y[1].length + y[2].length;
       m.lastIndex = -1;
     }
-    if (u === null)
+    if (c === null)
       return null;
-    const o = u[2], c = u[3] || "0", s = u[4] || "0", d = i.includePrerelease && u[5] ? `-${u[5]}` : "", f = i.includePrerelease && u[6] ? `+${u[6]}` : "";
-    return t(`${o}.${c}.${s}${d}${f}`, i);
+    const o = c[2], u = c[3] || "0", s = c[4] || "0", d = i.includePrerelease && c[5] ? `-${c[5]}` : "", f = i.includePrerelease && c[6] ? `+${c[6]}` : "";
+    return t(`${o}.${u}.${s}${d}${f}`, i);
   }, ac;
 }
 var sc, Md;
@@ -5940,10 +5940,10 @@ function Dt() {
       const B = ((this.options.includePrerelease && m) | (this.options.loose && y)) + ":" + F, W = n.get(B);
       if (W)
         return W;
-      const Z = this.options.loose, V = Z ? o[c.HYPHENRANGELOOSE] : o[c.HYPHENRANGE];
-      F = F.replace(V, M(this.options.includePrerelease)), i("hyphen replace", F), F = F.replace(o[c.COMPARATORTRIM], s), i("comparator trim", F), F = F.replace(o[c.TILDETRIM], d), i("tilde trim", F), F = F.replace(o[c.CARETTRIM], f), i("caret trim", F);
+      const Z = this.options.loose, V = Z ? o[u.HYPHENRANGELOOSE] : o[u.HYPHENRANGE];
+      F = F.replace(V, M(this.options.includePrerelease)), i("hyphen replace", F), F = F.replace(o[u.COMPARATORTRIM], s), i("comparator trim", F), F = F.replace(o[u.TILDETRIM], d), i("tilde trim", F), F = F.replace(o[u.CARETTRIM], f), i("caret trim", F);
       let C = F.split(" ").map((N) => p(N, this.options)).join(" ").split(/\s+/).map((N) => q(N, this.options));
-      Z && (C = C.filter((N) => (i("loose invalid filter", N, this.options), !!N.match(o[c.COMPARATORLOOSE])))), i("range list", C);
+      Z && (C = C.filter((N) => (i("loose invalid filter", N, this.options), !!N.match(o[u.COMPARATORLOOSE])))), i("range list", C);
       const j = /* @__PURE__ */ new Map(), D = C.map((N) => new r(N, this.options));
       for (const N of D) {
         if (v(N))
@@ -5965,7 +5965,7 @@ function Dt() {
         return !1;
       if (typeof F == "string")
         try {
-          F = new u(F, this.options);
+          F = new c(F, this.options);
         } catch {
           return !1;
         }
@@ -5976,9 +5976,9 @@ function Dt() {
     }
   }
   oc = t;
-  const a = U_(), n = new a(), l = el(), r = as(), i = ns(), u = pt(), {
+  const a = U_(), n = new a(), l = el(), r = as(), i = ns(), c = pt(), {
     safeRe: o,
-    t: c,
+    t: u,
     comparatorTrimReplace: s,
     tildeTrimReplace: d,
     caretTrimReplace: f
@@ -5989,8 +5989,8 @@ function Dt() {
     for (; Y && B.length; )
       Y = B.every((Z) => W.intersects(Z, F)), W = B.pop();
     return Y;
-  }, p = (L, F) => (L = L.replace(o[c.BUILD], ""), i("comp", L, F), L = _(L, F), i("caret", L), L = b(L, F), i("tildes", L), L = T(L, F), i("xrange", L), L = G(L, F), i("stars", L), L), E = (L) => !L || L.toLowerCase() === "x" || L === "*", b = (L, F) => L.trim().split(/\s+/).map((Y) => $(Y, F)).join(" "), $ = (L, F) => {
-    const Y = F.loose ? o[c.TILDELOOSE] : o[c.TILDE];
+  }, p = (L, F) => (L = L.replace(o[u.BUILD], ""), i("comp", L, F), L = _(L, F), i("caret", L), L = b(L, F), i("tildes", L), L = T(L, F), i("xrange", L), L = G(L, F), i("stars", L), L), E = (L) => !L || L.toLowerCase() === "x" || L === "*", b = (L, F) => L.trim().split(/\s+/).map((Y) => $(Y, F)).join(" "), $ = (L, F) => {
+    const Y = F.loose ? o[u.TILDELOOSE] : o[u.TILDE];
     return L.replace(Y, (B, W, Z, V, C) => {
       i("tilde", L, B, W, Z, V, C);
       let j;
@@ -5998,7 +5998,7 @@ function Dt() {
     });
   }, _ = (L, F) => L.trim().split(/\s+/).map((Y) => w(Y, F)).join(" "), w = (L, F) => {
     i("caret", L, F);
-    const Y = F.loose ? o[c.CARETLOOSE] : o[c.CARET], B = F.includePrerelease ? "-0" : "";
+    const Y = F.loose ? o[u.CARETLOOSE] : o[u.CARET], B = F.includePrerelease ? "-0" : "";
     return L.replace(Y, (W, Z, V, C, j) => {
       i("caret", L, W, Z, V, C, j);
       let D;
@@ -6006,13 +6006,13 @@ function Dt() {
     });
   }, T = (L, F) => (i("replaceXRanges", L, F), L.split(/\s+/).map((Y) => P(Y, F)).join(" ")), P = (L, F) => {
     L = L.trim();
-    const Y = F.loose ? o[c.XRANGELOOSE] : o[c.XRANGE];
+    const Y = F.loose ? o[u.XRANGELOOSE] : o[u.XRANGE];
     return L.replace(Y, (B, W, Z, V, C, j) => {
       i("xRange", L, B, W, Z, V, C, j);
       const D = E(Z), R = D || E(V), N = R || E(C), x = N;
       return W === "=" && x && (W = ""), j = F.includePrerelease ? "-0" : "", D ? W === ">" || W === "<" ? B = "<0.0.0-0" : B = "*" : W && x ? (R && (V = 0), C = 0, W === ">" ? (W = ">=", R ? (Z = +Z + 1, V = 0, C = 0) : (V = +V + 1, C = 0)) : W === "<=" && (W = "<", R ? Z = +Z + 1 : V = +V + 1), W === "<" && (j = "-0"), B = `${W + Z}.${V}.${C}${j}`) : R ? B = `>=${Z}.0.0${j} <${+Z + 1}.0.0-0` : N && (B = `>=${Z}.${V}.0${j} <${Z}.${+V + 1}.0-0`), i("xRange return", B), B;
     });
-  }, G = (L, F) => (i("replaceStars", L, F), L.trim().replace(o[c.STAR], "")), q = (L, F) => (i("replaceGTE0", L, F), L.trim().replace(o[F.includePrerelease ? c.GTE0PRE : c.GTE0], "")), M = (L) => (F, Y, B, W, Z, V, C, j, D, R, N, x) => (E(B) ? Y = "" : E(W) ? Y = `>=${B}.0.0${L ? "-0" : ""}` : E(Z) ? Y = `>=${B}.${W}.0${L ? "-0" : ""}` : V ? Y = `>=${Y}` : Y = `>=${Y}${L ? "-0" : ""}`, E(D) ? j = "" : E(R) ? j = `<${+D + 1}.0.0-0` : E(N) ? j = `<${D}.${+R + 1}.0-0` : x ? j = `<=${D}.${R}.${N}-${x}` : L ? j = `<${D}.${R}.${+N + 1}-0` : j = `<=${j}`, `${Y} ${j}`.trim()), K = (L, F, Y) => {
+  }, G = (L, F) => (i("replaceStars", L, F), L.trim().replace(o[u.STAR], "")), q = (L, F) => (i("replaceGTE0", L, F), L.trim().replace(o[F.includePrerelease ? u.GTE0PRE : u.GTE0], "")), M = (L) => (F, Y, B, W, Z, V, C, j, D, R, N, x) => (E(B) ? Y = "" : E(W) ? Y = `>=${B}.0.0${L ? "-0" : ""}` : E(Z) ? Y = `>=${B}.${W}.0${L ? "-0" : ""}` : V ? Y = `>=${Y}` : Y = `>=${Y}${L ? "-0" : ""}`, E(D) ? j = "" : E(R) ? j = `<${+D + 1}.0.0-0` : E(N) ? j = `<${D}.${+R + 1}.0-0` : x ? j = `<=${D}.${R}.${N}-${x}` : L ? j = `<${D}.${R}.${+N + 1}-0` : j = `<=${j}`, `${Y} ${j}`.trim()), K = (L, F, Y) => {
     for (let B = 0; B < L.length; B++)
       if (!L[B].test(F))
         return !1;
@@ -6050,7 +6050,7 @@ function as() {
       const d = this.options.loose ? n[l.COMPARATORLOOSE] : n[l.COMPARATOR], f = s.match(d);
       if (!f)
         throw new TypeError(`Invalid comparator: ${s}`);
-      this.operator = f[1] !== void 0 ? f[1] : "", this.operator === "=" && (this.operator = ""), f[2] ? this.semver = new u(f[2], this.options.loose) : this.semver = e;
+      this.operator = f[1] !== void 0 ? f[1] : "", this.operator === "=" && (this.operator = ""), f[2] ? this.semver = new c(f[2], this.options.loose) : this.semver = e;
     }
     toString() {
       return this.value;
@@ -6060,7 +6060,7 @@ function as() {
         return !0;
       if (typeof s == "string")
         try {
-          s = new u(s, this.options);
+          s = new c(s, this.options);
         } catch {
           return !1;
         }
@@ -6073,7 +6073,7 @@ function as() {
     }
   }
   cc = t;
-  const a = el(), { safeRe: n, t: l } = Fn(), r = t0(), i = ns(), u = pt(), o = Dt();
+  const a = el(), { safeRe: n, t: l } = Fn(), r = t0(), i = ns(), c = pt(), o = Dt();
   return cc;
 }
 var uc, Gd;
@@ -6103,14 +6103,14 @@ function M_() {
   Hd = 1;
   const e = pt(), t = Dt();
   return fc = (n, l, r) => {
-    let i = null, u = null, o = null;
+    let i = null, c = null, o = null;
     try {
       o = new t(l, r);
     } catch {
       return null;
     }
-    return n.forEach((c) => {
-      o.test(c) && (!i || u.compare(c) === -1) && (i = c, u = new e(i, r));
+    return n.forEach((u) => {
+      o.test(u) && (!i || c.compare(u) === -1) && (i = u, c = new e(i, r));
     }), i;
   }, fc;
 }
@@ -6120,14 +6120,14 @@ function x_() {
   zd = 1;
   const e = pt(), t = Dt();
   return dc = (n, l, r) => {
-    let i = null, u = null, o = null;
+    let i = null, c = null, o = null;
     try {
       o = new t(l, r);
     } catch {
       return null;
     }
-    return n.forEach((c) => {
-      o.test(c) && (!i || u.compare(c) === 1) && (i = c, u = new e(i, r));
+    return n.forEach((u) => {
+      o.test(u) && (!i || c.compare(u) === 1) && (i = u, c = new e(i, r));
     }), i;
   }, dc;
 }
@@ -6142,9 +6142,9 @@ function V_() {
     if (l.test(i) || (i = new e("0.0.0-0"), l.test(i)))
       return i;
     i = null;
-    for (let u = 0; u < l.set.length; ++u) {
-      const o = l.set[u];
-      let c = null;
+    for (let c = 0; c < l.set.length; ++c) {
+      const o = l.set[c];
+      let u = null;
       o.forEach((s) => {
         const d = new e(s.semver.version);
         switch (s.operator) {
@@ -6153,7 +6153,7 @@ function V_() {
           /* fallthrough */
           case "":
           case ">=":
-            (!c || a(d, c)) && (c = d);
+            (!u || a(d, u)) && (u = d);
             break;
           case "<":
           case "<=":
@@ -6162,7 +6162,7 @@ function V_() {
           default:
             throw new Error(`Unexpected operation: ${s.operator}`);
         }
-      }), c && (!i || a(i, c)) && (i = c);
+      }), u && (!i || a(i, u)) && (i = u);
     }
     return i && l.test(i) ? i : null;
   }, hc;
@@ -6184,13 +6184,13 @@ var mc, Wd;
 function al() {
   if (Wd) return mc;
   Wd = 1;
-  const e = pt(), t = as(), { ANY: a } = t, n = Dt(), l = ss(), r = is(), i = rl(), u = il(), o = nl();
+  const e = pt(), t = as(), { ANY: a } = t, n = Dt(), l = ss(), r = is(), i = rl(), c = il(), o = nl();
   return mc = (s, d, f, m) => {
     s = new e(s, m), d = new n(d, m);
     let y, v, h, g, p;
     switch (f) {
       case ">":
-        y = r, v = u, h = i, g = ">", p = ">=";
+        y = r, v = c, h = i, g = ">", p = ">=";
         break;
       case "<":
         y = i, v = o, h = r, g = "<", p = "<=";
@@ -6241,15 +6241,15 @@ function K_() {
   const e = ss(), t = Ct();
   return _c = (a, n, l) => {
     const r = [];
-    let i = null, u = null;
+    let i = null, c = null;
     const o = a.sort((f, m) => t(f, m, l));
     for (const f of o)
-      e(f, n, l) ? (u = f, i || (i = f)) : (u && r.push([i, u]), u = null, i = null);
+      e(f, n, l) ? (c = f, i || (i = f)) : (c && r.push([i, c]), c = null, i = null);
     i && r.push([i, null]);
-    const c = [];
+    const u = [];
     for (const [f, m] of r)
-      f === m ? c.push(f) : !m && f === o[0] ? c.push("*") : m ? f === o[0] ? c.push(`<=${m}`) : c.push(`${f} - ${m}`) : c.push(`>=${f}`);
-    const s = c.join(" || "), d = typeof n.raw == "string" ? n.raw : String(n);
+      f === m ? u.push(f) : !m && f === o[0] ? u.push("*") : m ? f === o[0] ? u.push(`<=${m}`) : u.push(`${f} - ${m}`) : u.push(`>=${f}`);
+    const s = u.join(" || "), d = typeof n.raw == "string" ? n.raw : String(n);
     return s.length < d.length ? s : n;
   }, _c;
 }
@@ -6272,23 +6272,23 @@ function X_() {
         return !1;
     }
     return !0;
-  }, i = [new t(">=0.0.0-0")], u = [new t(">=0.0.0")], o = (d, f, m) => {
+  }, i = [new t(">=0.0.0-0")], c = [new t(">=0.0.0")], o = (d, f, m) => {
     if (d === f)
       return !0;
     if (d.length === 1 && d[0].semver === a) {
       if (f.length === 1 && f[0].semver === a)
         return !0;
-      m.includePrerelease ? d = i : d = u;
+      m.includePrerelease ? d = i : d = c;
     }
     if (f.length === 1 && f[0].semver === a) {
       if (m.includePrerelease)
         return !0;
-      f = u;
+      f = c;
     }
     const y = /* @__PURE__ */ new Set();
     let v, h;
     for (const T of d)
-      T.operator === ">" || T.operator === ">=" ? v = c(v, T, m) : T.operator === "<" || T.operator === "<=" ? h = s(h, T, m) : y.add(T.semver);
+      T.operator === ">" || T.operator === ">=" ? v = u(v, T, m) : T.operator === "<" || T.operator === "<=" ? h = s(h, T, m) : y.add(T.semver);
     if (y.size > 1)
       return null;
     let g;
@@ -6311,7 +6311,7 @@ function X_() {
     for (const T of f) {
       if ($ = $ || T.operator === ">" || T.operator === ">=", b = b || T.operator === "<" || T.operator === "<=", v) {
         if (w && T.semver.prerelease && T.semver.prerelease.length && T.semver.major === w.major && T.semver.minor === w.minor && T.semver.patch === w.patch && (w = !1), T.operator === ">" || T.operator === ">=") {
-          if (p = c(v, T, m), p === T && p !== v)
+          if (p = u(v, T, m), p === T && p !== v)
             return !1;
         } else if (v.operator === ">=" && !n(v.semver, String(T), m))
           return !1;
@@ -6327,7 +6327,7 @@ function X_() {
         return !1;
     }
     return !(v && b && !h && g !== 0 || h && $ && !v && g !== 0 || w || _);
-  }, c = (d, f, m) => {
+  }, u = (d, f, m) => {
     if (!d)
       return f;
     const y = l(d.semver, f.semver, m);
@@ -6344,14 +6344,14 @@ var wc, th;
 function r0() {
   if (th) return wc;
   th = 1;
-  const e = Fn(), t = rs(), a = pt(), n = Qy(), l = Zr(), r = R_(), i = T_(), u = P_(), o = N_(), c = I_(), s = O_(), d = A_(), f = C_(), m = Ct(), y = D_(), v = L_(), h = tl(), g = k_(), p = q_(), E = is(), b = rl(), $ = Zy(), _ = e0(), w = nl(), T = il(), P = t0(), G = F_(), q = as(), M = Dt(), K = ss(), L = j_(), F = M_(), Y = x_(), B = V_(), W = G_(), Z = al(), V = B_(), C = H_(), j = z_(), D = K_(), R = X_();
+  const e = Fn(), t = rs(), a = pt(), n = Qy(), l = Zr(), r = R_(), i = T_(), c = P_(), o = N_(), u = I_(), s = O_(), d = A_(), f = C_(), m = Ct(), y = D_(), v = L_(), h = tl(), g = k_(), p = q_(), E = is(), b = rl(), $ = Zy(), _ = e0(), w = nl(), T = il(), P = t0(), G = F_(), q = as(), M = Dt(), K = ss(), L = j_(), F = M_(), Y = x_(), B = V_(), W = G_(), Z = al(), V = B_(), C = H_(), j = z_(), D = K_(), R = X_();
   return wc = {
     parse: l,
     valid: r,
     clean: i,
-    inc: u,
+    inc: c,
     diff: o,
-    major: c,
+    major: u,
     minor: s,
     patch: d,
     prerelease: f,
@@ -6398,8 +6398,8 @@ Cn.exports;
 var rh;
 function W_() {
   return rh || (rh = 1, (function(e, t) {
-    var a = 200, n = "__lodash_hash_undefined__", l = 1, r = 2, i = 9007199254740991, u = "[object Arguments]", o = "[object Array]", c = "[object AsyncFunction]", s = "[object Boolean]", d = "[object Date]", f = "[object Error]", m = "[object Function]", y = "[object GeneratorFunction]", v = "[object Map]", h = "[object Number]", g = "[object Null]", p = "[object Object]", E = "[object Promise]", b = "[object Proxy]", $ = "[object RegExp]", _ = "[object Set]", w = "[object String]", T = "[object Symbol]", P = "[object Undefined]", G = "[object WeakMap]", q = "[object ArrayBuffer]", M = "[object DataView]", K = "[object Float32Array]", L = "[object Float64Array]", F = "[object Int8Array]", Y = "[object Int16Array]", B = "[object Int32Array]", W = "[object Uint8Array]", Z = "[object Uint8ClampedArray]", V = "[object Uint16Array]", C = "[object Uint32Array]", j = /[\\^$.*+?()[\]{}|]/g, D = /^\[object .+?Constructor\]$/, R = /^(?:0|[1-9]\d*)$/, N = {};
-    N[K] = N[L] = N[F] = N[Y] = N[B] = N[W] = N[Z] = N[V] = N[C] = !0, N[u] = N[o] = N[q] = N[s] = N[M] = N[d] = N[f] = N[m] = N[v] = N[h] = N[p] = N[$] = N[_] = N[w] = N[G] = !1;
+    var a = 200, n = "__lodash_hash_undefined__", l = 1, r = 2, i = 9007199254740991, c = "[object Arguments]", o = "[object Array]", u = "[object AsyncFunction]", s = "[object Boolean]", d = "[object Date]", f = "[object Error]", m = "[object Function]", y = "[object GeneratorFunction]", v = "[object Map]", h = "[object Number]", g = "[object Null]", p = "[object Object]", E = "[object Promise]", b = "[object Proxy]", $ = "[object RegExp]", _ = "[object Set]", w = "[object String]", T = "[object Symbol]", P = "[object Undefined]", G = "[object WeakMap]", q = "[object ArrayBuffer]", M = "[object DataView]", K = "[object Float32Array]", L = "[object Float64Array]", F = "[object Int8Array]", Y = "[object Int16Array]", B = "[object Int32Array]", W = "[object Uint8Array]", Z = "[object Uint8ClampedArray]", V = "[object Uint16Array]", C = "[object Uint32Array]", j = /[\\^$.*+?()[\]{}|]/g, D = /^\[object .+?Constructor\]$/, R = /^(?:0|[1-9]\d*)$/, N = {};
+    N[K] = N[L] = N[F] = N[Y] = N[B] = N[W] = N[Z] = N[V] = N[C] = !0, N[c] = N[o] = N[q] = N[s] = N[M] = N[d] = N[f] = N[m] = N[v] = N[h] = N[p] = N[$] = N[_] = N[w] = N[G] = !1;
     var x = typeof Ot == "object" && Ot && Ot.Object === Object && Ot, O = typeof self == "object" && self && self.Object === Object && self, I = x || O || Function("return this")(), Q = t && !t.nodeType && t, H = Q && !0 && e && !e.nodeType && e, A = H && H.exports === Q, k = A && x.process, X = (function() {
       try {
         return k && k.binding && k.binding("util");
@@ -6616,14 +6616,14 @@ function W_() {
       return z == null ? z === void 0 ? P : g : ge && ge in Object(z) ? yv(z) : Sv(z);
     }
     function Tl(z) {
-      return nn(z) && rn(z) == u;
+      return nn(z) && rn(z) == c;
     }
     function Pl(z, ee, ue, Ee, ze) {
       return z === ee ? !0 : z == null || ee == null || !nn(z) && !nn(ee) ? z !== z && ee !== ee : fv(z, ee, ue, Ee, Pl, ze);
     }
     function fv(z, ee, ue, Ee, ze, Pe) {
       var Ye = Vn(z), Qe = Vn(ee), Ze = Ye ? o : Zt(z), Xe = Qe ? o : Zt(ee);
-      Ze = Ze == u ? p : Ze, Xe = Xe == u ? p : Xe;
+      Ze = Ze == c ? p : Ze, Xe = Xe == c ? p : Xe;
       var yt = Ze == p, Pt = Xe == p, nt = Ze == Xe;
       if (nt && bs(z)) {
         if (!bs(ee))
@@ -6849,7 +6849,7 @@ function W_() {
       if (!Dl(z))
         return !1;
       var ee = rn(z);
-      return ee == m || ee == y || ee == c || ee == b;
+      return ee == m || ee == y || ee == u || ee == b;
     }
     function Cl(z) {
       return typeof z == "number" && z > -1 && z % 1 == 0 && z <= i;
@@ -6877,11 +6877,11 @@ function W_() {
 var nh;
 function Y_() {
   if (nh) return Ur;
-  nh = 1, Object.defineProperty(Ur, "__esModule", { value: !0 }), Ur.DownloadedUpdateHelper = void 0, Ur.createTempUpdateFile = u;
+  nh = 1, Object.defineProperty(Ur, "__esModule", { value: !0 }), Ur.DownloadedUpdateHelper = void 0, Ur.createTempUpdateFile = c;
   const e = Ln, t = At, a = W_(), n = /* @__PURE__ */ fr(), l = Ge;
   let r = class {
-    constructor(c) {
-      this.cacheDir = c, this._file = null, this._packageFile = null, this.versionInfo = null, this.fileInfo = null, this._downloadedFileInfo = null;
+    constructor(u) {
+      this.cacheDir = u, this._file = null, this._packageFile = null, this.versionInfo = null, this.fileInfo = null, this._downloadedFileInfo = null;
     }
     get downloadedFileInfo() {
       return this._downloadedFileInfo;
@@ -6895,14 +6895,14 @@ function Y_() {
     get cacheDirForPendingUpdate() {
       return l.join(this.cacheDir, "pending");
     }
-    async validateDownloadedPath(c, s, d, f) {
-      if (this.versionInfo != null && this.file === c && this.fileInfo != null)
-        return a(this.versionInfo, s) && a(this.fileInfo.info, d.info) && await (0, n.pathExists)(c) ? c : null;
+    async validateDownloadedPath(u, s, d, f) {
+      if (this.versionInfo != null && this.file === u && this.fileInfo != null)
+        return a(this.versionInfo, s) && a(this.fileInfo.info, d.info) && await (0, n.pathExists)(u) ? u : null;
       const m = await this.getValidCachedUpdateFile(d, f);
-      return m === null ? null : (f.info(`Update has already been downloaded to ${c}).`), this._file = m, m);
+      return m === null ? null : (f.info(`Update has already been downloaded to ${u}).`), this._file = m, m);
     }
-    async setDownloadedFile(c, s, d, f, m, y) {
-      this._file = c, this._packageFile = s, this.versionInfo = d, this.fileInfo = f, this._downloadedFileInfo = {
+    async setDownloadedFile(u, s, d, f, m, y) {
+      this._file = u, this._packageFile = s, this.versionInfo = d, this.fileInfo = f, this._downloadedFileInfo = {
         fileName: m,
         sha512: f.info.sha512,
         isAdminRightsRequired: f.info.isAdminRightsRequired === !0
@@ -6922,7 +6922,7 @@ function Y_() {
      * @param fileInfo
      * @param logger
      */
-    async getValidCachedUpdateFile(c, s) {
+    async getValidCachedUpdateFile(u, s) {
       const d = this.getUpdateInfoFile();
       if (!await (0, n.pathExists)(d))
         return null;
@@ -6935,22 +6935,22 @@ function Y_() {
       }
       if (!(m?.fileName !== null))
         return s.warn("Cached update info is corrupted: no fileName, directory for cached update will be cleaned"), await this.cleanCacheDirForPendingUpdate(), null;
-      if (c.info.sha512 !== m.sha512)
-        return s.info(`Cached update sha512 checksum doesn't match the latest available update. New update must be downloaded. Cached: ${m.sha512}, expected: ${c.info.sha512}. Directory for cached update will be cleaned`), await this.cleanCacheDirForPendingUpdate(), null;
+      if (u.info.sha512 !== m.sha512)
+        return s.info(`Cached update sha512 checksum doesn't match the latest available update. New update must be downloaded. Cached: ${m.sha512}, expected: ${u.info.sha512}. Directory for cached update will be cleaned`), await this.cleanCacheDirForPendingUpdate(), null;
       const v = l.join(this.cacheDirForPendingUpdate, m.fileName);
       if (!await (0, n.pathExists)(v))
         return s.info("Cached update file doesn't exist"), null;
       const h = await i(v);
-      return c.info.sha512 !== h ? (s.warn(`Sha512 checksum doesn't match the latest available update. New update must be downloaded. Cached: ${h}, expected: ${c.info.sha512}`), await this.cleanCacheDirForPendingUpdate(), null) : (this._downloadedFileInfo = m, v);
+      return u.info.sha512 !== h ? (s.warn(`Sha512 checksum doesn't match the latest available update. New update must be downloaded. Cached: ${h}, expected: ${u.info.sha512}`), await this.cleanCacheDirForPendingUpdate(), null) : (this._downloadedFileInfo = m, v);
     }
     getUpdateInfoFile() {
       return l.join(this.cacheDirForPendingUpdate, "update-info.json");
     }
   };
   Ur.DownloadedUpdateHelper = r;
-  function i(o, c = "sha512", s = "base64", d) {
+  function i(o, u = "sha512", s = "base64", d) {
     return new Promise((f, m) => {
-      const y = (0, e.createHash)(c);
+      const y = (0, e.createHash)(u);
       y.on("error", m).setEncoding(s), (0, t.createReadStream)(o, {
         ...d,
         highWaterMark: 1024 * 1024
@@ -6960,15 +6960,15 @@ function Y_() {
       }).pipe(y, { end: !1 });
     });
   }
-  async function u(o, c, s) {
-    let d = 0, f = l.join(c, o);
+  async function c(o, u, s) {
+    let d = 0, f = l.join(u, o);
     for (let m = 0; m < 3; m++)
       try {
         return await (0, n.unlink)(f), f;
       } catch (y) {
         if (y.code === "ENOENT")
           return f;
-        s.warn(`Error on remove temp update file: ${y}`), f = l.join(c, `${d++}-${o}`);
+        s.warn(`Error on remove temp update file: ${y}`), f = l.join(u, `${d++}-${o}`);
       }
     return f;
   }
@@ -7043,18 +7043,18 @@ function Z_() {
       constructor(r) {
         super(), this.proxyLoginCallback = r, this.cachedSession = null;
       }
-      async download(r, i, u) {
-        return await u.cancellationToken.createPromise((o, c, s) => {
+      async download(r, i, c) {
+        return await c.cancellationToken.createPromise((o, u, s) => {
           const d = {
-            headers: u.headers || void 0,
+            headers: c.headers || void 0,
             redirect: "manual"
           };
           (0, t.configureRequestUrl)(r, d), (0, t.configureRequestOptions)(d), this.doDownload(d, {
             destination: i,
-            options: u,
+            options: c,
             onCancel: s,
             callback: (f) => {
-              f == null ? o(i) : c(f);
+              f == null ? o(i) : u(f);
             },
             responseHandler: null
           }, 0);
@@ -7062,15 +7062,15 @@ function Z_() {
       }
       createRequest(r, i) {
         r.headers && r.headers.Host && (r.host = r.headers.Host, delete r.headers.Host), this.cachedSession == null && (this.cachedSession = a());
-        const u = Jt.net.request({
+        const c = Jt.net.request({
           ...r,
           session: this.cachedSession
         });
-        return u.on("response", i), this.proxyLoginCallback != null && u.on("login", this.proxyLoginCallback), u;
+        return c.on("response", i), this.proxyLoginCallback != null && c.on("login", this.proxyLoginCallback), c;
       }
-      addRedirectHandlers(r, i, u, o, c) {
+      addRedirectHandlers(r, i, c, o, u) {
         r.on("redirect", (s, d, f) => {
-          r.abort(), o > this.maxRedirects ? u(this.createMaxRedirectError()) : c(t.HttpExecutor.prepareRedirectUrlOptions(f, i));
+          r.abort(), o > this.maxRedirects ? c(this.createMaxRedirectError()) : u(t.HttpExecutor.prepareRedirectUrlOptions(f, i));
         });
       }
     }
@@ -7081,7 +7081,7 @@ var fn = {}, Sr = {}, Sc, oh;
 function eE() {
   if (oh) return Sc;
   oh = 1;
-  var e = "[object Symbol]", t = /[\\^$.*+?()[\]{}|]/g, a = RegExp(t.source), n = typeof Ot == "object" && Ot && Ot.Object === Object && Ot, l = typeof self == "object" && self && self.Object === Object && self, r = n || l || Function("return this")(), i = Object.prototype, u = i.toString, o = r.Symbol, c = o ? o.prototype : void 0, s = c ? c.toString : void 0;
+  var e = "[object Symbol]", t = /[\\^$.*+?()[\]{}|]/g, a = RegExp(t.source), n = typeof Ot == "object" && Ot && Ot.Object === Object && Ot, l = typeof self == "object" && self && self.Object === Object && self, r = n || l || Function("return this")(), i = Object.prototype, c = i.toString, o = r.Symbol, u = o ? o.prototype : void 0, s = u ? u.toString : void 0;
   function d(h) {
     if (typeof h == "string")
       return h;
@@ -7094,7 +7094,7 @@ function eE() {
     return !!h && typeof h == "object";
   }
   function m(h) {
-    return typeof h == "symbol" || f(h) && u.call(h) == e;
+    return typeof h == "symbol" || f(h) && c.call(h) == e;
   }
   function y(h) {
     return h == null ? "" : d(h);
@@ -7110,38 +7110,38 @@ function Dr() {
   ch = 1, Object.defineProperty(Sr, "__esModule", { value: !0 }), Sr.newBaseUrl = a, Sr.newUrlFromBase = n, Sr.getChannelFilename = l, Sr.blockmapFiles = r;
   const e = Yr, t = eE();
   function a(i) {
-    const u = new e.URL(i);
-    return u.pathname.endsWith("/") || (u.pathname += "/"), u;
+    const c = new e.URL(i);
+    return c.pathname.endsWith("/") || (c.pathname += "/"), c;
   }
-  function n(i, u, o = !1) {
-    const c = new e.URL(i, u), s = u.search;
-    return s != null && s.length !== 0 ? c.search = s : o && (c.search = `noCache=${Date.now().toString(32)}`), c;
+  function n(i, c, o = !1) {
+    const u = new e.URL(i, c), s = c.search;
+    return s != null && s.length !== 0 ? u.search = s : o && (u.search = `noCache=${Date.now().toString(32)}`), u;
   }
   function l(i) {
     return `${i}.yml`;
   }
-  function r(i, u, o) {
-    const c = n(`${i.pathname}.blockmap`, i);
-    return [n(`${i.pathname.replace(new RegExp(t(o), "g"), u)}.blockmap`, i), c];
+  function r(i, c, o) {
+    const u = n(`${i.pathname}.blockmap`, i);
+    return [n(`${i.pathname.replace(new RegExp(t(o), "g"), c)}.blockmap`, i), u];
   }
   return Sr;
 }
 var Gt = {}, uh;
 function Rt() {
   if (uh) return Gt;
-  uh = 1, Object.defineProperty(Gt, "__esModule", { value: !0 }), Gt.Provider = void 0, Gt.findFile = l, Gt.parseUpdateInfo = r, Gt.getFileList = i, Gt.resolveFiles = u;
+  uh = 1, Object.defineProperty(Gt, "__esModule", { value: !0 }), Gt.Provider = void 0, Gt.findFile = l, Gt.parseUpdateInfo = r, Gt.getFileList = i, Gt.resolveFiles = c;
   const e = rt(), t = Zu(), a = Dr();
   let n = class {
-    constructor(c) {
-      this.runtimeOptions = c, this.requestHeaders = null, this.executor = c.executor;
+    constructor(u) {
+      this.runtimeOptions = u, this.requestHeaders = null, this.executor = u.executor;
     }
     get isUseMultipleRangeRequest() {
       return this.runtimeOptions.isUseMultipleRangeRequest !== !1;
     }
     getChannelFilePrefix() {
       if (this.runtimeOptions.platform === "linux") {
-        const c = process.env.TEST_UPDATER_ARCH || process.arch;
-        return "-linux" + (c === "x64" ? "" : `-${c}`);
+        const u = process.env.TEST_UPDATER_ARCH || process.arch;
+        return "-linux" + (u === "x64" ? "" : `-${u}`);
       } else
         return this.runtimeOptions.platform === "darwin" ? "-mac" : "";
     }
@@ -7149,48 +7149,48 @@ function Rt() {
     getDefaultChannelName() {
       return this.getCustomChannelName("latest");
     }
-    getCustomChannelName(c) {
-      return `${c}${this.getChannelFilePrefix()}`;
+    getCustomChannelName(u) {
+      return `${u}${this.getChannelFilePrefix()}`;
     }
     get fileExtraDownloadHeaders() {
       return null;
     }
-    setRequestHeaders(c) {
-      this.requestHeaders = c;
+    setRequestHeaders(u) {
+      this.requestHeaders = u;
     }
     /**
      * Method to perform API request only to resolve update info, but not to download update.
      */
-    httpRequest(c, s, d) {
-      return this.executor.request(this.createRequestOptions(c, s), d);
+    httpRequest(u, s, d) {
+      return this.executor.request(this.createRequestOptions(u, s), d);
     }
-    createRequestOptions(c, s) {
+    createRequestOptions(u, s) {
       const d = {};
-      return this.requestHeaders == null ? s != null && (d.headers = s) : d.headers = s == null ? this.requestHeaders : { ...this.requestHeaders, ...s }, (0, e.configureRequestUrl)(c, d), d;
+      return this.requestHeaders == null ? s != null && (d.headers = s) : d.headers = s == null ? this.requestHeaders : { ...this.requestHeaders, ...s }, (0, e.configureRequestUrl)(u, d), d;
     }
   };
   Gt.Provider = n;
-  function l(o, c, s) {
+  function l(o, u, s) {
     if (o.length === 0)
       throw (0, e.newError)("No files provided", "ERR_UPDATER_NO_FILES_PROVIDED");
-    const d = o.find((f) => f.url.pathname.toLowerCase().endsWith(`.${c}`));
+    const d = o.find((f) => f.url.pathname.toLowerCase().endsWith(`.${u}`));
     return d ?? (s == null ? o[0] : o.find((f) => !s.some((m) => f.url.pathname.toLowerCase().endsWith(`.${m}`))));
   }
-  function r(o, c, s) {
+  function r(o, u, s) {
     if (o == null)
-      throw (0, e.newError)(`Cannot parse update info from ${c} in the latest release artifacts (${s}): rawData: null`, "ERR_UPDATER_INVALID_UPDATE_INFO");
+      throw (0, e.newError)(`Cannot parse update info from ${u} in the latest release artifacts (${s}): rawData: null`, "ERR_UPDATER_INVALID_UPDATE_INFO");
     let d;
     try {
       d = (0, t.load)(o);
     } catch (f) {
-      throw (0, e.newError)(`Cannot parse update info from ${c} in the latest release artifacts (${s}): ${f.stack || f.message}, rawData: ${o}`, "ERR_UPDATER_INVALID_UPDATE_INFO");
+      throw (0, e.newError)(`Cannot parse update info from ${u} in the latest release artifacts (${s}): ${f.stack || f.message}, rawData: ${o}`, "ERR_UPDATER_INVALID_UPDATE_INFO");
     }
     return d;
   }
   function i(o) {
-    const c = o.files;
-    if (c != null && c.length > 0)
-      return c;
+    const u = o.files;
+    if (u != null && u.length > 0)
+      return u;
     if (o.path != null)
       return [
         {
@@ -7201,18 +7201,18 @@ function Rt() {
       ];
     throw (0, e.newError)(`No files provided: ${(0, e.safeStringifyJson)(o)}`, "ERR_UPDATER_NO_FILES_PROVIDED");
   }
-  function u(o, c, s = (d) => d) {
+  function c(o, u, s = (d) => d) {
     const f = i(o).map((v) => {
       if (v.sha2 == null && v.sha512 == null)
         throw (0, e.newError)(`Update info doesn't contain nor sha256 neither sha512 checksum: ${(0, e.safeStringifyJson)(v)}`, "ERR_UPDATER_NO_CHECKSUM");
       return {
-        url: (0, a.newUrlFromBase)(s(v.url), c),
+        url: (0, a.newUrlFromBase)(s(v.url), u),
         info: v
       };
     }), m = o.packages, y = m == null ? null : m[process.arch] || m.ia32;
     return y != null && (f[0].packageInfo = {
       ...y,
-      path: (0, a.newUrlFromBase)(s(y.path), c).href
+      path: (0, a.newUrlFromBase)(s(y.path), u).href
     }), f;
   }
   return Gt;
@@ -7223,8 +7223,8 @@ function n0() {
   lh = 1, Object.defineProperty(fn, "__esModule", { value: !0 }), fn.GenericProvider = void 0;
   const e = rt(), t = Dr(), a = Rt();
   let n = class extends a.Provider {
-    constructor(r, i, u) {
-      super(u), this.configuration = r, this.updater = i, this.baseUrl = (0, t.newBaseUrl)(this.configuration.url);
+    constructor(r, i, c) {
+      super(c), this.configuration = r, this.updater = i, this.baseUrl = (0, t.newBaseUrl)(this.configuration.url);
     }
     get channel() {
       const r = this.updater.channel || this.configuration.channel;
@@ -7232,16 +7232,16 @@ function n0() {
     }
     async getLatestVersion() {
       const r = (0, t.getChannelFilename)(this.channel), i = (0, t.newUrlFromBase)(r, this.baseUrl, this.updater.isAddNoCacheQuery);
-      for (let u = 0; ; u++)
+      for (let c = 0; ; c++)
         try {
           return (0, a.parseUpdateInfo)(await this.httpRequest(i), r, i);
         } catch (o) {
           if (o instanceof e.HttpError && o.statusCode === 404)
             throw (0, e.newError)(`Cannot find channel "${r}" update info: ${o.stack || o.message}`, "ERR_UPDATER_CHANNEL_FILE_NOT_FOUND");
-          if (o.code === "ECONNREFUSED" && u < 3) {
-            await new Promise((c, s) => {
+          if (o.code === "ECONNREFUSED" && c < 3) {
+            await new Promise((u, s) => {
               try {
-                setTimeout(c, 1e3 * u);
+                setTimeout(u, 1e3 * c);
               } catch (d) {
                 s(d);
               }
@@ -7263,22 +7263,22 @@ function tE() {
   fh = 1, Object.defineProperty(hn, "__esModule", { value: !0 }), hn.BitbucketProvider = void 0;
   const e = rt(), t = Dr(), a = Rt();
   let n = class extends a.Provider {
-    constructor(r, i, u) {
+    constructor(r, i, c) {
       super({
-        ...u,
+        ...c,
         isUseMultipleRangeRequest: !1
       }), this.configuration = r, this.updater = i;
-      const { owner: o, slug: c } = r;
-      this.baseUrl = (0, t.newBaseUrl)(`https://api.bitbucket.org/2.0/repositories/${o}/${c}/downloads`);
+      const { owner: o, slug: u } = r;
+      this.baseUrl = (0, t.newBaseUrl)(`https://api.bitbucket.org/2.0/repositories/${o}/${u}/downloads`);
     }
     get channel() {
       return this.updater.channel || this.configuration.channel || "latest";
     }
     async getLatestVersion() {
-      const r = new e.CancellationToken(), i = (0, t.getChannelFilename)(this.getCustomChannelName(this.channel)), u = (0, t.newUrlFromBase)(i, this.baseUrl, this.updater.isAddNoCacheQuery);
+      const r = new e.CancellationToken(), i = (0, t.getChannelFilename)(this.getCustomChannelName(this.channel)), c = (0, t.newUrlFromBase)(i, this.baseUrl, this.updater.isAddNoCacheQuery);
       try {
-        const o = await this.httpRequest(u, void 0, r);
-        return (0, a.parseUpdateInfo)(o, i, u);
+        const o = await this.httpRequest(c, void 0, r);
+        return (0, a.parseUpdateInfo)(o, i, c);
       } catch (o) {
         throw (0, e.newError)(`Unable to find latest version on ${this.toString()}, please ensure release exists: ${o.stack || o.message}`, "ERR_UPDATER_LATEST_VERSION_NOT_FOUND");
       }
@@ -7296,7 +7296,7 @@ function tE() {
 var rr = {}, dh;
 function i0() {
   if (dh) return rr;
-  dh = 1, Object.defineProperty(rr, "__esModule", { value: !0 }), rr.GitHubProvider = rr.BaseGitHubProvider = void 0, rr.computeReleaseNotes = c;
+  dh = 1, Object.defineProperty(rr, "__esModule", { value: !0 }), rr.GitHubProvider = rr.BaseGitHubProvider = void 0, rr.computeReleaseNotes = u;
   const e = rt(), t = r0(), a = Yr, n = Dr(), l = Rt(), r = /\/tag\/([^/]+)$/;
   class i extends l.Provider {
     constructor(d, f, m) {
@@ -7314,7 +7314,7 @@ function i0() {
     }
   }
   rr.BaseGitHubProvider = i;
-  let u = class extends i {
+  let c = class extends i {
     constructor(d, f, m) {
       super(d, "github.com", m), this.options = d, this.updater = f;
     }
@@ -7383,7 +7383,7 @@ ${g}`, "ERR_UPDATER_INVALID_RELEASE_FEED");
           throw G;
       }
       const P = (0, l.parseUpdateInfo)($, _, w);
-      return P.releaseName == null && (P.releaseName = E.elementValueOrEmpty("title")), P.releaseNotes == null && (P.releaseNotes = c(this.updater.currentVersion, this.updater.fullChangelog, p, E)), {
+      return P.releaseName == null && (P.releaseName = E.elementValueOrEmpty("title")), P.releaseNotes == null && (P.releaseNotes = u(this.updater.currentVersion, this.updater.fullChangelog, p, E)), {
         tag: b,
         ...P
       };
@@ -7407,12 +7407,12 @@ ${g}`, "ERR_UPDATER_INVALID_RELEASE_FEED");
       return `${this.basePath}/download/${d}/${f}`;
     }
   };
-  rr.GitHubProvider = u;
+  rr.GitHubProvider = c;
   function o(s) {
     const d = s.elementValueOrEmpty("content");
     return d === "No content." ? "" : d;
   }
-  function c(s, d, f, m) {
+  function u(s, d, f, m) {
     if (!d)
       return o(m);
     const y = [];
@@ -7433,9 +7433,9 @@ function rE() {
   hh = 1, Object.defineProperty(pn, "__esModule", { value: !0 }), pn.KeygenProvider = void 0;
   const e = rt(), t = Dr(), a = Rt();
   let n = class extends a.Provider {
-    constructor(r, i, u) {
+    constructor(r, i, c) {
       super({
-        ...u,
+        ...c,
         isUseMultipleRangeRequest: !1
       }), this.configuration = r, this.updater = i, this.defaultHostname = "api.keygen.sh";
       const o = this.configuration.host || this.defaultHostname;
@@ -7445,13 +7445,13 @@ function rE() {
       return this.updater.channel || this.configuration.channel || "stable";
     }
     async getLatestVersion() {
-      const r = new e.CancellationToken(), i = (0, t.getChannelFilename)(this.getCustomChannelName(this.channel)), u = (0, t.newUrlFromBase)(i, this.baseUrl, this.updater.isAddNoCacheQuery);
+      const r = new e.CancellationToken(), i = (0, t.getChannelFilename)(this.getCustomChannelName(this.channel)), c = (0, t.newUrlFromBase)(i, this.baseUrl, this.updater.isAddNoCacheQuery);
       try {
-        const o = await this.httpRequest(u, {
+        const o = await this.httpRequest(c, {
           Accept: "application/vnd.api+json",
           "Keygen-Version": "1.1"
         }, r);
-        return (0, a.parseUpdateInfo)(o, i, u);
+        return (0, a.parseUpdateInfo)(o, i, c);
       } catch (o) {
         throw (0, e.newError)(`Unable to find latest version on ${this.toString()}, please ensure release exists: ${o.stack || o.message}`, "ERR_UPDATER_LATEST_VERSION_NOT_FOUND");
       }
@@ -7460,8 +7460,8 @@ function rE() {
       return (0, a.resolveFiles)(r, this.baseUrl);
     }
     toString() {
-      const { account: r, product: i, platform: u } = this.configuration;
-      return `Keygen (account: ${r}, product: ${i}, platform: ${u}, channel: ${this.channel})`;
+      const { account: r, product: i, platform: c } = this.configuration;
+      return `Keygen (account: ${r}, product: ${i}, platform: ${c}, channel: ${this.channel})`;
     }
   };
   return pn.KeygenProvider = n, pn;
@@ -7471,22 +7471,22 @@ function nE() {
   if (ph) return mn;
   ph = 1, Object.defineProperty(mn, "__esModule", { value: !0 }), mn.PrivateGitHubProvider = void 0;
   const e = rt(), t = Zu(), a = Ge, n = Yr, l = Dr(), r = i0(), i = Rt();
-  let u = class extends r.BaseGitHubProvider {
-    constructor(c, s, d, f) {
-      super(c, "api.github.com", f), this.updater = s, this.token = d;
+  let c = class extends r.BaseGitHubProvider {
+    constructor(u, s, d, f) {
+      super(u, "api.github.com", f), this.updater = s, this.token = d;
     }
-    createRequestOptions(c, s) {
-      const d = super.createRequestOptions(c, s);
+    createRequestOptions(u, s) {
+      const d = super.createRequestOptions(u, s);
       return d.redirect = "manual", d;
     }
     async getLatestVersion() {
-      const c = new e.CancellationToken(), s = (0, l.getChannelFilename)(this.getDefaultChannelName()), d = await this.getLatestVersionInfo(c), f = d.assets.find((v) => v.name === s);
+      const u = new e.CancellationToken(), s = (0, l.getChannelFilename)(this.getDefaultChannelName()), d = await this.getLatestVersionInfo(u), f = d.assets.find((v) => v.name === s);
       if (f == null)
         throw (0, e.newError)(`Cannot find ${s} in the release ${d.html_url || d.name}`, "ERR_UPDATER_CHANNEL_FILE_NOT_FOUND");
       const m = new n.URL(f.url);
       let y;
       try {
-        y = (0, t.load)(await this.httpRequest(m, this.configureHeaders("application/octet-stream"), c));
+        y = (0, t.load)(await this.httpRequest(m, this.configureHeaders("application/octet-stream"), u));
       } catch (v) {
         throw v instanceof e.HttpError && v.statusCode === 404 ? (0, e.newError)(`Cannot find ${s} in the latest release artifacts (${m}): ${v.stack || v.message}`, "ERR_UPDATER_CHANNEL_FILE_NOT_FOUND") : v;
       }
@@ -7495,19 +7495,19 @@ function nE() {
     get fileExtraDownloadHeaders() {
       return this.configureHeaders("application/octet-stream");
     }
-    configureHeaders(c) {
+    configureHeaders(u) {
       return {
-        accept: c,
+        accept: u,
         authorization: `token ${this.token}`
       };
     }
-    async getLatestVersionInfo(c) {
+    async getLatestVersionInfo(u) {
       const s = this.updater.allowPrerelease;
       let d = this.basePath;
       s || (d = `${d}/latest`);
       const f = (0, l.newUrlFromBase)(d, this.baseUrl);
       try {
-        const m = JSON.parse(await this.httpRequest(f, this.configureHeaders("application/vnd.github.v3+json"), c));
+        const m = JSON.parse(await this.httpRequest(f, this.configureHeaders("application/vnd.github.v3+json"), u));
         return s ? m.find((y) => y.prerelease) || m[0] : m;
       } catch (m) {
         throw (0, e.newError)(`Unable to find latest version on GitHub (${f}), please ensure a production release exists: ${m.stack || m.message}`, "ERR_UPDATER_LATEST_VERSION_NOT_FOUND");
@@ -7516,11 +7516,11 @@ function nE() {
     get basePath() {
       return this.computeGithubBasePath(`/repos/${this.options.owner}/${this.options.repo}/releases`);
     }
-    resolveFiles(c) {
-      return (0, i.getFileList)(c).map((s) => {
-        const d = a.posix.basename(s.url).replace(/ /g, "-"), f = c.assets.find((m) => m != null && m.name === d);
+    resolveFiles(u) {
+      return (0, i.getFileList)(u).map((s) => {
+        const d = a.posix.basename(s.url).replace(/ /g, "-"), f = u.assets.find((m) => m != null && m.name === d);
         if (f == null)
-          throw (0, e.newError)(`Cannot find asset "${d}" in: ${JSON.stringify(c.assets, null, 2)}`, "ERR_UPDATER_ASSET_NOT_FOUND");
+          throw (0, e.newError)(`Cannot find asset "${d}" in: ${JSON.stringify(u.assets, null, 2)}`, "ERR_UPDATER_ASSET_NOT_FOUND");
         return {
           url: new n.URL(f.url),
           info: s
@@ -7528,43 +7528,43 @@ function nE() {
       });
     }
   };
-  return mn.PrivateGitHubProvider = u, mn;
+  return mn.PrivateGitHubProvider = c, mn;
 }
 var mh;
 function iE() {
   if (mh) return dn;
-  mh = 1, Object.defineProperty(dn, "__esModule", { value: !0 }), dn.isUrlProbablySupportMultiRangeRequests = i, dn.createClient = u;
+  mh = 1, Object.defineProperty(dn, "__esModule", { value: !0 }), dn.isUrlProbablySupportMultiRangeRequests = i, dn.createClient = c;
   const e = rt(), t = tE(), a = n0(), n = i0(), l = rE(), r = nE();
   function i(o) {
     return !o.includes("s3.amazonaws.com");
   }
-  function u(o, c, s) {
+  function c(o, u, s) {
     if (typeof o == "string")
       throw (0, e.newError)("Please pass PublishConfiguration object", "ERR_UPDATER_INVALID_PROVIDER_CONFIGURATION");
     const d = o.provider;
     switch (d) {
       case "github": {
         const f = o, m = (f.private ? process.env.GH_TOKEN || process.env.GITHUB_TOKEN : null) || f.token;
-        return m == null ? new n.GitHubProvider(f, c, s) : new r.PrivateGitHubProvider(f, c, m, s);
+        return m == null ? new n.GitHubProvider(f, u, s) : new r.PrivateGitHubProvider(f, u, m, s);
       }
       case "bitbucket":
-        return new t.BitbucketProvider(o, c, s);
+        return new t.BitbucketProvider(o, u, s);
       case "keygen":
-        return new l.KeygenProvider(o, c, s);
+        return new l.KeygenProvider(o, u, s);
       case "s3":
       case "spaces":
         return new a.GenericProvider({
           provider: "generic",
           url: (0, e.getS3LikeProviderBaseUrl)(o),
           channel: o.channel || null
-        }, c, {
+        }, u, {
           ...s,
           // https://github.com/minio/minio/issues/5285#issuecomment-350428955
           isUseMultipleRangeRequest: !1
         });
       case "generic": {
         const f = o;
-        return new a.GenericProvider(f, c, {
+        return new a.GenericProvider(f, u, {
           ...s,
           isUseMultipleRangeRequest: f.useMultipleRangeRequest !== !1 && i(f.url)
         });
@@ -7573,7 +7573,7 @@ function iE() {
         const f = o, m = f.updateProvider;
         if (!m)
           throw (0, e.newError)("Custom provider not specified", "ERR_UPDATER_INVALID_PROVIDER_CONFIGURATION");
-        return new m(f, c, s);
+        return new m(f, u, s);
       }
       default:
         throw (0, e.newError)(`Unsupported provider: ${d}`, "ERR_UPDATER_UNSUPPORTED_PROVIDER");
@@ -7589,15 +7589,15 @@ function sl() {
   (function(i) {
     i[i.COPY = 0] = "COPY", i[i.DOWNLOAD = 1] = "DOWNLOAD";
   })(e || (Mr.OperationKind = e = {}));
-  function t(i, u, o) {
-    const c = r(i.files), s = r(u.files);
+  function t(i, c, o) {
+    const u = r(i.files), s = r(c.files);
     let d = null;
-    const f = u.files[0], m = [], y = f.name, v = c.get(y);
+    const f = c.files[0], m = [], y = f.name, v = u.get(y);
     if (v == null)
       throw new Error(`no file ${y} in old blockmap`);
     const h = s.get(y);
     let g = 0;
-    const { checksumToOffset: p, checksumToOldSize: E } = l(c.get(y), v.offset, o);
+    const { checksumToOffset: p, checksumToOldSize: E } = l(u.get(y), v.offset, o);
     let b = f.offset;
     for (let $ = 0; $ < h.checksums.length; b += h.sizes[$], $++) {
       const _ = h.sizes[$], w = h.checksums[$];
@@ -7617,38 +7617,38 @@ function sl() {
     return g > 0 && o.info(`File${f.name === "file" ? "" : " " + f.name} has ${g} changed blocks`), m;
   }
   const a = process.env.DIFFERENTIAL_DOWNLOAD_PLAN_BUILDER_VALIDATE_RANGES === "true";
-  function n(i, u, o, c) {
-    if (a && u.length !== 0) {
-      const s = u[u.length - 1];
+  function n(i, c, o, u) {
+    if (a && c.length !== 0) {
+      const s = c[c.length - 1];
       if (s.kind === i.kind && i.start < s.end && i.start > s.start) {
         const d = [s.start, s.end, i.start, i.end].reduce((f, m) => f < m ? f : m);
-        throw new Error(`operation (block index: ${c}, checksum: ${o}, kind: ${e[i.kind]}) overlaps previous operation (checksum: ${o}):
+        throw new Error(`operation (block index: ${u}, checksum: ${o}, kind: ${e[i.kind]}) overlaps previous operation (checksum: ${o}):
 abs: ${s.start} until ${s.end} and ${i.start} until ${i.end}
 rel: ${s.start - d} until ${s.end - d} and ${i.start - d} until ${i.end - d}`);
       }
     }
-    u.push(i);
+    c.push(i);
   }
-  function l(i, u, o) {
-    const c = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map();
-    let d = u;
+  function l(i, c, o) {
+    const u = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map();
+    let d = c;
     for (let f = 0; f < i.checksums.length; f++) {
       const m = i.checksums[f], y = i.sizes[f], v = s.get(m);
       if (v === void 0)
-        c.set(m, d), s.set(m, y);
+        u.set(m, d), s.set(m, y);
       else if (o.debug != null) {
         const h = v === y ? "(same size)" : `(size: ${v}, this size: ${y})`;
         o.debug(`${m} duplicated in blockmap ${h}, it doesn't lead to broken differential downloader, just corresponding block will be skipped)`);
       }
       d += y;
     }
-    return { checksumToOffset: c, checksumToOldSize: s };
+    return { checksumToOffset: u, checksumToOldSize: s };
   }
   function r(i) {
-    const u = /* @__PURE__ */ new Map();
+    const c = /* @__PURE__ */ new Map();
     for (const o of i)
-      u.set(o.name, o);
-    return u;
+      c.set(o.name, o);
+    return c;
   }
   return Mr;
 }
@@ -7663,7 +7663,7 @@ function a0() {
   (function(o) {
     o[o.INIT = 0] = "INIT", o[o.HEADER = 1] = "HEADER", o[o.BODY = 2] = "BODY";
   })(r || (r = {}));
-  function i(o, c, s, d, f) {
+  function i(o, u, s, d, f) {
     const m = (0, t.createReadStream)("", {
       fd: s,
       autoClose: !1,
@@ -7671,39 +7671,39 @@ function a0() {
       // end is inclusive
       end: o.end - 1
     });
-    m.on("error", d), m.once("end", f), m.pipe(c, {
+    m.on("error", d), m.once("end", f), m.pipe(u, {
       end: !1
     });
   }
-  let u = class extends a.Writable {
-    constructor(c, s, d, f, m, y) {
-      super(), this.out = c, this.options = s, this.partIndexToTaskIndex = d, this.partIndexToLength = m, this.finishHandler = y, this.partIndex = -1, this.headerListBuffer = null, this.readState = r.INIT, this.ignoreByteCount = 0, this.remainingPartDataCount = 0, this.actualPartLength = 0, this.boundaryLength = f.length + 4, this.ignoreByteCount = this.boundaryLength - 2;
+  let c = class extends a.Writable {
+    constructor(u, s, d, f, m, y) {
+      super(), this.out = u, this.options = s, this.partIndexToTaskIndex = d, this.partIndexToLength = m, this.finishHandler = y, this.partIndex = -1, this.headerListBuffer = null, this.readState = r.INIT, this.ignoreByteCount = 0, this.remainingPartDataCount = 0, this.actualPartLength = 0, this.boundaryLength = f.length + 4, this.ignoreByteCount = this.boundaryLength - 2;
     }
     get isFinished() {
       return this.partIndex === this.partIndexToLength.length;
     }
     // noinspection JSUnusedGlobalSymbols
-    _write(c, s, d) {
+    _write(u, s, d) {
       if (this.isFinished) {
-        console.error(`Trailing ignored data: ${c.length} bytes`);
+        console.error(`Trailing ignored data: ${u.length} bytes`);
         return;
       }
-      this.handleData(c).then(d).catch(d);
+      this.handleData(u).then(d).catch(d);
     }
-    async handleData(c) {
+    async handleData(u) {
       let s = 0;
       if (this.ignoreByteCount !== 0 && this.remainingPartDataCount !== 0)
         throw (0, e.newError)("Internal error", "ERR_DATA_SPLITTER_BYTE_COUNT_MISMATCH");
       if (this.ignoreByteCount > 0) {
-        const d = Math.min(this.ignoreByteCount, c.length);
+        const d = Math.min(this.ignoreByteCount, u.length);
         this.ignoreByteCount -= d, s = d;
       } else if (this.remainingPartDataCount > 0) {
-        const d = Math.min(this.remainingPartDataCount, c.length);
-        this.remainingPartDataCount -= d, await this.processPartData(c, 0, d), s = d;
+        const d = Math.min(this.remainingPartDataCount, u.length);
+        this.remainingPartDataCount -= d, await this.processPartData(u, 0, d), s = d;
       }
-      if (s !== c.length) {
+      if (s !== u.length) {
         if (this.readState === r.HEADER) {
-          const d = this.searchHeaderListEnd(c, s);
+          const d = this.searchHeaderListEnd(u, s);
           if (d === -1)
             return;
           s = d, this.readState = r.BODY, this.headerListBuffer = null;
@@ -7728,105 +7728,105 @@ function a0() {
               this.onPartEnd(), this.finishHandler();
               return;
             }
-            if (s = this.searchHeaderListEnd(c, s), s === -1) {
+            if (s = this.searchHeaderListEnd(u, s), s === -1) {
               this.readState = r.HEADER;
               return;
             }
           }
-          const d = this.partIndexToLength[this.partIndex], f = s + d, m = Math.min(f, c.length);
-          if (await this.processPartStarted(c, s, m), this.remainingPartDataCount = d - (m - s), this.remainingPartDataCount > 0)
+          const d = this.partIndexToLength[this.partIndex], f = s + d, m = Math.min(f, u.length);
+          if (await this.processPartStarted(u, s, m), this.remainingPartDataCount = d - (m - s), this.remainingPartDataCount > 0)
             return;
-          if (s = f + this.boundaryLength, s >= c.length) {
-            this.ignoreByteCount = this.boundaryLength - (c.length - f);
+          if (s = f + this.boundaryLength, s >= u.length) {
+            this.ignoreByteCount = this.boundaryLength - (u.length - f);
             return;
           }
         }
       }
     }
-    copyExistingData(c, s) {
+    copyExistingData(u, s) {
       return new Promise((d, f) => {
         const m = () => {
-          if (c === s) {
+          if (u === s) {
             d();
             return;
           }
-          const y = this.options.tasks[c];
+          const y = this.options.tasks[u];
           if (y.kind !== n.OperationKind.COPY) {
             f(new Error("Task kind must be COPY"));
             return;
           }
           i(y, this.out, this.options.oldFileFd, f, () => {
-            c++, m();
+            u++, m();
           });
         };
         m();
       });
     }
-    searchHeaderListEnd(c, s) {
-      const d = c.indexOf(l, s);
+    searchHeaderListEnd(u, s) {
+      const d = u.indexOf(l, s);
       if (d !== -1)
         return d + l.length;
-      const f = s === 0 ? c : c.slice(s);
+      const f = s === 0 ? u : u.slice(s);
       return this.headerListBuffer == null ? this.headerListBuffer = f : this.headerListBuffer = Buffer.concat([this.headerListBuffer, f]), -1;
     }
     onPartEnd() {
-      const c = this.partIndexToLength[this.partIndex - 1];
-      if (this.actualPartLength !== c)
-        throw (0, e.newError)(`Expected length: ${c} differs from actual: ${this.actualPartLength}`, "ERR_DATA_SPLITTER_LENGTH_MISMATCH");
+      const u = this.partIndexToLength[this.partIndex - 1];
+      if (this.actualPartLength !== u)
+        throw (0, e.newError)(`Expected length: ${u} differs from actual: ${this.actualPartLength}`, "ERR_DATA_SPLITTER_LENGTH_MISMATCH");
       this.actualPartLength = 0;
     }
-    processPartStarted(c, s, d) {
-      return this.partIndex !== 0 && this.onPartEnd(), this.processPartData(c, s, d);
+    processPartStarted(u, s, d) {
+      return this.partIndex !== 0 && this.onPartEnd(), this.processPartData(u, s, d);
     }
-    processPartData(c, s, d) {
+    processPartData(u, s, d) {
       this.actualPartLength += d - s;
       const f = this.out;
-      return f.write(s === 0 && c.length === d ? c : c.slice(s, d)) ? Promise.resolve() : new Promise((m, y) => {
+      return f.write(s === 0 && u.length === d ? u : u.slice(s, d)) ? Promise.resolve() : new Promise((m, y) => {
         f.on("error", y), f.once("drain", () => {
           f.removeListener("error", y), m();
         });
       });
     }
   };
-  return jr.DataSplitter = u, jr;
+  return jr.DataSplitter = c, jr;
 }
 var vn = {}, vh;
 function aE() {
   if (vh) return vn;
   vh = 1, Object.defineProperty(vn, "__esModule", { value: !0 }), vn.executeTasksUsingMultipleRangeRequests = n, vn.checkIsRangesSupported = r;
   const e = rt(), t = a0(), a = sl();
-  function n(i, u, o, c, s) {
+  function n(i, c, o, u, s) {
     const d = (f) => {
-      if (f >= u.length) {
+      if (f >= c.length) {
         i.fileMetadataBuffer != null && o.write(i.fileMetadataBuffer), o.end();
         return;
       }
       const m = f + 1e3;
       l(i, {
-        tasks: u,
+        tasks: c,
         start: f,
-        end: Math.min(u.length, m),
-        oldFileFd: c
+        end: Math.min(c.length, m),
+        oldFileFd: u
       }, o, () => d(m), s);
     };
     return d;
   }
-  function l(i, u, o, c, s) {
+  function l(i, c, o, u, s) {
     let d = "bytes=", f = 0;
     const m = /* @__PURE__ */ new Map(), y = [];
-    for (let g = u.start; g < u.end; g++) {
-      const p = u.tasks[g];
+    for (let g = c.start; g < c.end; g++) {
+      const p = c.tasks[g];
       p.kind === a.OperationKind.DOWNLOAD && (d += `${p.start}-${p.end - 1}, `, m.set(f, g), f++, y.push(p.end - p.start));
     }
     if (f <= 1) {
       const g = (p) => {
-        if (p >= u.end) {
-          c();
+        if (p >= c.end) {
+          u();
           return;
         }
-        const E = u.tasks[p++];
+        const E = c.tasks[p++];
         if (E.kind === a.OperationKind.COPY)
-          (0, t.copyData)(E, o, u.oldFileFd, s, () => g(p));
+          (0, t.copyData)(E, o, c.oldFileFd, s, () => g(p));
         else {
           const b = i.createRequestOptions();
           b.headers.Range = `bytes=${E.start}-${E.end - 1}`;
@@ -7838,7 +7838,7 @@ function aE() {
           i.httpExecutor.addErrorAndTimeoutHandlers($, s), $.end();
         }
       };
-      g(u.start);
+      g(c.start);
       return;
     }
     const v = i.createRequestOptions();
@@ -7851,7 +7851,7 @@ function aE() {
         s(new Error(`Content-Type "multipart/byteranges" is expected, but got "${p}"`));
         return;
       }
-      const b = new t.DataSplitter(o, u, m, E[1] || E[2], y, c);
+      const b = new t.DataSplitter(o, c, m, E[1] || E[2], y, u);
       b.on("error", s), g.pipe(b), g.on("end", () => {
         setTimeout(() => {
           h.abort(), s(new Error("Response ends without calling any handlers"));
@@ -7860,13 +7860,13 @@ function aE() {
     });
     i.httpExecutor.addErrorAndTimeoutHandlers(h, s), h.end();
   }
-  function r(i, u) {
+  function r(i, c) {
     if (i.statusCode >= 400)
-      return u((0, e.createHttpError)(i)), !1;
+      return c((0, e.createHttpError)(i)), !1;
     if (i.statusCode !== 206) {
       const o = (0, e.safeGetHeader)(i, "accept-ranges");
       if (o == null || o === "none")
-        return u(new Error(`Server doesn't support Accept-Ranges (response code ${i.statusCode})`)), !1;
+        return c(new Error(`Server doesn't support Accept-Ranges (response code ${i.statusCode})`)), !1;
     }
     return !0;
   }
@@ -7895,13 +7895,13 @@ function sE() {
         return;
       }
       this.transferred += l.length, this.delta += l.length;
-      const u = Date.now();
-      u >= this.nextUpdate && this.transferred !== this.expectedBytes && this.transferred !== this.progressDifferentialDownloadInfo.grandTotal && (this.nextUpdate = u + 1e3, this.onProgress({
+      const c = Date.now();
+      c >= this.nextUpdate && this.transferred !== this.expectedBytes && this.transferred !== this.progressDifferentialDownloadInfo.grandTotal && (this.nextUpdate = c + 1e3, this.onProgress({
         total: this.progressDifferentialDownloadInfo.grandTotal,
         delta: this.delta,
         transferred: this.transferred,
         percent: this.transferred / this.progressDifferentialDownloadInfo.grandTotal * 100,
-        bytesPerSecond: Math.round(this.transferred / ((u - this.start) / 1e3))
+        bytesPerSecond: Math.round(this.transferred / ((c - this.start) / 1e3))
       }), this.delta = 0), i(null, l);
     }
     beginFileCopy() {
@@ -7940,7 +7940,7 @@ var Eh;
 function s0() {
   if (Eh) return yn;
   Eh = 1, Object.defineProperty(yn, "__esModule", { value: !0 }), yn.DifferentialDownloader = void 0;
-  const e = rt(), t = /* @__PURE__ */ fr(), a = At, n = a0(), l = Yr, r = sl(), i = aE(), u = sE();
+  const e = rt(), t = /* @__PURE__ */ fr(), a = At, n = a0(), l = Yr, r = sl(), i = aE(), c = sE();
   let o = class {
     // noinspection TypeScriptAbstractClassConstructorCanBeMadeProtected
     constructor(f, m, y) {
@@ -7968,7 +7968,7 @@ function s0() {
       const p = this.blockAwareFileInfo.size;
       if (h + g + (this.fileMetadataBuffer == null ? 0 : this.fileMetadataBuffer.length) !== p)
         throw new Error(`Internal error, size mismatch: downloadSize: ${h}, copySize: ${g}, newSize: ${p}`);
-      return y.info(`Full: ${c(p)}, To download: ${c(h)} (${Math.round(h / (p / 100))}%)`), this.downloadFile(v);
+      return y.info(`Full: ${u(p)}, To download: ${u(h)} (${Math.round(h / (p / 100))}%)`), this.downloadFile(v);
     }
     downloadFile(f) {
       const m = [], y = () => Promise.all(m.map((v) => (0, t.close)(v.descriptor).catch((h) => {
@@ -8006,7 +8006,7 @@ function s0() {
             expectedByteCounts: M,
             grandTotal: K
           };
-          b = new u.ProgressDifferentialDownloadCallbackTransform(L, this.options.cancellationToken, this.options.onProgress), E.push(b);
+          b = new c.ProgressDifferentialDownloadCallbackTransform(L, this.options.cancellationToken, this.options.onProgress), E.push(b);
         }
         const $ = new e.DigestTransform(this.blockAwareFileInfo.sha512);
         $.isValidateOnEnd = !1, E.push($), h.on("finish", () => {
@@ -8083,7 +8083,7 @@ function s0() {
     }
   };
   yn.DifferentialDownloader = o;
-  function c(d, f = " KB") {
+  function u(d, f = " KB") {
     return new Intl.NumberFormat("en").format((d / 1024).toFixed(2)) + f;
   }
   function s(d) {
@@ -8142,7 +8142,7 @@ var Sh;
 function ol() {
   if (Sh) return Er;
   Sh = 1, Object.defineProperty(Er, "__esModule", { value: !0 }), Er.NoOpLogger = Er.AppUpdater = void 0;
-  const e = rt(), t = Ln, a = Za, n = Py, l = /* @__PURE__ */ fr(), r = Zu(), i = b_(), u = Ge, o = r0(), c = Y_(), s = Q_(), d = Z_(), f = n0(), m = iE(), y = Iy, v = Dr(), h = oE(), g = Lr();
+  const e = rt(), t = Ln, a = Za, n = Py, l = /* @__PURE__ */ fr(), r = Zu(), i = b_(), c = Ge, o = r0(), u = Y_(), s = Q_(), d = Z_(), f = n0(), m = iE(), y = Iy, v = Dr(), h = oE(), g = Lr();
   let p = class o0 extends n.EventEmitter {
     /**
      * Get the update channel. Doesn't return `channel` from the update configuration, only if was previously set.
@@ -8390,7 +8390,7 @@ function ol() {
       return this.computeFinalHeaders({ accept: "*/*" });
     }
     async getOrCreateStagingUserId() {
-      const _ = u.join(this.app.userDataPath, ".updaterId");
+      const _ = c.join(this.app.userDataPath, ".updaterId");
       try {
         const T = await (0, l.readFile)(_, "utf-8");
         if (e.UUID.check(T))
@@ -8425,8 +8425,8 @@ function ol() {
       if (_ == null) {
         const w = (await this.configOnDisk.value).updaterCacheDirName, T = this._logger;
         w == null && T.error("updaterCacheDirName is not specified in app-update.yml Was app build using at least electron-builder 20.34.0?");
-        const P = u.join(this.app.baseCachePath, w || this.app.name);
-        T.debug != null && T.debug(`updater cache dir: ${P}`), _ = new c.DownloadedUpdateHelper(P), this.downloadedUpdateHelper = _;
+        const P = c.join(this.app.baseCachePath, w || this.app.name);
+        T.debug != null && T.debug(`updater cache dir: ${P}`), _ = new u.DownloadedUpdateHelper(P), this.downloadedUpdateHelper = _;
       }
       return _;
     }
@@ -8441,13 +8441,13 @@ function ol() {
       const P = _.downloadUpdateOptions.updateInfoAndProvider.info, G = P.version, q = w.packageInfo;
       function M() {
         const D = decodeURIComponent(_.fileInfo.url.pathname);
-        return D.endsWith(`.${_.fileExtension}`) ? u.basename(D) : _.fileInfo.info.url;
+        return D.endsWith(`.${_.fileExtension}`) ? c.basename(D) : _.fileInfo.info.url;
       }
       const K = await this.getOrCreateDownloadHelper(), L = K.cacheDirForPendingUpdate;
       await (0, l.mkdir)(L, { recursive: !0 });
       const F = M();
-      let Y = u.join(L, F);
-      const B = q == null ? null : u.join(L, `package-${G}${u.extname(q.path) || ".7z"}`), W = async (D) => (await K.setDownloadedFile(Y, B, P, w, F, D), await _.done({
+      let Y = c.join(L, F);
+      const B = q == null ? null : c.join(L, `package-${G}${c.extname(q.path) || ".7z"}`), W = async (D) => (await K.setDownloadedFile(Y, B, P, w, F, D), await _.done({
         ...P,
         downloadedFile: Y
       }), B == null ? [Y] : [Y, B]), Z = this._logger, V = await K.validateDownloadedPath(Y, P, w, Z);
@@ -8455,7 +8455,7 @@ function ol() {
         return Y = V, await W(!1);
       const C = async () => (await K.clear().catch(() => {
       }), await (0, l.unlink)(Y).catch(() => {
-      })), j = await (0, c.createTempUpdateFile)(`temp-${F}`, L, Z);
+      })), j = await (0, u.createTempUpdateFile)(`temp-${F}`, L, Z);
       try {
         await _.task(j, T, B, C), await (0, e.retry)(() => (0, l.rename)(j, Y), 60, 500, 0, 0, (D) => D instanceof Error && /^EBUSY:/.test(D.message));
       } catch (D) {
@@ -8483,7 +8483,7 @@ function ol() {
           }
         }, K = {
           newUrl: _.url,
-          oldFile: u.join(this.downloadedUpdateHelper.cacheDir, G),
+          oldFile: c.join(this.downloadedUpdateHelper.cacheDir, G),
           logger: this._logger,
           newFile: T,
           isUseMultipleRangeRequest: P.isUseMultipleRangeRequest,
@@ -8545,8 +8545,8 @@ function en() {
     install(l = !1, r = !1) {
       if (this.quitAndInstallCalled)
         return this._logger.warn("install call ignored: quitAndInstallCalled is set to true"), !1;
-      const i = this.downloadedUpdateHelper, u = this.installerPath, o = i == null ? null : i.downloadedFileInfo;
-      if (u == null || o == null)
+      const i = this.downloadedUpdateHelper, c = this.installerPath, o = i == null ? null : i.downloadedFileInfo;
+      if (c == null || o == null)
         return this.dispatchError(new Error("No valid update available, can't quit and install")), !1;
       this.quitAndInstallCalled = !0;
       try {
@@ -8555,8 +8555,8 @@ function en() {
           isForceRunAfter: r,
           isAdminRightsRequired: o.isAdminRightsRequired
         });
-      } catch (c) {
-        return this.dispatchError(c), !1;
+      } catch (u) {
+        return this.dispatchError(u), !1;
       }
     }
     addQuitHandler() {
@@ -8577,20 +8577,20 @@ function en() {
       }));
     }
     wrapSudo() {
-      const { name: l } = this.app, r = `"${l} would like to update"`, i = this.spawnSyncLog("which gksudo || which kdesudo || which pkexec || which beesu"), u = [i];
-      return /kdesudo/i.test(i) ? (u.push("--comment", r), u.push("-c")) : /gksudo/i.test(i) ? u.push("--message", r) : /pkexec/i.test(i) && u.push("--disable-internal-agent"), u.join(" ");
+      const { name: l } = this.app, r = `"${l} would like to update"`, i = this.spawnSyncLog("which gksudo || which kdesudo || which pkexec || which beesu"), c = [i];
+      return /kdesudo/i.test(i) ? (c.push("--comment", r), c.push("-c")) : /gksudo/i.test(i) ? c.push("--message", r) : /pkexec/i.test(i) && c.push("--disable-internal-agent"), c.join(" ");
     }
     spawnSyncLog(l, r = [], i = {}) {
       this._logger.info(`Executing: ${l} with args: ${r}`);
-      const u = (0, e.spawnSync)(l, r, {
+      const c = (0, e.spawnSync)(l, r, {
         env: { ...process.env, ...i },
         encoding: "utf-8",
         shell: !0
-      }), { error: o, status: c, stdout: s, stderr: d } = u;
+      }), { error: o, status: u, stdout: s, stderr: d } = c;
       if (o != null)
         throw this._logger.error(d), o;
-      if (c != null && c !== 0)
-        throw this._logger.error(d), new Error(`Command ${l} exited with code ${c}`);
+      if (u != null && u !== 0)
+        throw this._logger.error(d), new Error(`Command ${l} exited with code ${u}`);
       return s.trim();
     }
     /**
@@ -8600,15 +8600,15 @@ function en() {
      */
     // https://github.com/electron-userland/electron-builder/issues/1129
     // Node 8 sends errors: https://nodejs.org/dist/latest-v8.x/docs/api/errors.html#errors_common_system_errors
-    async spawnLog(l, r = [], i = void 0, u = "ignore") {
-      return this._logger.info(`Executing: ${l} with args: ${r}`), new Promise((o, c) => {
+    async spawnLog(l, r = [], i = void 0, c = "ignore") {
+      return this._logger.info(`Executing: ${l} with args: ${r}`), new Promise((o, u) => {
         try {
-          const s = { stdio: u, env: i, detached: !0 }, d = (0, e.spawn)(l, r, s);
+          const s = { stdio: c, env: i, detached: !0 }, d = (0, e.spawn)(l, r, s);
           d.on("error", (f) => {
-            c(f);
+            u(f);
           }), d.unref(), d.pid !== void 0 && o(!0);
         } catch (s) {
-          c(s);
+          u(s);
         }
       });
     }
@@ -8622,8 +8622,8 @@ function c0() {
   const e = /* @__PURE__ */ fr(), t = s0(), a = Iy;
   let n = class extends t.DifferentialDownloader {
     async download() {
-      const u = this.blockAwareFileInfo, o = u.size, c = o - (u.blockMapSize + 4);
-      this.fileMetadataBuffer = await this.readRemoteBytes(c, o - 1);
+      const c = this.blockAwareFileInfo, o = c.size, u = o - (c.blockMapSize + 4);
+      this.fileMetadataBuffer = await this.readRemoteBytes(u, o - 1);
       const s = l(this.fileMetadataBuffer.slice(0, this.fileMetadataBuffer.length - 4));
       await this.doDownload(await r(this.options.oldFile), s);
     }
@@ -8633,14 +8633,14 @@ function c0() {
     return JSON.parse((0, a.inflateRawSync)(i).toString());
   }
   async function r(i) {
-    const u = await (0, e.open)(i, "r");
+    const c = await (0, e.open)(i, "r");
     try {
-      const o = (await (0, e.fstat)(u)).size, c = Buffer.allocUnsafe(4);
-      await (0, e.read)(u, c, 0, c.length, o - c.length);
-      const s = Buffer.allocUnsafe(c.readUInt32BE(0));
-      return await (0, e.read)(u, s, 0, s.length, o - c.length - s.length), await (0, e.close)(u), l(s);
+      const o = (await (0, e.fstat)(c)).size, u = Buffer.allocUnsafe(4);
+      await (0, e.read)(c, u, 0, u.length, o - u.length);
+      const s = Buffer.allocUnsafe(u.readUInt32BE(0));
+      return await (0, e.read)(c, s, 0, s.length, o - u.length - s.length), await (0, e.close)(c), l(s);
     } catch (o) {
-      throw await (0, e.close)(u), o;
+      throw await (0, e.close)(c), o;
     }
   }
   return wn;
@@ -8649,8 +8649,8 @@ var Th;
 function Ph() {
   if (Th) return En;
   Th = 1, Object.defineProperty(En, "__esModule", { value: !0 }), En.AppImageUpdater = void 0;
-  const e = rt(), t = Qa, a = /* @__PURE__ */ fr(), n = At, l = Ge, r = en(), i = c0(), u = Rt(), o = Lr();
-  let c = class extends r.BaseUpdater {
+  const e = rt(), t = Qa, a = /* @__PURE__ */ fr(), n = At, l = Ge, r = en(), i = c0(), c = Rt(), o = Lr();
+  let u = class extends r.BaseUpdater {
     constructor(d, f) {
       super(d, f);
     }
@@ -8659,7 +8659,7 @@ function Ph() {
     }
     /*** @private */
     doDownloadUpdate(d) {
-      const f = d.updateInfoAndProvider.provider, m = (0, u.findFile)(f.resolveFiles(d.updateInfoAndProvider.info), "AppImage", ["rpm", "deb", "pacman"]);
+      const f = d.updateInfoAndProvider.provider, m = (0, c.findFile)(f.resolveFiles(d.updateInfoAndProvider.info), "AppImage", ["rpm", "deb", "pacman"]);
       return this.executeDownload({
         fileExtension: "AppImage",
         fileInfo: m,
@@ -8705,7 +8705,7 @@ function Ph() {
       return d.isForceRunAfter ? this.spawnLog(m, [], h) : (h.APPIMAGE_EXIT_AFTER_INSTALL = "true", (0, t.execFileSync)(m, [], { env: h })), !0;
     }
   };
-  return En.AppImageUpdater = c, En;
+  return En.AppImageUpdater = u, En;
 }
 var $n = {}, Nh;
 function Ih() {
@@ -8718,13 +8718,13 @@ function Ih() {
     }
     /*** @private */
     doDownloadUpdate(r) {
-      const i = r.updateInfoAndProvider.provider, u = (0, t.findFile)(i.resolveFiles(r.updateInfoAndProvider.info), "deb", ["AppImage", "rpm", "pacman"]);
+      const i = r.updateInfoAndProvider.provider, c = (0, t.findFile)(i.resolveFiles(r.updateInfoAndProvider.info), "deb", ["AppImage", "rpm", "pacman"]);
       return this.executeDownload({
         fileExtension: "deb",
-        fileInfo: u,
+        fileInfo: c,
         downloadUpdateOptions: r,
-        task: async (o, c) => {
-          this.listenerCount(a.DOWNLOAD_PROGRESS) > 0 && (c.onProgress = (s) => this.emit(a.DOWNLOAD_PROGRESS, s)), await this.httpExecutor.download(u.url, o, c);
+        task: async (o, u) => {
+          this.listenerCount(a.DOWNLOAD_PROGRESS) > 0 && (u.onProgress = (s) => this.emit(a.DOWNLOAD_PROGRESS, s)), await this.httpExecutor.download(c.url, o, u);
         }
       });
     }
@@ -8733,11 +8733,11 @@ function Ih() {
       return (i = (r = super.installerPath) === null || r === void 0 ? void 0 : r.replace(/ /g, "\\ ")) !== null && i !== void 0 ? i : null;
     }
     doInstall(r) {
-      const i = this.wrapSudo(), u = /pkexec/i.test(i) ? "" : '"', o = this.installerPath;
+      const i = this.wrapSudo(), c = /pkexec/i.test(i) ? "" : '"', o = this.installerPath;
       if (o == null)
         return this.dispatchError(new Error("No valid update available, can't quit and install")), !1;
-      const c = ["dpkg", "-i", o, "||", "apt-get", "install", "-f", "-y"];
-      return this.spawnSyncLog(i, [`${u}/bin/bash`, "-c", `'${c.join(" ")}'${u}`]), r.isForceRunAfter && this.app.relaunch(), !0;
+      const u = ["dpkg", "-i", o, "||", "apt-get", "install", "-f", "-y"];
+      return this.spawnSyncLog(i, [`${c}/bin/bash`, "-c", `'${u.join(" ")}'${c}`]), r.isForceRunAfter && this.app.relaunch(), !0;
     }
   };
   return $n.DebUpdater = n, $n;
@@ -8753,13 +8753,13 @@ function Ah() {
     }
     /*** @private */
     doDownloadUpdate(r) {
-      const i = r.updateInfoAndProvider.provider, u = (0, a.findFile)(i.resolveFiles(r.updateInfoAndProvider.info), "pacman", ["AppImage", "deb", "rpm"]);
+      const i = r.updateInfoAndProvider.provider, c = (0, a.findFile)(i.resolveFiles(r.updateInfoAndProvider.info), "pacman", ["AppImage", "deb", "rpm"]);
       return this.executeDownload({
         fileExtension: "pacman",
-        fileInfo: u,
+        fileInfo: c,
         downloadUpdateOptions: r,
-        task: async (o, c) => {
-          this.listenerCount(t.DOWNLOAD_PROGRESS) > 0 && (c.onProgress = (s) => this.emit(t.DOWNLOAD_PROGRESS, s)), await this.httpExecutor.download(u.url, o, c);
+        task: async (o, u) => {
+          this.listenerCount(t.DOWNLOAD_PROGRESS) > 0 && (u.onProgress = (s) => this.emit(t.DOWNLOAD_PROGRESS, s)), await this.httpExecutor.download(c.url, o, u);
         }
       });
     }
@@ -8768,11 +8768,11 @@ function Ah() {
       return (i = (r = super.installerPath) === null || r === void 0 ? void 0 : r.replace(/ /g, "\\ ")) !== null && i !== void 0 ? i : null;
     }
     doInstall(r) {
-      const i = this.wrapSudo(), u = /pkexec/i.test(i) ? "" : '"', o = this.installerPath;
+      const i = this.wrapSudo(), c = /pkexec/i.test(i) ? "" : '"', o = this.installerPath;
       if (o == null)
         return this.dispatchError(new Error("No valid update available, can't quit and install")), !1;
-      const c = ["pacman", "-U", "--noconfirm", o];
-      return this.spawnSyncLog(i, [`${u}/bin/bash`, "-c", `'${c.join(" ")}'${u}`]), r.isForceRunAfter && this.app.relaunch(), !0;
+      const u = ["pacman", "-U", "--noconfirm", o];
+      return this.spawnSyncLog(i, [`${c}/bin/bash`, "-c", `'${u.join(" ")}'${c}`]), r.isForceRunAfter && this.app.relaunch(), !0;
     }
   };
   return Sn.PacmanUpdater = n, Sn;
@@ -8788,13 +8788,13 @@ function Dh() {
     }
     /*** @private */
     doDownloadUpdate(r) {
-      const i = r.updateInfoAndProvider.provider, u = (0, a.findFile)(i.resolveFiles(r.updateInfoAndProvider.info), "rpm", ["AppImage", "deb", "pacman"]);
+      const i = r.updateInfoAndProvider.provider, c = (0, a.findFile)(i.resolveFiles(r.updateInfoAndProvider.info), "rpm", ["AppImage", "deb", "pacman"]);
       return this.executeDownload({
         fileExtension: "rpm",
-        fileInfo: u,
+        fileInfo: c,
         downloadUpdateOptions: r,
-        task: async (o, c) => {
-          this.listenerCount(t.DOWNLOAD_PROGRESS) > 0 && (c.onProgress = (s) => this.emit(t.DOWNLOAD_PROGRESS, s)), await this.httpExecutor.download(u.url, o, c);
+        task: async (o, u) => {
+          this.listenerCount(t.DOWNLOAD_PROGRESS) > 0 && (u.onProgress = (s) => this.emit(t.DOWNLOAD_PROGRESS, s)), await this.httpExecutor.download(c.url, o, u);
         }
       });
     }
@@ -8803,11 +8803,11 @@ function Dh() {
       return (i = (r = super.installerPath) === null || r === void 0 ? void 0 : r.replace(/ /g, "\\ ")) !== null && i !== void 0 ? i : null;
     }
     doInstall(r) {
-      const i = this.wrapSudo(), u = /pkexec/i.test(i) ? "" : '"', o = this.spawnSyncLog("which zypper"), c = this.installerPath;
-      if (c == null)
+      const i = this.wrapSudo(), c = /pkexec/i.test(i) ? "" : '"', o = this.spawnSyncLog("which zypper"), u = this.installerPath;
+      if (u == null)
         return this.dispatchError(new Error("No valid update available, can't quit and install")), !1;
       let s;
-      return o ? s = [o, "--no-refresh", "install", "--allow-unsigned-rpm", "-y", "-f", c] : s = [this.spawnSyncLog("which dnf || which yum"), "-y", "install", c], this.spawnSyncLog(i, [`${u}/bin/bash`, "-c", `'${s.join(" ")}'${u}`]), r.isForceRunAfter && this.app.relaunch(), !0;
+      return o ? s = [o, "--no-refresh", "install", "--allow-unsigned-rpm", "-y", "-f", u] : s = [this.spawnSyncLog("which dnf || which yum"), "-y", "install", u], this.spawnSyncLog(i, [`${c}/bin/bash`, "-c", `'${s.join(" ")}'${c}`]), r.isForceRunAfter && this.app.relaunch(), !0;
     }
   };
   return bn.RpmUpdater = n, bn;
@@ -8816,8 +8816,8 @@ var Rn = {}, Lh;
 function kh() {
   if (Lh) return Rn;
   Lh = 1, Object.defineProperty(Rn, "__esModule", { value: !0 }), Rn.MacUpdater = void 0;
-  const e = rt(), t = /* @__PURE__ */ fr(), a = At, n = Ge, l = Fv, r = ol(), i = Rt(), u = Qa, o = Ln;
-  let c = class extends r.AppUpdater {
+  const e = rt(), t = /* @__PURE__ */ fr(), a = At, n = Ge, l = Fv, r = ol(), i = Rt(), c = Qa, o = Ln;
+  let u = class extends r.AppUpdater {
     constructor(d, f) {
       super(d, f), this.nativeUpdater = Jt.autoUpdater, this.squirrelDownloadedUpdate = !1, this.nativeUpdater.on("error", (m) => {
         this._logger.warn(m), this.emit("error", m);
@@ -8838,14 +8838,14 @@ function kh() {
       const m = this._logger, y = "sysctl.proc_translated";
       let v = !1;
       try {
-        this.debug("Checking for macOS Rosetta environment"), v = (0, u.execFileSync)("sysctl", [y], { encoding: "utf8" }).includes(`${y}: 1`), m.info(`Checked for macOS Rosetta environment (isRosetta=${v})`);
+        this.debug("Checking for macOS Rosetta environment"), v = (0, c.execFileSync)("sysctl", [y], { encoding: "utf8" }).includes(`${y}: 1`), m.info(`Checked for macOS Rosetta environment (isRosetta=${v})`);
       } catch ($) {
         m.warn(`sysctl shell command to check for macOS Rosetta environment failed: ${$}`);
       }
       let h = !1;
       try {
         this.debug("Checking for arm64 in uname");
-        const _ = (0, u.execFileSync)("uname", ["-a"], { encoding: "utf8" }).includes("ARM");
+        const _ = (0, c.execFileSync)("uname", ["-a"], { encoding: "utf8" }).includes("ARM");
         m.info(`Checked 'uname -a': arm64=${_}`), h = h || _;
       } catch ($) {
         m.warn(`uname shell command to check for arm64 failed: ${$}`);
@@ -8948,16 +8948,16 @@ function kh() {
       this.squirrelDownloadedUpdate ? this.handleUpdateDownloaded() : (this.nativeUpdater.on("update-downloaded", () => this.handleUpdateDownloaded()), this.autoInstallOnAppQuit || this.nativeUpdater.checkForUpdates());
     }
   };
-  return Rn.MacUpdater = c, Rn;
+  return Rn.MacUpdater = u, Rn;
 }
 var Tn = {}, ni = {}, qh;
 function cE() {
   if (qh) return ni;
   qh = 1, Object.defineProperty(ni, "__esModule", { value: !0 }), ni.verifySignature = l;
   const e = rt(), t = Qa, a = Za, n = Ge;
-  function l(o, c, s) {
+  function l(o, u, s) {
     return new Promise((d, f) => {
-      const m = c.replace(/'/g, "''");
+      const m = u.replace(/'/g, "''");
       s.info(`Verifying signature ${m}`), (0, t.execFile)('set "PSModulePath=" & chcp 65001 >NUL & powershell.exe', ["-NoProfile", "-NonInteractive", "-InputFormat", "None", "-Command", `"Get-AuthenticodeSignature -LiteralPath '${m}' | ConvertTo-Json -Compress"`], {
         shell: !0,
         timeout: 20 * 1e3
@@ -8971,7 +8971,7 @@ function cE() {
           const p = r(v);
           if (p.Status === 0) {
             try {
-              const _ = n.normalize(p.Path), w = n.normalize(c);
+              const _ = n.normalize(p.Path), w = n.normalize(u);
               if (s.info(`LiteralPath: ${_}. Update Path: ${w}`), _ !== w) {
                 i(s, new Error(`LiteralPath of ${_} is different than ${w}`), h, f), d(null);
                 return;
@@ -8999,14 +8999,14 @@ function cE() {
     });
   }
   function r(o) {
-    const c = JSON.parse(o);
-    delete c.PrivateKey, delete c.IsOSBinary, delete c.SignatureType;
-    const s = c.SignerCertificate;
-    return s != null && (delete s.Archived, delete s.Extensions, delete s.Handle, delete s.HasPrivateKey, delete s.SubjectName), c;
+    const u = JSON.parse(o);
+    delete u.PrivateKey, delete u.IsOSBinary, delete u.SignatureType;
+    const s = u.SignerCertificate;
+    return s != null && (delete s.Archived, delete s.Extensions, delete s.Handle, delete s.HasPrivateKey, delete s.SubjectName), u;
   }
-  function i(o, c, s, d) {
-    if (u()) {
-      o.warn(`Cannot execute Get-AuthenticodeSignature: ${c || s}. Ignoring signature validation due to unsupported powershell version. Please upgrade to powershell 3 or higher.`);
+  function i(o, u, s, d) {
+    if (c()) {
+      o.warn(`Cannot execute Get-AuthenticodeSignature: ${u || s}. Ignoring signature validation due to unsupported powershell version. Please upgrade to powershell 3 or higher.`);
       return;
     }
     try {
@@ -9015,9 +9015,9 @@ function cE() {
       o.warn(`Cannot execute ConvertTo-Json: ${f.message}. Ignoring signature validation due to unsupported powershell version. Please upgrade to powershell 3 or higher.`);
       return;
     }
-    c != null && d(c), s && d(new Error(`Cannot execute Get-AuthenticodeSignature, stderr: ${s}. Failing signature validation due to unknown stderr.`));
+    u != null && d(u), s && d(new Error(`Cannot execute Get-AuthenticodeSignature, stderr: ${s}. Failing signature validation due to unknown stderr.`));
   }
-  function u() {
+  function c() {
     const o = a.release();
     return o.startsWith("6.") && !o.startsWith("6.3");
   }
@@ -9027,10 +9027,10 @@ var Fh;
 function Uh() {
   if (Fh) return Tn;
   Fh = 1, Object.defineProperty(Tn, "__esModule", { value: !0 }), Tn.NsisUpdater = void 0;
-  const e = rt(), t = Ge, a = en(), n = c0(), l = Lr(), r = Rt(), i = /* @__PURE__ */ fr(), u = cE(), o = Yr;
-  let c = class extends a.BaseUpdater {
+  const e = rt(), t = Ge, a = en(), n = c0(), l = Lr(), r = Rt(), i = /* @__PURE__ */ fr(), c = cE(), o = Yr;
+  let u = class extends a.BaseUpdater {
     constructor(d, f) {
-      super(d, f), this._verifyUpdateCodeSignature = (m, y) => (0, u.verifySignature)(m, y, this._logger);
+      super(d, f), this._verifyUpdateCodeSignature = (m, y) => (0, c.verifySignature)(m, y, this._logger);
     }
     /**
      * The verifyUpdateCodeSignature. You can pass [win-verify-signature](https://github.com/beyondkmp/win-verify-trust) or another custom verify function: ` (publisherName: string[], path: string) => Promise<string | null>`.
@@ -9125,7 +9125,7 @@ function Uh() {
       return !1;
     }
   };
-  return Tn.NsisUpdater = c, Tn;
+  return Tn.NsisUpdater = u, Tn;
 }
 var jh;
 function uE() {
@@ -9153,17 +9153,17 @@ function uE() {
     } }), Object.defineProperty(e, "NoOpLogger", { enumerable: !0, get: function() {
       return i.NoOpLogger;
     } });
-    var u = Rt();
+    var c = Rt();
     Object.defineProperty(e, "Provider", { enumerable: !0, get: function() {
-      return u.Provider;
+      return c.Provider;
     } });
     var o = Ph();
     Object.defineProperty(e, "AppImageUpdater", { enumerable: !0, get: function() {
       return o.AppImageUpdater;
     } });
-    var c = Ih();
+    var u = Ih();
     Object.defineProperty(e, "DebUpdater", { enumerable: !0, get: function() {
-      return c.DebUpdater;
+      return u.DebUpdater;
     } });
     var s = Ah();
     Object.defineProperty(e, "PacmanUpdater", { enumerable: !0, get: function() {
@@ -9292,8 +9292,8 @@ function fE(e) {
           if (a === "")
             a = (t.pop() || "") + "[]", n = "property";
           else {
-            const u = Number.parseInt(a, 10);
-            !Number.isNaN(u) && Number.isFinite(u) && u >= 0 && u <= Number.MAX_SAFE_INTEGER && u <= l0 && a === String(u) ? t.push(u) : t.push(a), a = "", n = "indexEnd";
+            const c = Number.parseInt(a, 10);
+            !Number.isNaN(c) && Number.isFinite(c) && c >= 0 && c <= Number.MAX_SAFE_INTEGER && c <= l0 && a === String(c) ? t.push(c) : t.push(a), a = "", n = "indexEnd";
           }
           break;
         }
@@ -9457,13 +9457,13 @@ const nr = (e, t) => {
 }, yE = 250, ir = (e, t) => {
   const { isRetriable: a } = t;
   return function(l) {
-    const { timeout: r } = l, i = l.interval ?? yE, u = Date.now() + r;
-    return function o(...c) {
-      return e.apply(void 0, c).catch((s) => {
-        if (!a(s) || Date.now() >= u)
+    const { timeout: r } = l, i = l.interval ?? yE, c = Date.now() + r;
+    return function o(...u) {
+      return e.apply(void 0, u).catch((s) => {
+        if (!a(s) || Date.now() >= c)
           throw s;
         const d = Math.round(i * Math.random());
-        return d > 0 ? new Promise((m) => setTimeout(m, d)).then(() => o.apply(void 0, c)) : o.apply(void 0, c);
+        return d > 0 ? new Promise((m) => setTimeout(m, d)).then(() => o.apply(void 0, u)) : o.apply(void 0, u);
       });
     };
   };
@@ -9475,9 +9475,9 @@ const nr = (e, t) => {
       for (; ; )
         try {
           return e.apply(void 0, o);
-        } catch (c) {
-          if (!a(c) || Date.now() >= i)
-            throw c;
+        } catch (u) {
+          if (!a(u) || Date.now() >= i)
+            throw u;
           continue;
         }
     };
@@ -9618,23 +9618,23 @@ function h0(e, t, a = wE) {
   if (Gh(a))
     return h0(e, t, { encoding: a });
   const l = { timeout: a.timeout ?? bE };
-  let r = null, i = null, u = null;
+  let r = null, i = null, c = null;
   try {
-    const o = ct.attempt.realpathSync(e), c = !!o;
+    const o = ct.attempt.realpathSync(e), u = !!o;
     e = o || e, [i, r] = ut.get(e, a.tmpCreate || ut.create, a.tmpPurge !== !1);
     const s = RE && Pc(a.chown), d = Pc(a.mode);
-    if (c && (s || d)) {
+    if (u && (s || d)) {
       const f = ct.attempt.statSync(e);
       f && (a = { ...a }, s && (a.chown = { uid: f.uid, gid: f.gid }), d && (a.mode = f.mode));
     }
-    if (!c) {
+    if (!u) {
       const f = je.dirname(e);
       ct.attempt.mkdirSync(f, {
         mode: EE,
         recursive: !0
       });
     }
-    u = ct.retry.openSync(l)(i, "w", a.mode || xh), a.tmpCreated && a.tmpCreated(i), Gh(t) ? ct.retry.writeSync(l)(u, t, 0, a.encoding || _E) : Pc(t) || ct.retry.writeSync(l)(u, t, 0, t.length, 0), a.fsync !== !1 && (a.fsyncWait !== !1 ? ct.retry.fsyncSync(l)(u) : ct.attempt.fsync(u)), ct.retry.closeSync(l)(u), u = null, a.chown && (a.chown.uid !== $E || a.chown.gid !== SE) && ct.attempt.chownSync(i, a.chown.uid, a.chown.gid), a.mode && a.mode !== xh && ct.attempt.chmodSync(i, a.mode);
+    c = ct.retry.openSync(l)(i, "w", a.mode || xh), a.tmpCreated && a.tmpCreated(i), Gh(t) ? ct.retry.writeSync(l)(c, t, 0, a.encoding || _E) : Pc(t) || ct.retry.writeSync(l)(c, t, 0, t.length, 0), a.fsync !== !1 && (a.fsyncWait !== !1 ? ct.retry.fsyncSync(l)(c) : ct.attempt.fsync(c)), ct.retry.closeSync(l)(c), c = null, a.chown && (a.chown.uid !== $E || a.chown.gid !== SE) && ct.attempt.chownSync(i, a.chown.uid, a.chown.gid), a.mode && a.mode !== xh && ct.attempt.chmodSync(i, a.mode);
     try {
       ct.retry.renameSync(l)(i, e);
     } catch (f) {
@@ -9644,7 +9644,7 @@ function h0(e, t, a = wE) {
     }
     r(), i = null;
   } finally {
-    u && ct.attempt.closeSync(u), i && ut.purge(i);
+    c && ct.attempt.closeSync(c), i && ut.purge(i);
   }
 }
 var si = { exports: {} }, Nc = {}, Ht = {}, br = {}, Ic = {}, Oc = {}, Ac = {}, Bh;
@@ -9698,7 +9698,7 @@ function Ka() {
       const E = [g[0]];
       let b = 0;
       for (; b < p.length; )
-        u(E, p[b]), E.push(g[++b]);
+        c(E, p[b]), E.push(g[++b]);
       return new n(E);
     }
     e._ = l;
@@ -9707,19 +9707,19 @@ function Ka() {
       const E = [m(g[0])];
       let b = 0;
       for (; b < p.length; )
-        E.push(r), u(E, p[b]), E.push(r, m(g[++b]));
+        E.push(r), c(E, p[b]), E.push(r, m(g[++b]));
       return o(E), new n(E);
     }
     e.str = i;
-    function u(g, p) {
+    function c(g, p) {
       p instanceof n ? g.push(...p._items) : p instanceof a ? g.push(p) : g.push(d(p));
     }
-    e.addCodeArg = u;
+    e.addCodeArg = c;
     function o(g) {
       let p = 1;
       for (; p < g.length - 1; ) {
         if (g[p] === r) {
-          const E = c(g[p - 1], g[p + 1]);
+          const E = u(g[p - 1], g[p + 1]);
           if (E !== void 0) {
             g.splice(p - 1, 3, E);
             continue;
@@ -9729,7 +9729,7 @@ function Ka() {
         p++;
       }
     }
-    function c(g, p) {
+    function u(g, p) {
       if (p === '""')
         return g;
       if (g === '""')
@@ -9776,8 +9776,8 @@ function zh() {
     Object.defineProperty(e, "__esModule", { value: !0 }), e.ValueScope = e.ValueScopeName = e.Scope = e.varKinds = e.UsedValueState = void 0;
     const t = Ka();
     class a extends Error {
-      constructor(c) {
-        super(`CodeGen: "code" for ${c} not defined`), this.value = c.value;
+      constructor(u) {
+        super(`CodeGen: "code" for ${u} not defined`), this.value = u.value;
       }
     }
     var n;
@@ -9789,52 +9789,52 @@ function zh() {
       var: new t.Name("var")
     };
     class l {
-      constructor({ prefixes: c, parent: s } = {}) {
-        this._names = {}, this._prefixes = c, this._parent = s;
+      constructor({ prefixes: u, parent: s } = {}) {
+        this._names = {}, this._prefixes = u, this._parent = s;
       }
-      toName(c) {
-        return c instanceof t.Name ? c : this.name(c);
+      toName(u) {
+        return u instanceof t.Name ? u : this.name(u);
       }
-      name(c) {
-        return new t.Name(this._newName(c));
+      name(u) {
+        return new t.Name(this._newName(u));
       }
-      _newName(c) {
-        const s = this._names[c] || this._nameGroup(c);
-        return `${c}${s.index++}`;
+      _newName(u) {
+        const s = this._names[u] || this._nameGroup(u);
+        return `${u}${s.index++}`;
       }
-      _nameGroup(c) {
+      _nameGroup(u) {
         var s, d;
-        if (!((d = (s = this._parent) === null || s === void 0 ? void 0 : s._prefixes) === null || d === void 0) && d.has(c) || this._prefixes && !this._prefixes.has(c))
-          throw new Error(`CodeGen: prefix "${c}" is not allowed in this scope`);
-        return this._names[c] = { prefix: c, index: 0 };
+        if (!((d = (s = this._parent) === null || s === void 0 ? void 0 : s._prefixes) === null || d === void 0) && d.has(u) || this._prefixes && !this._prefixes.has(u))
+          throw new Error(`CodeGen: prefix "${u}" is not allowed in this scope`);
+        return this._names[u] = { prefix: u, index: 0 };
       }
     }
     e.Scope = l;
     class r extends t.Name {
-      constructor(c, s) {
-        super(s), this.prefix = c;
+      constructor(u, s) {
+        super(s), this.prefix = u;
       }
-      setValue(c, { property: s, itemIndex: d }) {
-        this.value = c, this.scopePath = (0, t._)`.${new t.Name(s)}[${d}]`;
+      setValue(u, { property: s, itemIndex: d }) {
+        this.value = u, this.scopePath = (0, t._)`.${new t.Name(s)}[${d}]`;
       }
     }
     e.ValueScopeName = r;
     const i = (0, t._)`\n`;
-    class u extends l {
-      constructor(c) {
-        super(c), this._values = {}, this._scope = c.scope, this.opts = { ...c, _n: c.lines ? i : t.nil };
+    class c extends l {
+      constructor(u) {
+        super(u), this._values = {}, this._scope = u.scope, this.opts = { ...u, _n: u.lines ? i : t.nil };
       }
       get() {
         return this._scope;
       }
-      name(c) {
-        return new r(c, this._newName(c));
+      name(u) {
+        return new r(u, this._newName(u));
       }
-      value(c, s) {
+      value(u, s) {
         var d;
         if (s.ref === void 0)
           throw new Error("CodeGen: ref must be passed in value");
-        const f = this.toName(c), { prefix: m } = f, y = (d = s.key) !== null && d !== void 0 ? d : s.ref;
+        const f = this.toName(u), { prefix: m } = f, y = (d = s.key) !== null && d !== void 0 ? d : s.ref;
         let v = this._values[m];
         if (v) {
           const p = v.get(y);
@@ -9846,29 +9846,29 @@ function zh() {
         const h = this._scope[m] || (this._scope[m] = []), g = h.length;
         return h[g] = s.ref, f.setValue(s, { property: m, itemIndex: g }), f;
       }
-      getValue(c, s) {
-        const d = this._values[c];
+      getValue(u, s) {
+        const d = this._values[u];
         if (d)
           return d.get(s);
       }
-      scopeRefs(c, s = this._values) {
+      scopeRefs(u, s = this._values) {
         return this._reduceValues(s, (d) => {
           if (d.scopePath === void 0)
             throw new Error(`CodeGen: name "${d}" has no value`);
-          return (0, t._)`${c}${d.scopePath}`;
+          return (0, t._)`${u}${d.scopePath}`;
         });
       }
-      scopeCode(c = this._values, s, d) {
-        return this._reduceValues(c, (f) => {
+      scopeCode(u = this._values, s, d) {
+        return this._reduceValues(u, (f) => {
           if (f.value === void 0)
             throw new Error(`CodeGen: name "${f}" has no value`);
           return f.value.code;
         }, s, d);
       }
-      _reduceValues(c, s, d = {}, f) {
+      _reduceValues(u, s, d = {}, f) {
         let m = t.nil;
-        for (const y in c) {
-          const v = c[y];
+        for (const y in u) {
+          const v = u[y];
           if (!v)
             continue;
           const h = d[y] = d[y] || /* @__PURE__ */ new Map();
@@ -9890,7 +9890,7 @@ function zh() {
         return m;
       }
     }
-    e.ValueScope = u;
+    e.ValueScope = c;
   })(Cc)), Cc;
 }
 var Kh;
@@ -9961,7 +9961,7 @@ function Ne() {
         return this.rhs instanceof t._CodeOrName ? this.rhs.names : {};
       }
     }
-    class u extends r {
+    class c extends r {
       constructor(R, N, x) {
         super(), this.lhs = R, this.rhs = N, this.sideEffects = x;
       }
@@ -9977,7 +9977,7 @@ function Ne() {
         return K(R, this.rhs);
       }
     }
-    class o extends u {
+    class o extends c {
       constructor(R, N, x, O) {
         super(R, x, O), this.op = N;
       }
@@ -9985,7 +9985,7 @@ function Ne() {
         return `${this.lhs} ${this.op}= ${this.rhs};` + R;
       }
     }
-    class c extends r {
+    class u extends r {
       constructor(R) {
         super(), this.label = R, this.names = {};
       }
@@ -10246,7 +10246,7 @@ function Ne() {
       }
       // assignment code
       assign(R, N, x) {
-        return this._leafNode(new u(R, N, x));
+        return this._leafNode(new c(R, N, x));
       }
       // `+=` code
       add(R, N) {
@@ -10322,7 +10322,7 @@ function Ne() {
       }
       // `label` statement
       label(R) {
-        return this._leafNode(new c(R));
+        return this._leafNode(new u(R));
       }
       // `break` statement
       break(R) {
@@ -10498,7 +10498,7 @@ function ke() {
     return !1;
   }
   Ae.schemaHasRulesButRef = i;
-  function u({ topSchemaRef: $, schemaPath: _ }, w, T, P) {
+  function c({ topSchemaRef: $, schemaPath: _ }, w, T, P) {
     if (!P) {
       if (typeof w == "number" || typeof w == "boolean")
         return w;
@@ -10507,15 +10507,15 @@ function ke() {
     }
     return (0, e._)`${$}${_}${(0, e.getProperty)(T)}`;
   }
-  Ae.schemaRefOrVal = u;
+  Ae.schemaRefOrVal = c;
   function o($) {
     return d(decodeURIComponent($));
   }
   Ae.unescapeFragment = o;
-  function c($) {
+  function u($) {
     return encodeURIComponent(s($));
   }
-  Ae.escapeFragment = c;
+  Ae.escapeFragment = u;
   function s($) {
     return typeof $ == "number" ? `${$}` : $.replace(/~/g, "~0").replace(/\//g, "~1");
   }
@@ -10643,19 +10643,19 @@ function cs() {
     };
     function l(h, g = e.keywordError, p, E) {
       const { it: b } = h, { gen: $, compositeRule: _, allErrors: w } = b, T = d(h, g, p);
-      E ?? (_ || w) ? o($, T) : c(b, (0, t._)`[${T}]`);
+      E ?? (_ || w) ? o($, T) : u(b, (0, t._)`[${T}]`);
     }
     e.reportError = l;
     function r(h, g = e.keywordError, p) {
       const { it: E } = h, { gen: b, compositeRule: $, allErrors: _ } = E, w = d(h, g, p);
-      o(b, w), $ || _ || c(E, n.default.vErrors);
+      o(b, w), $ || _ || u(E, n.default.vErrors);
     }
     e.reportExtraError = r;
     function i(h, g) {
       h.assign(n.default.errors, g), h.if((0, t._)`${n.default.vErrors} !== null`, () => h.if(g, () => h.assign((0, t._)`${n.default.vErrors}.length`, g), () => h.assign(n.default.vErrors, null)));
     }
     e.resetErrorsCount = i;
-    function u({ gen: h, keyword: g, schemaValue: p, data: E, errsCount: b, it: $ }) {
+    function c({ gen: h, keyword: g, schemaValue: p, data: E, errsCount: b, it: $ }) {
       if (b === void 0)
         throw new Error("ajv implementation error");
       const _ = h.name("err");
@@ -10663,12 +10663,12 @@ function cs() {
         h.const(_, (0, t._)`${n.default.vErrors}[${w}]`), h.if((0, t._)`${_}.instancePath === undefined`, () => h.assign((0, t._)`${_}.instancePath`, (0, t.strConcat)(n.default.instancePath, $.errorPath))), h.assign((0, t._)`${_}.schemaPath`, (0, t.str)`${$.errSchemaPath}/${g}`), $.opts.verbose && (h.assign((0, t._)`${_}.schema`, p), h.assign((0, t._)`${_}.data`, E));
       });
     }
-    e.extendErrors = u;
+    e.extendErrors = c;
     function o(h, g) {
       const p = h.const("err", g);
       h.if((0, t._)`${n.default.vErrors} === null`, () => h.assign(n.default.vErrors, (0, t._)`[${p}]`), (0, t._)`${n.default.vErrors}.push(${p})`), h.code((0, t._)`${n.default.errors}++`);
     }
-    function c(h, g) {
+    function u(h, g) {
       const { gen: p, validateName: E, schemaEnv: b } = h;
       b.$async ? p.throw((0, t._)`new ${h.ValidationError}(${g})`) : (p.assign((0, t._)`${E}.errors`, g), p.return(!1));
     }
@@ -10714,26 +10714,26 @@ function AE() {
   const e = cs(), t = Ne(), a = Lt(), n = {
     message: "boolean schema is false"
   };
-  function l(u) {
-    const { gen: o, schema: c, validateName: s } = u;
-    c === !1 ? i(u, !1) : typeof c == "object" && c.$async === !0 ? o.return(a.default.data) : (o.assign((0, t._)`${s}.errors`, null), o.return(!0));
+  function l(c) {
+    const { gen: o, schema: u, validateName: s } = c;
+    u === !1 ? i(c, !1) : typeof u == "object" && u.$async === !0 ? o.return(a.default.data) : (o.assign((0, t._)`${s}.errors`, null), o.return(!0));
   }
   br.topBoolOrEmptySchema = l;
-  function r(u, o) {
-    const { gen: c, schema: s } = u;
-    s === !1 ? (c.var(o, !1), i(u)) : c.var(o, !0);
+  function r(c, o) {
+    const { gen: u, schema: s } = c;
+    s === !1 ? (u.var(o, !1), i(c)) : u.var(o, !0);
   }
   br.boolOrEmptySchema = r;
-  function i(u, o) {
-    const { gen: c, data: s } = u, d = {
-      gen: c,
+  function i(c, o) {
+    const { gen: u, data: s } = c, d = {
+      gen: u,
       keyword: "false schema",
       data: s,
       schema: !1,
       schemaCode: !1,
       schemaValue: !1,
       params: {},
-      it: u
+      it: c
     };
     (0, e.reportError)(d, n, void 0, o);
   }
@@ -10794,7 +10794,7 @@ function Xa() {
     p[p.Correct = 0] = "Correct", p[p.Wrong = 1] = "Wrong";
   })(r || (et.DataType = r = {}));
   function i(p) {
-    const E = u(p.type);
+    const E = c(p.type);
     if (E.includes("null")) {
       if (p.nullable === !1)
         throw new Error("type: null contradicts nullable: false");
@@ -10806,13 +10806,13 @@ function Xa() {
     return E;
   }
   et.getSchemaTypes = i;
-  function u(p) {
+  function c(p) {
     const E = Array.isArray(p) ? p : p ? [p] : [];
     if (E.every(e.isJSONType))
       return E;
     throw new Error("type must be JSONType or JSONType[]: " + E.join(","));
   }
-  et.getJSONTypes = u;
+  et.getJSONTypes = c;
   function o(p, E) {
     const { gen: b, data: $, opts: _ } = p, w = s(E, _.coerceTypes), T = E.length > 0 && !(w.length === 0 && E.length === 1 && (0, t.schemaHasRulesForType)(p, E[0]));
     if (T) {
@@ -10824,15 +10824,15 @@ function Xa() {
     return T;
   }
   et.coerceAndCheckDataType = o;
-  const c = /* @__PURE__ */ new Set(["string", "number", "integer", "boolean", "null"]);
+  const u = /* @__PURE__ */ new Set(["string", "number", "integer", "boolean", "null"]);
   function s(p, E) {
-    return E ? p.filter((b) => c.has(b) || E === "array" && b === "array") : [];
+    return E ? p.filter((b) => u.has(b) || E === "array" && b === "array") : [];
   }
   function d(p, E, b) {
     const { gen: $, data: _, opts: w } = p, T = $.let("dataType", (0, n._)`typeof ${_}`), P = $.let("coerced", (0, n._)`undefined`);
     w.coerceTypes === "array" && $.if((0, n._)`${T} == 'object' && Array.isArray(${_}) && ${_}.length == 1`, () => $.assign(_, (0, n._)`${_}[0]`).assign(T, (0, n._)`typeof ${_}`).if(y(E, _, w.strictNumbers), () => $.assign(P, _))), $.if((0, n._)`${P} !== undefined`);
     for (const q of b)
-      (c.has(q) || q === "array" && w.coerceTypes === "array") && G(q);
+      (u.has(q) || q === "array" && w.coerceTypes === "array") && G(q);
     $.else(), h(p), $.endIf(), $.if((0, n._)`${P} !== undefined`, () => {
       $.assign(_, P), f(p, P);
     });
@@ -10938,24 +10938,24 @@ function CE() {
   tp = 1, Object.defineProperty(Pn, "__esModule", { value: !0 }), Pn.assignDefaults = void 0;
   const e = Ne(), t = ke();
   function a(l, r) {
-    const { properties: i, items: u } = l.schema;
+    const { properties: i, items: c } = l.schema;
     if (r === "object" && i)
       for (const o in i)
         n(l, o, i[o].default);
-    else r === "array" && Array.isArray(u) && u.forEach((o, c) => n(l, c, o.default));
+    else r === "array" && Array.isArray(c) && c.forEach((o, u) => n(l, u, o.default));
   }
   Pn.assignDefaults = a;
   function n(l, r, i) {
-    const { gen: u, compositeRule: o, data: c, opts: s } = l;
+    const { gen: c, compositeRule: o, data: u, opts: s } = l;
     if (i === void 0)
       return;
-    const d = (0, e._)`${c}${(0, e.getProperty)(r)}`;
+    const d = (0, e._)`${u}${(0, e.getProperty)(r)}`;
     if (o) {
       (0, t.checkStrictMode)(l, `default is ignored for: ${d}`);
       return;
     }
     let f = (0, e._)`${d} === undefined`;
-    s.useDefaults === "empty" && (f = (0, e._)`${f} || ${d} === null || ${d} === ""`), u.if(f, (0, e._)`${d} = ${(0, e.stringify)(i)}`);
+    s.useDefaults === "empty" && (f = (0, e._)`${f} || ${d} === null || ${d} === ""`), c.if(f, (0, e._)`${d} = ${(0, e.stringify)(i)}`);
   }
   return Pn;
 }
@@ -10979,23 +10979,23 @@ function kt() {
     p.setParams({ missingProperty: E }, !0), p.error();
   }
   xe.reportMissingProp = i;
-  function u(p) {
+  function c(p) {
     return p.scopeValue("func", {
       // eslint-disable-next-line @typescript-eslint/unbound-method
       ref: Object.prototype.hasOwnProperty,
       code: (0, e._)`Object.prototype.hasOwnProperty`
     });
   }
-  xe.hasPropFunc = u;
+  xe.hasPropFunc = c;
   function o(p, E, b) {
-    return (0, e._)`${u(p)}.call(${E}, ${b})`;
+    return (0, e._)`${c(p)}.call(${E}, ${b})`;
   }
   xe.isOwnProperty = o;
-  function c(p, E, b, $) {
+  function u(p, E, b, $) {
     const _ = (0, e._)`${E}${(0, e.getProperty)(b)} !== undefined`;
     return $ ? (0, e._)`${_} && ${o(p, E, b)}` : _;
   }
-  xe.propertyInData = c;
+  xe.propertyInData = u;
   function s(p, E, b, $) {
     const _ = (0, e._)`${E}${(0, e.getProperty)(b)} === undefined`;
     return $ ? (0, e.or)(_, (0, e.not)(o(p, E, b))) : _;
@@ -11074,7 +11074,7 @@ function DE() {
   np = 1, Object.defineProperty(Nt, "__esModule", { value: !0 }), Nt.validateKeywordUsage = Nt.validSchemaType = Nt.funcKeywordCode = Nt.macroKeywordCode = void 0;
   const e = Ne(), t = Lt(), a = kt(), n = cs();
   function l(f, m) {
-    const { gen: y, keyword: v, schema: h, parentSchema: g, it: p } = f, E = m.macro.call(p.self, h, g, p), b = c(y, v, E);
+    const { gen: y, keyword: v, schema: h, parentSchema: g, it: p } = f, E = m.macro.call(p.self, h, g, p), b = u(y, v, E);
     p.opts.validateSchema !== !1 && p.self.validateSchema(E, !0);
     const $ = y.name("valid");
     f.subschema({
@@ -11090,14 +11090,14 @@ function DE() {
     var y;
     const { gen: v, keyword: h, schema: g, parentSchema: p, $data: E, it: b } = f;
     o(b, m);
-    const $ = !E && m.compile ? m.compile.call(b.self, g, p, b) : m.validate, _ = c(v, h, $), w = v.let("valid");
+    const $ = !E && m.compile ? m.compile.call(b.self, g, p, b) : m.validate, _ = u(v, h, $), w = v.let("valid");
     f.block$data(w, T), f.ok((y = m.valid) !== null && y !== void 0 ? y : w);
     function T() {
       if (m.errors === !1)
         q(), m.modifying && i(f), M(() => f.error());
       else {
         const K = m.async ? P() : G();
-        m.modifying && i(f), M(() => u(f, K));
+        m.modifying && i(f), M(() => c(f, K));
       }
     }
     function P() {
@@ -11122,7 +11122,7 @@ function DE() {
     const { gen: m, data: y, it: v } = f;
     m.if(v.parentData, () => m.assign(y, (0, e._)`${v.parentData}[${v.parentDataProperty}]`));
   }
-  function u(f, m) {
+  function c(f, m) {
     const { gen: y } = f;
     y.if((0, e._)`Array.isArray(${m})`, () => {
       y.assign(t.default.vErrors, (0, e._)`${t.default.vErrors} === null ? ${m} : ${t.default.vErrors}.concat(${m})`).assign(t.default.errors, (0, e._)`${t.default.vErrors}.length`), (0, n.extendErrors)(f);
@@ -11132,7 +11132,7 @@ function DE() {
     if (m.async && !f.$async)
       throw new Error("async keyword in sync schema");
   }
-  function c(f, m, y) {
+  function u(f, m, y) {
     if (y === void 0)
       throw new Error(`keyword "${m}" failed to compile`);
     return f.scopeValue("keyword", typeof y == "function" ? { ref: y } : { ref: y, code: (0, e.stringify)(y) });
@@ -11162,27 +11162,27 @@ function LE() {
   if (ip) return Kt;
   ip = 1, Object.defineProperty(Kt, "__esModule", { value: !0 }), Kt.extendSubschemaMode = Kt.extendSubschemaData = Kt.getSubschema = void 0;
   const e = Ne(), t = ke();
-  function a(r, { keyword: i, schemaProp: u, schema: o, schemaPath: c, errSchemaPath: s, topSchemaRef: d }) {
+  function a(r, { keyword: i, schemaProp: c, schema: o, schemaPath: u, errSchemaPath: s, topSchemaRef: d }) {
     if (i !== void 0 && o !== void 0)
       throw new Error('both "keyword" and "schema" passed, only one allowed');
     if (i !== void 0) {
       const f = r.schema[i];
-      return u === void 0 ? {
+      return c === void 0 ? {
         schema: f,
         schemaPath: (0, e._)`${r.schemaPath}${(0, e.getProperty)(i)}`,
         errSchemaPath: `${r.errSchemaPath}/${i}`
       } : {
-        schema: f[u],
-        schemaPath: (0, e._)`${r.schemaPath}${(0, e.getProperty)(i)}${(0, e.getProperty)(u)}`,
-        errSchemaPath: `${r.errSchemaPath}/${i}/${(0, t.escapeFragment)(u)}`
+        schema: f[c],
+        schemaPath: (0, e._)`${r.schemaPath}${(0, e.getProperty)(i)}${(0, e.getProperty)(c)}`,
+        errSchemaPath: `${r.errSchemaPath}/${i}/${(0, t.escapeFragment)(c)}`
       };
     }
     if (o !== void 0) {
-      if (c === void 0 || s === void 0 || d === void 0)
+      if (u === void 0 || s === void 0 || d === void 0)
         throw new Error('"schemaPath", "errSchemaPath" and "topSchemaRef" are required with "schema"');
       return {
         schema: o,
-        schemaPath: c,
+        schemaPath: u,
         topSchemaRef: d,
         errSchemaPath: s
       };
@@ -11190,16 +11190,16 @@ function LE() {
     throw new Error('either "keyword" or "schema" must be passed');
   }
   Kt.getSubschema = a;
-  function n(r, i, { dataProp: u, dataPropType: o, data: c, dataTypes: s, propertyName: d }) {
-    if (c !== void 0 && u !== void 0)
+  function n(r, i, { dataProp: c, dataPropType: o, data: u, dataTypes: s, propertyName: d }) {
+    if (u !== void 0 && c !== void 0)
       throw new Error('both "data" and "dataProp" passed, only one allowed');
     const { gen: f } = i;
-    if (u !== void 0) {
-      const { errorPath: y, dataPathArr: v, opts: h } = i, g = f.let("data", (0, e._)`${i.data}${(0, e.getProperty)(u)}`, !0);
-      m(g), r.errorPath = (0, e.str)`${y}${(0, t.getErrorPath)(u, o, h.jsPropertySyntax)}`, r.parentDataProperty = (0, e._)`${u}`, r.dataPathArr = [...v, r.parentDataProperty];
-    }
     if (c !== void 0) {
-      const y = c instanceof e.Name ? c : f.let("data", c, !0);
+      const { errorPath: y, dataPathArr: v, opts: h } = i, g = f.let("data", (0, e._)`${i.data}${(0, e.getProperty)(c)}`, !0);
+      m(g), r.errorPath = (0, e.str)`${y}${(0, t.getErrorPath)(c, o, h.jsPropertySyntax)}`, r.parentDataProperty = (0, e._)`${c}`, r.dataPathArr = [...v, r.parentDataProperty];
+    }
+    if (u !== void 0) {
+      const y = u instanceof e.Name ? u : f.let("data", u, !0);
       m(y), d !== void 0 && (r.propertyName = d);
     }
     s && (r.dataTypes = s);
@@ -11208,8 +11208,8 @@ function LE() {
     }
   }
   Kt.extendSubschemaData = n;
-  function l(r, { jtdDiscriminator: i, jtdMetadata: u, compositeRule: o, createErrors: c, allErrors: s }) {
-    o !== void 0 && (r.compositeRule = o), c !== void 0 && (r.createErrors = c), s !== void 0 && (r.allErrors = s), r.jtdDiscriminator = i, r.jtdMetadata = u;
+  function l(r, { jtdDiscriminator: i, jtdMetadata: c, compositeRule: o, createErrors: u, allErrors: s }) {
+    o !== void 0 && (r.compositeRule = o), u !== void 0 && (r.createErrors = u), s !== void 0 && (r.allErrors = s), r.jtdDiscriminator = i, r.jtdMetadata = c;
   }
   return Kt.extendSubschemaMode = l, Kt;
 }
@@ -11248,9 +11248,9 @@ function kE() {
   var e = Lc.exports = function(n, l, r) {
     typeof l == "function" && (r = l, l = {}), r = l.cb || r;
     var i = typeof r == "function" ? r : r.pre || function() {
-    }, u = r.post || function() {
+    }, c = r.post || function() {
     };
-    t(l, i, u, n, "", n);
+    t(l, i, c, n, "", n);
   };
   e.keywords = {
     additionalItems: !0,
@@ -11293,22 +11293,22 @@ function kE() {
     maxProperties: !0,
     minProperties: !0
   };
-  function t(n, l, r, i, u, o, c, s, d, f) {
+  function t(n, l, r, i, c, o, u, s, d, f) {
     if (i && typeof i == "object" && !Array.isArray(i)) {
-      l(i, u, o, c, s, d, f);
+      l(i, c, o, u, s, d, f);
       for (var m in i) {
         var y = i[m];
         if (Array.isArray(y)) {
           if (m in e.arrayKeywords)
             for (var v = 0; v < y.length; v++)
-              t(n, l, r, y[v], u + "/" + m + "/" + v, o, u, m, i, v);
+              t(n, l, r, y[v], c + "/" + m + "/" + v, o, c, m, i, v);
         } else if (m in e.propsKeywords) {
           if (y && typeof y == "object")
             for (var h in y)
-              t(n, l, r, y[h], u + "/" + m + "/" + a(h), o, u, m, i, h);
-        } else (m in e.keywords || n.allKeys && !(m in e.skipKeywords)) && t(n, l, r, y, u + "/" + m, o, u, m, i);
+              t(n, l, r, y[h], c + "/" + m + "/" + a(h), o, c, m, i, h);
+        } else (m in e.keywords || n.allKeys && !(m in e.skipKeywords)) && t(n, l, r, y, c + "/" + m, o, c, m, i);
       }
-      r(i, u, o, c, s, d, f);
+      r(i, c, o, u, s, d, f);
     }
   }
   function a(n) {
@@ -11339,7 +11339,7 @@ function ls() {
     "const"
   ]);
   function l(v, h = !0) {
-    return typeof v == "boolean" ? !0 : h === !0 ? !i(v) : h ? u(v) <= h : !1;
+    return typeof v == "boolean" ? !0 : h === !0 ? !i(v) : h ? c(v) <= h : !1;
   }
   lt.inlineRef = l;
   const r = /* @__PURE__ */ new Set([
@@ -11359,12 +11359,12 @@ function ls() {
     }
     return !1;
   }
-  function u(v) {
+  function c(v) {
     let h = 0;
     for (const g in v) {
       if (g === "$ref")
         return 1 / 0;
-      if (h++, !n.has(g) && (typeof v[g] == "object" && (0, e.eachItem)(v[g], (p) => h += u(p)), h === 1 / 0))
+      if (h++, !n.has(g) && (typeof v[g] == "object" && (0, e.eachItem)(v[g], (p) => h += c(p)), h === 1 / 0))
         return 1 / 0;
     }
     return h;
@@ -11372,13 +11372,13 @@ function ls() {
   function o(v, h = "", g) {
     g !== !1 && (h = d(h));
     const p = v.parse(h);
-    return c(v, p);
+    return u(v, p);
   }
   lt.getFullPath = o;
-  function c(v, h) {
+  function u(v, h) {
     return v.serialize(h).split("#")[0] + "#";
   }
-  lt._getFullPath = c;
+  lt._getFullPath = u;
   const s = /#\/?$/;
   function d(v) {
     return v ? v.replace(s, "") : "";
@@ -11429,7 +11429,7 @@ var cp;
 function fs() {
   if (cp) return Ht;
   cp = 1, Object.defineProperty(Ht, "__esModule", { value: !0 }), Ht.getData = Ht.KeywordCxt = Ht.validateFunctionCode = void 0;
-  const e = AE(), t = Xa(), a = m0(), n = Xa(), l = CE(), r = DE(), i = LE(), u = Ne(), o = Lt(), c = ls(), s = ke(), d = cs();
+  const e = AE(), t = Xa(), a = m0(), n = Xa(), l = CE(), r = DE(), i = LE(), c = Ne(), o = Lt(), u = ls(), s = ke(), d = cs();
   function f(A) {
     if ($(A) && (w(A), b(A))) {
       h(A);
@@ -11439,18 +11439,18 @@ function fs() {
   }
   Ht.validateFunctionCode = f;
   function m({ gen: A, validateName: k, schema: X, schemaEnv: J, opts: re }, fe) {
-    re.code.es5 ? A.func(k, (0, u._)`${o.default.data}, ${o.default.valCxt}`, J.$async, () => {
-      A.code((0, u._)`"use strict"; ${p(X, re)}`), v(A, re), A.code(fe);
-    }) : A.func(k, (0, u._)`${o.default.data}, ${y(re)}`, J.$async, () => A.code(p(X, re)).code(fe));
+    re.code.es5 ? A.func(k, (0, c._)`${o.default.data}, ${o.default.valCxt}`, J.$async, () => {
+      A.code((0, c._)`"use strict"; ${p(X, re)}`), v(A, re), A.code(fe);
+    }) : A.func(k, (0, c._)`${o.default.data}, ${y(re)}`, J.$async, () => A.code(p(X, re)).code(fe));
   }
   function y(A) {
-    return (0, u._)`{${o.default.instancePath}="", ${o.default.parentData}, ${o.default.parentDataProperty}, ${o.default.rootData}=${o.default.data}${A.dynamicRef ? (0, u._)`, ${o.default.dynamicAnchors}={}` : u.nil}}={}`;
+    return (0, c._)`{${o.default.instancePath}="", ${o.default.parentData}, ${o.default.parentDataProperty}, ${o.default.rootData}=${o.default.data}${A.dynamicRef ? (0, c._)`, ${o.default.dynamicAnchors}={}` : c.nil}}={}`;
   }
   function v(A, k) {
     A.if(o.default.valCxt, () => {
-      A.var(o.default.instancePath, (0, u._)`${o.default.valCxt}.${o.default.instancePath}`), A.var(o.default.parentData, (0, u._)`${o.default.valCxt}.${o.default.parentData}`), A.var(o.default.parentDataProperty, (0, u._)`${o.default.valCxt}.${o.default.parentDataProperty}`), A.var(o.default.rootData, (0, u._)`${o.default.valCxt}.${o.default.rootData}`), k.dynamicRef && A.var(o.default.dynamicAnchors, (0, u._)`${o.default.valCxt}.${o.default.dynamicAnchors}`);
+      A.var(o.default.instancePath, (0, c._)`${o.default.valCxt}.${o.default.instancePath}`), A.var(o.default.parentData, (0, c._)`${o.default.valCxt}.${o.default.parentData}`), A.var(o.default.parentDataProperty, (0, c._)`${o.default.valCxt}.${o.default.parentDataProperty}`), A.var(o.default.rootData, (0, c._)`${o.default.valCxt}.${o.default.rootData}`), k.dynamicRef && A.var(o.default.dynamicAnchors, (0, c._)`${o.default.valCxt}.${o.default.dynamicAnchors}`);
     }, () => {
-      A.var(o.default.instancePath, (0, u._)`""`), A.var(o.default.parentData, (0, u._)`undefined`), A.var(o.default.parentDataProperty, (0, u._)`undefined`), A.var(o.default.rootData, o.default.data), k.dynamicRef && A.var(o.default.dynamicAnchors, (0, u._)`{}`);
+      A.var(o.default.instancePath, (0, c._)`""`), A.var(o.default.parentData, (0, c._)`undefined`), A.var(o.default.parentDataProperty, (0, c._)`undefined`), A.var(o.default.rootData, o.default.data), k.dynamicRef && A.var(o.default.dynamicAnchors, (0, c._)`{}`);
     });
   }
   function h(A) {
@@ -11461,11 +11461,11 @@ function fs() {
   }
   function g(A) {
     const { gen: k, validateName: X } = A;
-    A.evaluated = k.const("evaluated", (0, u._)`${X}.evaluated`), k.if((0, u._)`${A.evaluated}.dynamicProps`, () => k.assign((0, u._)`${A.evaluated}.props`, (0, u._)`undefined`)), k.if((0, u._)`${A.evaluated}.dynamicItems`, () => k.assign((0, u._)`${A.evaluated}.items`, (0, u._)`undefined`));
+    A.evaluated = k.const("evaluated", (0, c._)`${X}.evaluated`), k.if((0, c._)`${A.evaluated}.dynamicProps`, () => k.assign((0, c._)`${A.evaluated}.props`, (0, c._)`undefined`)), k.if((0, c._)`${A.evaluated}.dynamicItems`, () => k.assign((0, c._)`${A.evaluated}.items`, (0, c._)`undefined`));
   }
   function p(A, k) {
     const X = typeof A == "object" && A[k.schemaId];
-    return X && (k.code.source || k.code.process) ? (0, u._)`/*# sourceURL=${X} */` : u.nil;
+    return X && (k.code.source || k.code.process) ? (0, c._)`/*# sourceURL=${X} */` : c.nil;
   }
   function E(A, k) {
     if ($(A) && (w(A), b(A))) {
@@ -11489,7 +11489,7 @@ function fs() {
     const { schema: X, gen: J, opts: re } = A;
     re.$comment && X.$comment && K(A), q(A), M(A);
     const fe = J.const("_errs", o.default.errors);
-    T(A, fe), J.var(k, (0, u._)`${fe} === ${o.default.errors}`);
+    T(A, fe), J.var(k, (0, c._)`${fe} === ${o.default.errors}`);
   }
   function w(A) {
     (0, s.checkUnknownRules)(A), P(A);
@@ -11510,7 +11510,7 @@ function fs() {
   }
   function q(A) {
     const k = A.schema[A.opts.schemaId];
-    k && (A.baseId = (0, c.resolveUrl)(A.opts.uriResolver, A.baseId, k));
+    k && (A.baseId = (0, u.resolveUrl)(A.opts.uriResolver, A.baseId, k));
   }
   function M(A) {
     if (A.schema.$async && !A.schemaEnv.$async)
@@ -11519,18 +11519,18 @@ function fs() {
   function K({ gen: A, schemaEnv: k, schema: X, errSchemaPath: J, opts: re }) {
     const fe = X.$comment;
     if (re.$comment === !0)
-      A.code((0, u._)`${o.default.self}.logger.log(${fe})`);
+      A.code((0, c._)`${o.default.self}.logger.log(${fe})`);
     else if (typeof re.$comment == "function") {
-      const ye = (0, u.str)`${J}/$comment`, Ie = A.scopeValue("root", { ref: k.root });
-      A.code((0, u._)`${o.default.self}.opts.$comment(${fe}, ${ye}, ${Ie}.schema)`);
+      const ye = (0, c.str)`${J}/$comment`, Ie = A.scopeValue("root", { ref: k.root });
+      A.code((0, c._)`${o.default.self}.opts.$comment(${fe}, ${ye}, ${Ie}.schema)`);
     }
   }
   function L(A) {
     const { gen: k, schemaEnv: X, validateName: J, ValidationError: re, opts: fe } = A;
-    X.$async ? k.if((0, u._)`${o.default.errors} === 0`, () => k.return(o.default.data), () => k.throw((0, u._)`new ${re}(${o.default.vErrors})`)) : (k.assign((0, u._)`${J}.errors`, o.default.vErrors), fe.unevaluated && F(A), k.return((0, u._)`${o.default.errors} === 0`));
+    X.$async ? k.if((0, c._)`${o.default.errors} === 0`, () => k.return(o.default.data), () => k.throw((0, c._)`new ${re}(${o.default.vErrors})`)) : (k.assign((0, c._)`${J}.errors`, o.default.vErrors), fe.unevaluated && F(A), k.return((0, c._)`${o.default.errors} === 0`));
   }
   function F({ gen: A, evaluated: k, props: X, items: J }) {
-    X instanceof u.Name && A.assign((0, u._)`${k}.props`, X), J instanceof u.Name && A.assign((0, u._)`${k}.items`, J);
+    X instanceof c.Name && A.assign((0, c._)`${k}.props`, X), J instanceof c.Name && A.assign((0, c._)`${k}.items`, J);
   }
   function Y(A, k, X, J) {
     const { gen: re, schema: fe, data: ye, allErrors: Ie, opts: Le, self: Oe } = A, { RULES: be } = Oe;
@@ -11544,7 +11544,7 @@ function fs() {
       S(be.post);
     });
     function S(te) {
-      (0, a.shouldUseGroup)(fe, te) && (te.type ? (re.if((0, n.checkDataType)(te.type, ye, Le.strictNumbers)), B(A, te), k.length === 1 && k[0] === te.type && X && (re.else(), (0, n.reportTypeError)(A)), re.endIf()) : B(A, te), Ie || re.if((0, u._)`${o.default.errors} === ${J || 0}`));
+      (0, a.shouldUseGroup)(fe, te) && (te.type ? (re.if((0, n.checkDataType)(te.type, ye, Le.strictNumbers)), B(A, te), k.length === 1 && k[0] === te.type && X && (re.else(), (0, n.reportTypeError)(A)), re.endIf()) : B(A, te), Ie || re.if((0, c._)`${o.default.errors} === ${J || 0}`));
     }
   }
   function B(A, k) {
@@ -11606,13 +11606,13 @@ function fs() {
       ("code" in X ? X.trackErrors : X.errors !== !1) && (this.errsCount = k.gen.const("_errs", o.default.errors));
     }
     result(k, X, J) {
-      this.failResult((0, u.not)(k), X, J);
+      this.failResult((0, c.not)(k), X, J);
     }
     failResult(k, X, J) {
       this.gen.if(k), J ? J() : this.error(), X ? (this.gen.else(), X(), this.allErrors && this.gen.endIf()) : this.allErrors ? this.gen.endIf() : this.gen.else();
     }
     pass(k, X) {
-      this.failResult((0, u.not)(k), void 0, X);
+      this.failResult((0, c.not)(k), void 0, X);
     }
     fail(k) {
       if (k === void 0) {
@@ -11625,7 +11625,7 @@ function fs() {
       if (!this.$data)
         return this.fail(k);
       const { schemaCode: X } = this;
-      this.fail((0, u._)`${X} !== undefined && (${(0, u.or)(this.invalid$data(), k)})`);
+      this.fail((0, c._)`${X} !== undefined && (${(0, c.or)(this.invalid$data(), k)})`);
     }
     error(k, X, J) {
       if (X) {
@@ -11651,35 +11651,35 @@ function fs() {
     setParams(k, X) {
       X ? Object.assign(this.params, k) : this.params = k;
     }
-    block$data(k, X, J = u.nil) {
+    block$data(k, X, J = c.nil) {
       this.gen.block(() => {
         this.check$data(k, J), X();
       });
     }
-    check$data(k = u.nil, X = u.nil) {
+    check$data(k = c.nil, X = c.nil) {
       if (!this.$data)
         return;
       const { gen: J, schemaCode: re, schemaType: fe, def: ye } = this;
-      J.if((0, u.or)((0, u._)`${re} === undefined`, X)), k !== u.nil && J.assign(k, !0), (fe.length || ye.validateSchema) && (J.elseIf(this.invalid$data()), this.$dataError(), k !== u.nil && J.assign(k, !1)), J.else();
+      J.if((0, c.or)((0, c._)`${re} === undefined`, X)), k !== c.nil && J.assign(k, !0), (fe.length || ye.validateSchema) && (J.elseIf(this.invalid$data()), this.$dataError(), k !== c.nil && J.assign(k, !1)), J.else();
     }
     invalid$data() {
       const { gen: k, schemaCode: X, schemaType: J, def: re, it: fe } = this;
-      return (0, u.or)(ye(), Ie());
+      return (0, c.or)(ye(), Ie());
       function ye() {
         if (J.length) {
-          if (!(X instanceof u.Name))
+          if (!(X instanceof c.Name))
             throw new Error("ajv implementation error");
           const Le = Array.isArray(J) ? J : [J];
-          return (0, u._)`${(0, n.checkDataTypes)(Le, X, fe.opts.strictNumbers, n.DataType.Wrong)}`;
+          return (0, c._)`${(0, n.checkDataTypes)(Le, X, fe.opts.strictNumbers, n.DataType.Wrong)}`;
         }
-        return u.nil;
+        return c.nil;
       }
       function Ie() {
         if (re.validateSchema) {
           const Le = k.scopeValue("validate$data", { ref: re.validateSchema });
-          return (0, u._)`!${Le}(${X})`;
+          return (0, c._)`!${Le}(${X})`;
         }
-        return u.nil;
+        return c.nil;
       }
     }
     subschema(k, X) {
@@ -11695,7 +11695,7 @@ function fs() {
     mergeValidEvaluated(k, X) {
       const { it: J, gen: re } = this;
       if (J.opts.unevaluated && (J.props !== !0 || J.items !== !0))
-        return re.if(X, () => this.mergeEvaluated(k, u.Name)), !0;
+        return re.if(X, () => this.mergeEvaluated(k, c.Name)), !0;
     }
   }
   Ht.KeywordCxt = x;
@@ -11730,7 +11730,7 @@ function fs() {
     let ye = fe;
     const Ie = re.split("/");
     for (const Oe of Ie)
-      Oe && (fe = (0, u._)`${fe}${(0, u.getProperty)((0, s.unescapeJsonPointer)(Oe))}`, ye = (0, u._)`${ye} && ${fe}`);
+      Oe && (fe = (0, c._)`${fe}${(0, c.getProperty)((0, s.unescapeJsonPointer)(Oe))}`, ye = (0, c._)`${ye} && ${fe}`);
     return ye;
     function Le(Oe, be) {
       return `Cannot access ${Oe} ${be} levels up, current level is ${k}`;
@@ -11775,7 +11775,7 @@ function hs() {
     }
   }
   _t.SchemaEnv = i;
-  function u(h) {
+  function c(h) {
     const g = s.call(this, h);
     if (g)
       return g;
@@ -11834,7 +11834,7 @@ function hs() {
       this._compilations.delete(h);
     }
   }
-  _t.compileSchema = u;
+  _t.compileSchema = c;
   function o(h, g, p) {
     var E;
     p = (0, n.resolveUrl)(this.opts.uriResolver, g, p);
@@ -11847,11 +11847,11 @@ function hs() {
       _ && ($ = new i({ schema: _, schemaId: w, root: h, baseId: g }));
     }
     if ($ !== void 0)
-      return h.refs[p] = c.call(this, $);
+      return h.refs[p] = u.call(this, $);
   }
   _t.resolveRef = o;
-  function c(h) {
-    return (0, n.inlineRef)(h.schema, this.opts.inlineRefs) ? h.schema : h.validate ? h : u.call(this, h);
+  function u(h) {
+    return (0, n.inlineRef)(h.schema, this.opts.inlineRefs) ? h.schema : h.validate ? h : c.call(this, h);
   }
   function s(h) {
     for (const g of this._compilations)
@@ -11879,7 +11879,7 @@ function hs() {
       return typeof w?.schema != "object" ? void 0 : v.call(this, p, w);
     }
     if (typeof _?.schema == "object") {
-      if (_.validate || u.call(this, _), $ === (0, n.normalizeId)(g)) {
+      if (_.validate || c.call(this, _), $ === (0, n.normalizeId)(g)) {
         const { schema: w } = _, { schemaId: T } = this.opts, P = w[T];
         return P && (b = (0, n.resolveUrl)(this.opts.uriResolver, b, P)), new i({ schema: w, schemaId: T, root: h, baseId: b });
       }
@@ -11990,7 +11990,7 @@ function g0() {
     }
     return h.length && (E === l ? y.zone = h.join("") : p ? v.push(h.join("")) : v.push(a(h))), y.address = v.join(""), y;
   }
-  function u(f) {
+  function c(f) {
     if (o(f, ":") < 2)
       return { host: f, isIPV6: !1 };
     const m = i(f);
@@ -12007,7 +12007,7 @@ function g0() {
       f[v] === m && y++;
     return y;
   }
-  function c(f) {
+  function u(f) {
     let m = f;
     const y = [];
     let v = -1, h = 0;
@@ -12074,7 +12074,7 @@ function g0() {
     if (f.userinfo !== void 0 && (m.push(f.userinfo), m.push("@")), f.host !== void 0) {
       let y = unescape(f.host);
       if (!t(y)) {
-        const v = u(y);
+        const v = c(y);
         v.isIPV6 === !0 ? y = `[${v.escapedHost}]` : y = f.host;
       }
       m.push(y);
@@ -12085,10 +12085,10 @@ function g0() {
     nonSimpleDomain: n,
     recomposeAuthority: d,
     normalizeComponentEncoding: s,
-    removeDotSegments: c,
+    removeDotSegments: u,
     isIPv4: t,
     isUUID: e,
-    normalizeIPv6: u,
+    normalizeIPv6: c,
     stringArrayToHexStripped: a
   }, kc;
 }
@@ -12123,7 +12123,7 @@ function GE() {
     const _ = String($.scheme).toLowerCase() === "https";
     return ($.port === (_ ? 443 : 80) || $.port === "") && ($.port = void 0), $.path || ($.path = "/"), $;
   }
-  function u($) {
+  function c($) {
     return $.secure = l($), $.resourceName = ($.path || "/") + ($.query ? "?" + $.query : ""), $.path = void 0, $.query = void 0, $;
   }
   function o($) {
@@ -12133,7 +12133,7 @@ function GE() {
     }
     return $.fragment = void 0, $;
   }
-  function c($, _) {
+  function u($, _) {
     if (!$.path)
       return $.error = "URN can not be parsed", $;
     const w = $.path.match(t);
@@ -12183,7 +12183,7 @@ function GE() {
     {
       scheme: "ws",
       domainHost: !0,
-      parse: u,
+      parse: c,
       serialize: o
     }
   ), h = (
@@ -12205,7 +12205,7 @@ function GE() {
         /** @type {SchemeHandler} */
         {
           scheme: "urn",
-          parse: c,
+          parse: u,
           serialize: s,
           skipNormalize: !0
         }
@@ -12242,13 +12242,13 @@ var pp;
 function y0() {
   if (pp) return Nn.exports;
   pp = 1;
-  const { normalizeIPv6: e, removeDotSegments: t, recomposeAuthority: a, normalizeComponentEncoding: n, isIPv4: l, nonSimpleDomain: r } = g0(), { SCHEMES: i, getSchemeHandler: u } = GE();
+  const { normalizeIPv6: e, removeDotSegments: t, recomposeAuthority: a, normalizeComponentEncoding: n, isIPv4: l, nonSimpleDomain: r } = g0(), { SCHEMES: i, getSchemeHandler: c } = GE();
   function o(h, g) {
     return typeof h == "string" ? h = /** @type {T} */
     f(y(h, g), g) : typeof h == "object" && (h = /** @type {T} */
     y(f(h, g), g)), h;
   }
-  function c(h, g, p) {
+  function u(h, g, p) {
     const E = p ? Object.assign({ scheme: "null" }, p) : { scheme: "null" }, b = s(y(h, E), y(g, E), E, !0);
     return E.skipEscape = !0, f(b, E);
   }
@@ -12275,7 +12275,7 @@ function y0() {
       resourceName: h.resourceName,
       secure: h.secure,
       error: ""
-    }, E = Object.assign({}, g), b = [], $ = u(E.scheme || p.scheme);
+    }, E = Object.assign({}, g), b = [], $ = c(E.scheme || p.scheme);
     $ && $.serialize && $.serialize(p, E), p.path !== void 0 && (E.skipEscape ? p.path = unescape(p.path) : (p.path = escape(p.path), p.scheme !== void 0 && (p.path = p.path.split("%3A").join(":")))), E.reference !== "suffix" && p.scheme && b.push(p.scheme, ":");
     const _ = a(p);
     if (_ !== void 0 && (E.reference !== "suffix" && b.push("//"), b.push(_), p.path && p.path[0] !== "/" && b.push("/")), p.path !== void 0) {
@@ -12306,7 +12306,7 @@ function y0() {
         } else
           b = !0;
       E.scheme === void 0 && E.userinfo === void 0 && E.host === void 0 && E.port === void 0 && E.query === void 0 && !E.path ? E.reference = "same-document" : E.scheme === void 0 ? E.reference = "relative" : E.fragment === void 0 ? E.reference = "absolute" : E.reference = "uri", p.reference && p.reference !== "suffix" && p.reference !== E.reference && (E.error = E.error || "URI is not a " + p.reference + " reference.");
-      const _ = u(p.scheme || E.scheme);
+      const _ = c(p.scheme || E.scheme);
       if (!p.unicodeSupport && (!_ || !_.unicodeSupport) && E.host && (p.domainHost || _ && _.domainHost) && b === !1 && r(E.host))
         try {
           E.host = URL.domainToASCII(E.host.toLowerCase());
@@ -12321,7 +12321,7 @@ function y0() {
   const v = {
     SCHEMES: i,
     normalize: o,
-    resolve: c,
+    resolve: u,
     resolveComponent: s,
     equal: d,
     serialize: f,
@@ -12358,7 +12358,7 @@ function HE() {
     } }), Object.defineProperty(e, "CodeGen", { enumerable: !0, get: function() {
       return a.CodeGen;
     } });
-    const n = ll(), l = ds(), r = p0(), i = hs(), u = Ne(), o = ls(), c = Xa(), s = ke(), d = VE, f = BE(), m = (V, C) => new RegExp(V, C);
+    const n = ll(), l = ds(), r = p0(), i = hs(), c = Ne(), o = ls(), u = Xa(), s = ke(), d = VE, f = BE(), m = (V, C) => new RegExp(V, C);
     m.code = "new RegExp";
     const y = ["removeAdditional", "useDefaults", "coerceTypes"], v = /* @__PURE__ */ new Set([
       "validate",
@@ -12423,7 +12423,7 @@ function HE() {
       constructor(C = {}) {
         this.schemas = {}, this.refs = {}, this.formats = {}, this._compilations = /* @__PURE__ */ new Set(), this._loading = {}, this._cache = /* @__PURE__ */ new Map(), C = this.opts = { ...C, ...E(C) };
         const { es5: j, lines: D } = this.opts.code;
-        this.scope = new u.ValueScope({ scope: {}, prefixes: v, es5: j, lines: D }), this.logger = M(C.logger);
+        this.scope = new c.ValueScope({ scope: {}, prefixes: v, es5: j, lines: D }), this.logger = M(C.logger);
         const R = C.validateFormats;
         C.validateFormats = !1, this.RULES = (0, r.getRules)(), $.call(this, h, C, "NOT SUPPORTED"), $.call(this, g, C, "DEPRECATED", "warn"), this._metaOpts = G.call(this), C.formats && T.call(this), this._addVocabularies(), this._addDefaultMetaSchema(), C.keywords && P.call(this, C.keywords), typeof C.meta == "object" && this.addMetaSchema(C.meta), w.call(this), C.validateFormats = R;
       }
@@ -12591,8 +12591,8 @@ function HE() {
         B.call(this, j);
         const R = {
           ...j,
-          type: (0, c.getJSONTypes)(j.type),
-          schemaType: (0, c.getJSONTypes)(j.schemaType)
+          type: (0, u.getJSONTypes)(j.type),
+          schemaType: (0, u.getJSONTypes)(j.schemaType)
         };
         return (0, s.eachItem)(D, R.type.length === 0 ? (N) => F.call(this, N, R) : (N) => R.type.forEach((x) => F.call(this, N, R, x))), this;
       }
@@ -12757,8 +12757,8 @@ function HE() {
         keyword: V,
         definition: {
           ...C,
-          type: (0, c.getJSONTypes)(C.type),
-          schemaType: (0, c.getJSONTypes)(C.schemaType)
+          type: (0, u.getJSONTypes)(C.type),
+          schemaType: (0, u.getJSONTypes)(C.schemaType)
         }
       };
       C.before ? Y.call(this, x, O, C.before) : x.rules.push(O), N.all[V] = O, (D = C.implements) === null || D === void 0 || D.forEach((I) => this.addKeyword(I));
@@ -12798,8 +12798,8 @@ function fl() {
   const e = ds(), t = kt(), a = Ne(), n = Lt(), l = hs(), r = ke(), i = {
     keyword: "$ref",
     schemaType: "string",
-    code(c) {
-      const { gen: s, schema: d, it: f } = c, { baseId: m, schemaEnv: y, validateName: v, opts: h, self: g } = f, { root: p } = y;
+    code(u) {
+      const { gen: s, schema: d, it: f } = u, { baseId: m, schemaEnv: y, validateName: v, opts: h, self: g } = f, { root: p } = y;
       if ((d === "#" || d === "#/") && m === p.baseId)
         return b();
       const E = l.resolveRef.call(g, p, m, d);
@@ -12810,46 +12810,46 @@ function fl() {
       return _(E);
       function b() {
         if (y === p)
-          return o(c, v, y, y.$async);
+          return o(u, v, y, y.$async);
         const w = s.scopeValue("root", { ref: p });
-        return o(c, (0, a._)`${w}.validate`, p, p.$async);
+        return o(u, (0, a._)`${w}.validate`, p, p.$async);
       }
       function $(w) {
-        const T = u(c, w);
-        o(c, T, w, w.$async);
+        const T = c(u, w);
+        o(u, T, w, w.$async);
       }
       function _(w) {
-        const T = s.scopeValue("schema", h.code.source === !0 ? { ref: w, code: (0, a.stringify)(w) } : { ref: w }), P = s.name("valid"), G = c.subschema({
+        const T = s.scopeValue("schema", h.code.source === !0 ? { ref: w, code: (0, a.stringify)(w) } : { ref: w }), P = s.name("valid"), G = u.subschema({
           schema: w,
           dataTypes: [],
           schemaPath: a.nil,
           topSchemaRef: T,
           errSchemaPath: d
         }, P);
-        c.mergeEvaluated(G), c.ok(P);
+        u.mergeEvaluated(G), u.ok(P);
       }
     }
   };
-  function u(c, s) {
-    const { gen: d } = c;
+  function c(u, s) {
+    const { gen: d } = u;
     return s.validate ? d.scopeValue("validate", { ref: s.validate }) : (0, a._)`${d.scopeValue("wrapper", { ref: s })}.validate`;
   }
-  sr.getValidate = u;
-  function o(c, s, d, f) {
-    const { gen: m, it: y } = c, { allErrors: v, schemaEnv: h, opts: g } = y, p = g.passContext ? n.default.this : a.nil;
+  sr.getValidate = c;
+  function o(u, s, d, f) {
+    const { gen: m, it: y } = u, { allErrors: v, schemaEnv: h, opts: g } = y, p = g.passContext ? n.default.this : a.nil;
     f ? E() : b();
     function E() {
       if (!h.$async)
         throw new Error("async schema referenced by sync schema");
       const w = m.let("valid");
       m.try(() => {
-        m.code((0, a._)`await ${(0, t.callValidateCode)(c, s, p)}`), _(s), v || m.assign(w, !0);
+        m.code((0, a._)`await ${(0, t.callValidateCode)(u, s, p)}`), _(s), v || m.assign(w, !0);
       }, (T) => {
         m.if((0, a._)`!(${T} instanceof ${y.ValidationError})`, () => m.throw(T)), $(T), v || m.assign(w, !1);
-      }), c.ok(w);
+      }), u.ok(w);
     }
     function b() {
-      c.result((0, t.callValidateCode)(c, s, p), () => _(s), () => $(s));
+      u.result((0, t.callValidateCode)(u, s, p), () => _(s), () => $(s));
     }
     function $(w) {
       const T = (0, a._)`${w}.errors`;
@@ -12913,8 +12913,8 @@ function XE() {
     $data: !0,
     error: n,
     code(r) {
-      const { keyword: i, data: u, schemaCode: o } = r;
-      r.fail$data((0, e._)`${u} ${a[i].fail} ${o} || isNaN(${u})`);
+      const { keyword: i, data: c, schemaCode: o } = r;
+      r.fail$data((0, e._)`${c} ${a[i].fail} ${o} || isNaN(${c})`);
     }
   };
   return mi.default = l, mi;
@@ -12933,8 +12933,8 @@ function WE() {
       params: ({ schemaCode: n }) => (0, e._)`{multipleOf: ${n}}`
     },
     code(n) {
-      const { gen: l, data: r, schemaCode: i, it: u } = n, o = u.opts.multipleOfPrecision, c = l.let("res"), s = o ? (0, e._)`Math.abs(Math.round(${c}) - ${c}) > 1e-${o}` : (0, e._)`${c} !== parseInt(${c})`;
-      n.fail$data((0, e._)`(${i} === 0 || (${c} = ${r}/${i}, ${s}))`);
+      const { gen: l, data: r, schemaCode: i, it: c } = n, o = c.opts.multipleOfPrecision, u = l.let("res"), s = o ? (0, e._)`Math.abs(Math.round(${u}) - ${u}) > 1e-${o}` : (0, e._)`${u} !== parseInt(${u})`;
+      n.fail$data((0, e._)`(${i} === 0 || (${u} = ${r}/${i}, ${s}))`);
     }
   };
   return gi.default = a, gi;
@@ -12963,13 +12963,13 @@ function JE() {
     $data: !0,
     error: {
       message({ keyword: r, schemaCode: i }) {
-        const u = r === "maxLength" ? "more" : "fewer";
-        return (0, e.str)`must NOT have ${u} than ${i} characters`;
+        const c = r === "maxLength" ? "more" : "fewer";
+        return (0, e.str)`must NOT have ${c} than ${i} characters`;
       },
       params: ({ schemaCode: r }) => (0, e._)`{limit: ${r}}`
     },
     code(r) {
-      const { keyword: i, data: u, schemaCode: o, it: c } = r, s = i === "maxLength" ? e.operators.GT : e.operators.LT, d = c.opts.unicode === !1 ? (0, e._)`${u}.length` : (0, e._)`${(0, t.useFunc)(r.gen, a.default)}(${u})`;
+      const { keyword: i, data: c, schemaCode: o, it: u } = r, s = i === "maxLength" ? e.operators.GT : e.operators.LT, d = u.opts.unicode === !1 ? (0, e._)`${c}.length` : (0, e._)`${(0, t.useFunc)(r.gen, a.default)}(${c})`;
       r.fail$data((0, e._)`${d} ${s} ${o}`);
     }
   };
@@ -12989,7 +12989,7 @@ function QE() {
       params: ({ schemaCode: l }) => (0, t._)`{pattern: ${l}}`
     },
     code(l) {
-      const { data: r, $data: i, schema: u, schemaCode: o, it: c } = l, s = c.opts.unicodeRegExp ? "u" : "", d = i ? (0, t._)`(new RegExp(${o}, ${s}))` : (0, e.usePattern)(l, u);
+      const { data: r, $data: i, schema: c, schemaCode: o, it: u } = l, s = u.opts.unicodeRegExp ? "u" : "", d = i ? (0, t._)`(new RegExp(${o}, ${s}))` : (0, e.usePattern)(l, c);
       l.fail$data((0, t._)`!${d}.test(${r})`);
     }
   };
@@ -13012,8 +13012,8 @@ function ZE() {
       params: ({ schemaCode: n }) => (0, e._)`{limit: ${n}}`
     },
     code(n) {
-      const { keyword: l, data: r, schemaCode: i } = n, u = l === "maxProperties" ? e.operators.GT : e.operators.LT;
-      n.fail$data((0, e._)`Object.keys(${r}).length ${u} ${i}`);
+      const { keyword: l, data: r, schemaCode: i } = n, c = l === "maxProperties" ? e.operators.GT : e.operators.LT;
+      n.fail$data((0, e._)`Object.keys(${r}).length ${c} ${i}`);
     }
   };
   return Ei.default = a, Ei;
@@ -13032,13 +13032,13 @@ function ew() {
       params: ({ params: { missingProperty: r } }) => (0, t._)`{missingProperty: ${r}}`
     },
     code(r) {
-      const { gen: i, schema: u, schemaCode: o, data: c, $data: s, it: d } = r, { opts: f } = d;
-      if (!s && u.length === 0)
+      const { gen: i, schema: c, schemaCode: o, data: u, $data: s, it: d } = r, { opts: f } = d;
+      if (!s && c.length === 0)
         return;
-      const m = u.length >= f.loopRequired;
+      const m = c.length >= f.loopRequired;
       if (d.allErrors ? y() : v(), f.strictRequired) {
         const p = r.parentSchema.properties, { definedProperties: E } = r.it;
-        for (const b of u)
+        for (const b of c)
           if (p?.[b] === void 0 && !E.has(b)) {
             const $ = d.schemaEnv.baseId + d.errSchemaPath, _ = `required property "${b}" is not defined at "${$}" (strictRequired)`;
             (0, a.checkStrictMode)(d, _, d.opts.strictRequired);
@@ -13048,7 +13048,7 @@ function ew() {
         if (m || s)
           r.block$data(t.nil, h);
         else
-          for (const p of u)
+          for (const p of c)
             (0, e.checkReportMissingProp)(r, p);
       }
       function v() {
@@ -13057,16 +13057,16 @@ function ew() {
           const E = i.let("valid", !0);
           r.block$data(E, () => g(p, E)), r.ok(E);
         } else
-          i.if((0, e.checkMissingProp)(r, u, p)), (0, e.reportMissingProp)(r, p), i.else();
+          i.if((0, e.checkMissingProp)(r, c, p)), (0, e.reportMissingProp)(r, p), i.else();
       }
       function h() {
         i.forOf("prop", o, (p) => {
-          r.setParams({ missingProperty: p }), i.if((0, e.noPropertyInData)(i, c, p, f.ownProperties), () => r.error());
+          r.setParams({ missingProperty: p }), i.if((0, e.noPropertyInData)(i, u, p, f.ownProperties), () => r.error());
         });
       }
       function g(p, E) {
         r.setParams({ missingProperty: p }), i.forOf(p, o, () => {
-          i.assign(E, (0, e.propertyInData)(i, c, p, f.ownProperties)), i.if((0, t.not)(E), () => {
+          i.assign(E, (0, e.propertyInData)(i, u, p, f.ownProperties)), i.if((0, t.not)(E), () => {
             r.error(), i.break();
           });
         }, t.nil);
@@ -13092,8 +13092,8 @@ function tw() {
       params: ({ schemaCode: n }) => (0, e._)`{limit: ${n}}`
     },
     code(n) {
-      const { keyword: l, data: r, schemaCode: i } = n, u = l === "maxItems" ? e.operators.GT : e.operators.LT;
-      n.fail$data((0, e._)`${r}.length ${u} ${i}`);
+      const { keyword: l, data: r, schemaCode: i } = n, c = l === "maxItems" ? e.operators.GT : e.operators.LT;
+      n.fail$data((0, e._)`${r}.length ${c} ${i}`);
     }
   };
   return $i.default = a, $i;
@@ -13115,34 +13115,34 @@ function rw() {
     schemaType: "boolean",
     $data: !0,
     error: {
-      message: ({ params: { i, j: u } }) => (0, t.str)`must NOT have duplicate items (items ## ${u} and ${i} are identical)`,
-      params: ({ params: { i, j: u } }) => (0, t._)`{i: ${i}, j: ${u}}`
+      message: ({ params: { i, j: c } }) => (0, t.str)`must NOT have duplicate items (items ## ${c} and ${i} are identical)`,
+      params: ({ params: { i, j: c } }) => (0, t._)`{i: ${i}, j: ${c}}`
     },
     code(i) {
-      const { gen: u, data: o, $data: c, schema: s, parentSchema: d, schemaCode: f, it: m } = i;
-      if (!c && !s)
+      const { gen: c, data: o, $data: u, schema: s, parentSchema: d, schemaCode: f, it: m } = i;
+      if (!u && !s)
         return;
-      const y = u.let("valid"), v = d.items ? (0, e.getSchemaTypes)(d.items) : [];
+      const y = c.let("valid"), v = d.items ? (0, e.getSchemaTypes)(d.items) : [];
       i.block$data(y, h, (0, t._)`${f} === false`), i.ok(y);
       function h() {
-        const b = u.let("i", (0, t._)`${o}.length`), $ = u.let("j");
-        i.setParams({ i: b, j: $ }), u.assign(y, !0), u.if((0, t._)`${b} > 1`, () => (g() ? p : E)(b, $));
+        const b = c.let("i", (0, t._)`${o}.length`), $ = c.let("j");
+        i.setParams({ i: b, j: $ }), c.assign(y, !0), c.if((0, t._)`${b} > 1`, () => (g() ? p : E)(b, $));
       }
       function g() {
         return v.length > 0 && !v.some((b) => b === "object" || b === "array");
       }
       function p(b, $) {
-        const _ = u.name("item"), w = (0, e.checkDataTypes)(v, _, m.opts.strictNumbers, e.DataType.Wrong), T = u.const("indices", (0, t._)`{}`);
-        u.for((0, t._)`;${b}--;`, () => {
-          u.let(_, (0, t._)`${o}[${b}]`), u.if(w, (0, t._)`continue`), v.length > 1 && u.if((0, t._)`typeof ${_} == "string"`, (0, t._)`${_} += "_"`), u.if((0, t._)`typeof ${T}[${_}] == "number"`, () => {
-            u.assign($, (0, t._)`${T}[${_}]`), i.error(), u.assign(y, !1).break();
+        const _ = c.name("item"), w = (0, e.checkDataTypes)(v, _, m.opts.strictNumbers, e.DataType.Wrong), T = c.const("indices", (0, t._)`{}`);
+        c.for((0, t._)`;${b}--;`, () => {
+          c.let(_, (0, t._)`${o}[${b}]`), c.if(w, (0, t._)`continue`), v.length > 1 && c.if((0, t._)`typeof ${_} == "string"`, (0, t._)`${_} += "_"`), c.if((0, t._)`typeof ${T}[${_}] == "number"`, () => {
+            c.assign($, (0, t._)`${T}[${_}]`), i.error(), c.assign(y, !1).break();
           }).code((0, t._)`${T}[${_}] = ${b}`);
         });
       }
       function E(b, $) {
-        const _ = (0, a.useFunc)(u, n.default), w = u.name("outer");
-        u.label(w).for((0, t._)`;${b}--;`, () => u.for((0, t._)`${$} = ${b}; ${$}--;`, () => u.if((0, t._)`${_}(${o}[${b}], ${o}[${$}])`, () => {
-          i.error(), u.assign(y, !1).break(w);
+        const _ = (0, a.useFunc)(c, n.default), w = c.name("outer");
+        c.label(w).for((0, t._)`;${b}--;`, () => c.for((0, t._)`${$} = ${b}; ${$}--;`, () => c.if((0, t._)`${_}(${o}[${b}], ${o}[${$}])`, () => {
+          i.error(), c.assign(y, !1).break(w);
         })));
       }
     }
@@ -13161,8 +13161,8 @@ function nw() {
       params: ({ schemaCode: r }) => (0, e._)`{allowedValue: ${r}}`
     },
     code(r) {
-      const { gen: i, data: u, $data: o, schemaCode: c, schema: s } = r;
-      o || s && typeof s == "object" ? r.fail$data((0, e._)`!${(0, t.useFunc)(i, a.default)}(${u}, ${c})`) : r.fail((0, e._)`${s} !== ${u}`);
+      const { gen: i, data: c, $data: o, schemaCode: u, schema: s } = r;
+      o || s && typeof s == "object" ? r.fail$data((0, e._)`!${(0, t.useFunc)(i, a.default)}(${c}, ${u})`) : r.fail((0, e._)`${s} !== ${c}`);
     }
   };
   return Ri.default = l, Ri;
@@ -13180,28 +13180,28 @@ function iw() {
       params: ({ schemaCode: r }) => (0, e._)`{allowedValues: ${r}}`
     },
     code(r) {
-      const { gen: i, data: u, $data: o, schema: c, schemaCode: s, it: d } = r;
-      if (!o && c.length === 0)
+      const { gen: i, data: c, $data: o, schema: u, schemaCode: s, it: d } = r;
+      if (!o && u.length === 0)
         throw new Error("enum must have non-empty array");
-      const f = c.length >= d.opts.loopEnum;
+      const f = u.length >= d.opts.loopEnum;
       let m;
       const y = () => m ?? (m = (0, t.useFunc)(i, a.default));
       let v;
       if (f || o)
         v = i.let("valid"), r.block$data(v, h);
       else {
-        if (!Array.isArray(c))
+        if (!Array.isArray(u))
           throw new Error("ajv implementation error");
         const p = i.const("vSchema", s);
-        v = (0, e.or)(...c.map((E, b) => g(p, b)));
+        v = (0, e.or)(...u.map((E, b) => g(p, b)));
       }
       r.pass(v);
       function h() {
-        i.assign(v, !1), i.forOf("v", s, (p) => i.if((0, e._)`${y()}(${u}, ${p})`, () => i.assign(v, !0).break()));
+        i.assign(v, !1), i.forOf("v", s, (p) => i.if((0, e._)`${y()}(${c}, ${p})`, () => i.assign(v, !0).break()));
       }
       function g(p, E) {
-        const b = c[E];
-        return typeof b == "object" && b !== null ? (0, e._)`${y()}(${u}, ${p}[${E}])` : (0, e._)`${u} === ${b}`;
+        const b = u[E];
+        return typeof b == "object" && b !== null ? (0, e._)`${y()}(${c}, ${p}[${E}])` : (0, e._)`${c} === ${b}`;
       }
     }
   };
@@ -13211,7 +13211,7 @@ var Cp;
 function aw() {
   if (Cp) return pi;
   Cp = 1, Object.defineProperty(pi, "__esModule", { value: !0 });
-  const e = XE(), t = WE(), a = JE(), n = QE(), l = ZE(), r = ew(), i = tw(), u = rw(), o = nw(), c = iw(), s = [
+  const e = XE(), t = WE(), a = JE(), n = QE(), l = ZE(), r = ew(), i = tw(), c = rw(), o = nw(), u = iw(), s = [
     // number
     e.default,
     t.default,
@@ -13223,12 +13223,12 @@ function aw() {
     r.default,
     // array
     i.default,
-    u.default,
+    c.default,
     // any
     { keyword: "type", schemaType: ["string", "array"] },
     { keyword: "nullable", schemaType: "boolean" },
     o.default,
-    c.default
+    u.default
   ];
   return pi.default = s, pi;
 }
@@ -13246,27 +13246,27 @@ function v0() {
       params: ({ params: { len: r } }) => (0, e._)`{limit: ${r}}`
     },
     code(r) {
-      const { parentSchema: i, it: u } = r, { items: o } = i;
+      const { parentSchema: i, it: c } = r, { items: o } = i;
       if (!Array.isArray(o)) {
-        (0, t.checkStrictMode)(u, '"additionalItems" is ignored when "items" is not an array of schemas');
+        (0, t.checkStrictMode)(c, '"additionalItems" is ignored when "items" is not an array of schemas');
         return;
       }
       l(r, o);
     }
   };
   function l(r, i) {
-    const { gen: u, schema: o, data: c, keyword: s, it: d } = r;
+    const { gen: c, schema: o, data: u, keyword: s, it: d } = r;
     d.items = !0;
-    const f = u.const("len", (0, e._)`${c}.length`);
+    const f = c.const("len", (0, e._)`${u}.length`);
     if (o === !1)
       r.setParams({ len: i.length }), r.pass((0, e._)`${f} <= ${i.length}`);
     else if (typeof o == "object" && !(0, t.alwaysValidSchema)(d, o)) {
-      const y = u.var("valid", (0, e._)`${f} <= ${i.length}`);
-      u.if((0, e.not)(y), () => m(y)), r.ok(y);
+      const y = c.var("valid", (0, e._)`${f} <= ${i.length}`);
+      c.if((0, e.not)(y), () => m(y)), r.ok(y);
     }
     function m(y) {
-      u.forRange("i", i.length, f, (v) => {
-        r.subschema({ keyword: s, dataProp: v, dataPropType: t.Type.Num }, y), d.allErrors || u.if((0, e.not)(y), () => u.break());
+      c.forRange("i", i.length, f, (v) => {
+        r.subschema({ keyword: s, dataProp: v, dataPropType: t.Type.Num }, y), d.allErrors || c.if((0, e.not)(y), () => c.break());
       });
     }
   }
@@ -13282,17 +13282,17 @@ function _0() {
     schemaType: ["object", "array", "boolean"],
     before: "uniqueItems",
     code(r) {
-      const { schema: i, it: u } = r;
+      const { schema: i, it: c } = r;
       if (Array.isArray(i))
         return l(r, "additionalItems", i);
-      u.items = !0, !(0, t.alwaysValidSchema)(u, i) && r.ok((0, a.validateArray)(r));
+      c.items = !0, !(0, t.alwaysValidSchema)(c, i) && r.ok((0, a.validateArray)(r));
     }
   };
-  function l(r, i, u = r.schema) {
-    const { gen: o, parentSchema: c, data: s, keyword: d, it: f } = r;
-    v(c), f.opts.unevaluated && u.length && f.items !== !0 && (f.items = t.mergeEvaluated.items(o, u.length, f.items));
+  function l(r, i, c = r.schema) {
+    const { gen: o, parentSchema: u, data: s, keyword: d, it: f } = r;
+    v(u), f.opts.unevaluated && c.length && f.items !== !0 && (f.items = t.mergeEvaluated.items(o, c.length, f.items));
     const m = o.name("valid"), y = o.const("len", (0, e._)`${s}.length`);
-    u.forEach((h, g) => {
+    c.forEach((h, g) => {
       (0, t.alwaysValidSchema)(f, h) || (o.if((0, e._)`${y} > ${g}`, () => r.subschema({
         keyword: d,
         schemaProp: g,
@@ -13300,7 +13300,7 @@ function _0() {
       }, m)), r.ok(m));
     });
     function v(h) {
-      const { opts: g, errSchemaPath: p } = f, E = u.length, b = E === h.minItems && (E === h.maxItems || h[i] === !1);
+      const { opts: g, errSchemaPath: p } = f, E = c.length, b = E === h.minItems && (E === h.maxItems || h[i] === !1);
       if (g.strictTuples && !b) {
         const $ = `"${d}" is ${E}-tuple, but minItems or maxItems/${i} are not specified or different at path "${p}"`;
         (0, t.checkStrictMode)(f, $, g.strictTuples);
@@ -13336,8 +13336,8 @@ function ow() {
       params: ({ params: { len: i } }) => (0, e._)`{limit: ${i}}`
     },
     code(i) {
-      const { schema: u, parentSchema: o, it: c } = i, { prefixItems: s } = o;
-      c.items = !0, !(0, t.alwaysValidSchema)(c, u) && (s ? (0, n.validateAdditionalItems)(i, s) : i.ok((0, a.validateArray)(i)));
+      const { schema: c, parentSchema: o, it: u } = i, { prefixItems: s } = o;
+      u.items = !0, !(0, t.alwaysValidSchema)(u, c) && (s ? (0, n.validateAdditionalItems)(i, s) : i.ok((0, a.validateArray)(i)));
     }
   };
   return Ii.default = r, Ii;
@@ -13357,25 +13357,25 @@ function cw() {
       params: ({ params: { min: l, max: r } }) => r === void 0 ? (0, e._)`{minContains: ${l}}` : (0, e._)`{minContains: ${l}, maxContains: ${r}}`
     },
     code(l) {
-      const { gen: r, schema: i, parentSchema: u, data: o, it: c } = l;
+      const { gen: r, schema: i, parentSchema: c, data: o, it: u } = l;
       let s, d;
-      const { minContains: f, maxContains: m } = u;
-      c.opts.next ? (s = f === void 0 ? 1 : f, d = m) : s = 1;
+      const { minContains: f, maxContains: m } = c;
+      u.opts.next ? (s = f === void 0 ? 1 : f, d = m) : s = 1;
       const y = r.const("len", (0, e._)`${o}.length`);
       if (l.setParams({ min: s, max: d }), d === void 0 && s === 0) {
-        (0, t.checkStrictMode)(c, '"minContains" == 0 without "maxContains": "contains" keyword ignored');
+        (0, t.checkStrictMode)(u, '"minContains" == 0 without "maxContains": "contains" keyword ignored');
         return;
       }
       if (d !== void 0 && s > d) {
-        (0, t.checkStrictMode)(c, '"minContains" > "maxContains" is always invalid'), l.fail();
+        (0, t.checkStrictMode)(u, '"minContains" > "maxContains" is always invalid'), l.fail();
         return;
       }
-      if ((0, t.alwaysValidSchema)(c, i)) {
+      if ((0, t.alwaysValidSchema)(u, i)) {
         let E = (0, e._)`${y} >= ${s}`;
         d !== void 0 && (E = (0, e._)`${E} && ${y} <= ${d}`), l.pass(E);
         return;
       }
-      c.items = !0;
+      u.items = !0;
       const v = r.name("valid");
       d === void 0 && s === 1 ? g(v, () => r.if(v, () => r.break())) : s === 0 ? (r.let(v, !0), d !== void 0 && r.if((0, e._)`${o}.length > 0`, h)) : (r.let(v, !1), h()), l.result(v, () => l.reset());
       function h() {
@@ -13405,13 +13405,13 @@ function hl() {
     Object.defineProperty(e, "__esModule", { value: !0 }), e.validateSchemaDeps = e.validatePropertyDeps = e.error = void 0;
     const t = Ne(), a = ke(), n = kt();
     e.error = {
-      message: ({ params: { property: o, depsCount: c, deps: s } }) => {
-        const d = c === 1 ? "property" : "properties";
+      message: ({ params: { property: o, depsCount: u, deps: s } }) => {
+        const d = u === 1 ? "property" : "properties";
         return (0, t.str)`must have ${d} ${s} when property ${o} is present`;
       },
-      params: ({ params: { property: o, depsCount: c, deps: s, missingProperty: d } }) => (0, t._)`{property: ${o},
+      params: ({ params: { property: o, depsCount: u, deps: s, missingProperty: d } }) => (0, t._)`{property: ${o},
     missingProperty: ${d},
-    depsCount: ${c},
+    depsCount: ${u},
     deps: ${s}}`
       // TODO change to reference
     };
@@ -13421,27 +13421,27 @@ function hl() {
       schemaType: "object",
       error: e.error,
       code(o) {
-        const [c, s] = r(o);
-        i(o, c), u(o, s);
+        const [u, s] = r(o);
+        i(o, u), c(o, s);
       }
     };
     function r({ schema: o }) {
-      const c = {}, s = {};
+      const u = {}, s = {};
       for (const d in o) {
         if (d === "__proto__")
           continue;
-        const f = Array.isArray(o[d]) ? c : s;
+        const f = Array.isArray(o[d]) ? u : s;
         f[d] = o[d];
       }
-      return [c, s];
+      return [u, s];
     }
-    function i(o, c = o.schema) {
+    function i(o, u = o.schema) {
       const { gen: s, data: d, it: f } = o;
-      if (Object.keys(c).length === 0)
+      if (Object.keys(u).length === 0)
         return;
       const m = s.let("missing");
-      for (const y in c) {
-        const v = c[y];
+      for (const y in u) {
+        const v = u[y];
         if (v.length === 0)
           continue;
         const h = (0, n.propertyInData)(s, d, y, f.opts.ownProperties);
@@ -13456,10 +13456,10 @@ function hl() {
       }
     }
     e.validatePropertyDeps = i;
-    function u(o, c = o.schema) {
+    function c(o, u = o.schema) {
       const { gen: s, data: d, keyword: f, it: m } = o, y = s.name("valid");
-      for (const v in c)
-        (0, a.alwaysValidSchema)(m, c[v]) || (s.if(
+      for (const v in u)
+        (0, a.alwaysValidSchema)(m, u[v]) || (s.if(
           (0, n.propertyInData)(s, d, v, m.opts.ownProperties),
           () => {
             const h = o.subschema({ keyword: f, schemaProp: v }, y);
@@ -13469,7 +13469,7 @@ function hl() {
           // TODO var
         ), o.ok(y));
     }
-    e.validateSchemaDeps = u, e.default = l;
+    e.validateSchemaDeps = c, e.default = l;
   })(Fc)), Fc;
 }
 var Ai = {}, jp;
@@ -13485,21 +13485,21 @@ function uw() {
       params: ({ params: l }) => (0, e._)`{propertyName: ${l.propertyName}}`
     },
     code(l) {
-      const { gen: r, schema: i, data: u, it: o } = l;
+      const { gen: r, schema: i, data: c, it: o } = l;
       if ((0, t.alwaysValidSchema)(o, i))
         return;
-      const c = r.name("valid");
-      r.forIn("key", u, (s) => {
+      const u = r.name("valid");
+      r.forIn("key", c, (s) => {
         l.setParams({ propertyName: s }), l.subschema({
           keyword: "propertyNames",
           data: s,
           dataTypes: ["string"],
           propertyName: s,
           compositeRule: !0
-        }, c), r.if((0, e.not)(c), () => {
+        }, u), r.if((0, e.not)(u), () => {
           l.error(!0), o.allErrors || r.break();
         });
-      }), l.ok(c);
+      }), l.ok(u);
     }
   };
   return Ai.default = n, Ai;
@@ -13519,29 +13519,29 @@ function E0() {
       params: ({ params: i }) => (0, t._)`{additionalProperty: ${i.additionalProperty}}`
     },
     code(i) {
-      const { gen: u, schema: o, parentSchema: c, data: s, errsCount: d, it: f } = i;
+      const { gen: c, schema: o, parentSchema: u, data: s, errsCount: d, it: f } = i;
       if (!d)
         throw new Error("ajv implementation error");
       const { allErrors: m, opts: y } = f;
       if (f.props = !0, y.removeAdditional !== "all" && (0, n.alwaysValidSchema)(f, o))
         return;
-      const v = (0, e.allSchemaProperties)(c.properties), h = (0, e.allSchemaProperties)(c.patternProperties);
+      const v = (0, e.allSchemaProperties)(u.properties), h = (0, e.allSchemaProperties)(u.patternProperties);
       g(), i.ok((0, t._)`${d} === ${a.default.errors}`);
       function g() {
-        u.forIn("key", s, (_) => {
-          !v.length && !h.length ? b(_) : u.if(p(_), () => b(_));
+        c.forIn("key", s, (_) => {
+          !v.length && !h.length ? b(_) : c.if(p(_), () => b(_));
         });
       }
       function p(_) {
         let w;
         if (v.length > 8) {
-          const T = (0, n.schemaRefOrVal)(f, c.properties, "properties");
-          w = (0, e.isOwnProperty)(u, T, _);
+          const T = (0, n.schemaRefOrVal)(f, u.properties, "properties");
+          w = (0, e.isOwnProperty)(c, T, _);
         } else v.length ? w = (0, t.or)(...v.map((T) => (0, t._)`${_} === ${T}`)) : w = t.nil;
         return h.length && (w = (0, t.or)(w, ...h.map((T) => (0, t._)`${(0, e.usePattern)(i, T)}.test(${_})`))), (0, t.not)(w);
       }
       function E(_) {
-        u.code((0, t._)`delete ${s}[${_}]`);
+        c.code((0, t._)`delete ${s}[${_}]`);
       }
       function b(_) {
         if (y.removeAdditional === "all" || y.removeAdditional && o === !1) {
@@ -13549,14 +13549,14 @@ function E0() {
           return;
         }
         if (o === !1) {
-          i.setParams({ additionalProperty: _ }), i.error(), m || u.break();
+          i.setParams({ additionalProperty: _ }), i.error(), m || c.break();
           return;
         }
         if (typeof o == "object" && !(0, n.alwaysValidSchema)(f, o)) {
-          const w = u.name("valid");
-          y.removeAdditional === "failing" ? ($(_, w, !1), u.if((0, t.not)(w), () => {
+          const w = c.name("valid");
+          y.removeAdditional === "failing" ? ($(_, w, !1), c.if((0, t.not)(w), () => {
             i.reset(), E(_);
-          })) : ($(_, w), m || u.if((0, t.not)(w), () => u.break()));
+          })) : ($(_, w), m || c.if((0, t.not)(w), () => c.break()));
         }
       }
       function $(_, w, T) {
@@ -13584,20 +13584,20 @@ function lw() {
     type: "object",
     schemaType: "object",
     code(r) {
-      const { gen: i, schema: u, parentSchema: o, data: c, it: s } = r;
+      const { gen: i, schema: c, parentSchema: o, data: u, it: s } = r;
       s.opts.removeAdditional === "all" && o.additionalProperties === void 0 && n.default.code(new e.KeywordCxt(s, n.default, "additionalProperties"));
-      const d = (0, t.allSchemaProperties)(u);
+      const d = (0, t.allSchemaProperties)(c);
       for (const h of d)
         s.definedProperties.add(h);
       s.opts.unevaluated && d.length && s.props !== !0 && (s.props = a.mergeEvaluated.props(i, (0, a.toHash)(d), s.props));
-      const f = d.filter((h) => !(0, a.alwaysValidSchema)(s, u[h]));
+      const f = d.filter((h) => !(0, a.alwaysValidSchema)(s, c[h]));
       if (f.length === 0)
         return;
       const m = i.name("valid");
       for (const h of f)
-        y(h) ? v(h) : (i.if((0, t.propertyInData)(i, c, h, s.opts.ownProperties)), v(h), s.allErrors || i.else().var(m, !0), i.endIf()), r.it.definedProperties.add(h), r.ok(m);
+        y(h) ? v(h) : (i.if((0, t.propertyInData)(i, u, h, s.opts.ownProperties)), v(h), s.allErrors || i.else().var(m, !0), i.endIf()), r.it.definedProperties.add(h), r.ok(m);
       function y(h) {
-        return s.opts.useDefaults && !s.compositeRule && u[h].default !== void 0;
+        return s.opts.useDefaults && !s.compositeRule && c[h].default !== void 0;
       }
       function v(h) {
         r.subschema({
@@ -13619,10 +13619,10 @@ function fw() {
     type: "object",
     schemaType: "object",
     code(r) {
-      const { gen: i, schema: u, data: o, parentSchema: c, it: s } = r, { opts: d } = s, f = (0, e.allSchemaProperties)(u), m = f.filter((b) => (0, a.alwaysValidSchema)(s, u[b]));
+      const { gen: i, schema: c, data: o, parentSchema: u, it: s } = r, { opts: d } = s, f = (0, e.allSchemaProperties)(c), m = f.filter((b) => (0, a.alwaysValidSchema)(s, c[b]));
       if (f.length === 0 || m.length === f.length && (!s.opts.unevaluated || s.props === !0))
         return;
-      const y = d.strictSchema && !d.allowMatchingProperties && c.properties, v = i.name("valid");
+      const y = d.strictSchema && !d.allowMatchingProperties && u.properties, v = i.name("valid");
       s.props !== !0 && !(s.props instanceof t.Name) && (s.props = (0, n.evaluatedPropsToName)(i, s.props));
       const { props: h } = s;
       g();
@@ -13703,15 +13703,15 @@ function pw() {
       params: ({ params: l }) => (0, e._)`{passingSchemas: ${l.passing}}`
     },
     code(l) {
-      const { gen: r, schema: i, parentSchema: u, it: o } = l;
+      const { gen: r, schema: i, parentSchema: c, it: o } = l;
       if (!Array.isArray(i))
         throw new Error("ajv implementation error");
-      if (o.opts.discriminator && u.discriminator)
+      if (o.opts.discriminator && c.discriminator)
         return;
-      const c = i, s = r.let("valid", !1), d = r.let("passing", null), f = r.name("_valid");
+      const u = i, s = r.let("valid", !1), d = r.let("passing", null), f = r.name("_valid");
       l.setParams({ passing: d }), r.block(m), l.result(s, () => l.reset(), () => l.error(!0));
       function m() {
-        c.forEach((y, v) => {
+        u.forEach((y, v) => {
           let h;
           (0, t.alwaysValidSchema)(o, y) ? r.var(f, !0) : h = l.subschema({
             keyword: "oneOf",
@@ -13738,11 +13738,11 @@ function mw() {
       if (!Array.isArray(l))
         throw new Error("ajv implementation error");
       const i = n.name("valid");
-      l.forEach((u, o) => {
-        if ((0, e.alwaysValidSchema)(r, u))
+      l.forEach((c, o) => {
+        if ((0, e.alwaysValidSchema)(r, c))
           return;
-        const c = a.subschema({ keyword: "allOf", schemaProp: o }, i);
-        a.ok(i), a.mergeEvaluated(c);
+        const u = a.subschema({ keyword: "allOf", schemaProp: o }, i);
+        a.ok(i), a.mergeEvaluated(u);
       });
     }
   };
@@ -13761,16 +13761,16 @@ function gw() {
       params: ({ params: r }) => (0, e._)`{failingKeyword: ${r.ifClause}}`
     },
     code(r) {
-      const { gen: i, parentSchema: u, it: o } = r;
-      u.then === void 0 && u.else === void 0 && (0, t.checkStrictMode)(o, '"if" without "then" and "else" is ignored');
-      const c = l(o, "then"), s = l(o, "else");
-      if (!c && !s)
+      const { gen: i, parentSchema: c, it: o } = r;
+      c.then === void 0 && c.else === void 0 && (0, t.checkStrictMode)(o, '"if" without "then" and "else" is ignored');
+      const u = l(o, "then"), s = l(o, "else");
+      if (!u && !s)
         return;
       const d = i.let("valid", !0), f = i.name("_valid");
-      if (m(), r.reset(), c && s) {
+      if (m(), r.reset(), u && s) {
         const v = i.let("ifClause");
         r.setParams({ ifClause: v }), i.if(f, y("then", v), y("else", v));
-      } else c ? i.if(f, y("then")) : i.if((0, e.not)(f), y("else"));
+      } else u ? i.if(f, y("then")) : i.if((0, e.not)(f), y("else"));
       r.pass(d, () => r.error(!0));
       function m() {
         const v = r.subschema({
@@ -13790,8 +13790,8 @@ function gw() {
     }
   };
   function l(r, i) {
-    const u = r.schema[i];
-    return u !== void 0 && !(0, t.alwaysValidSchema)(r, u);
+    const c = r.schema[i];
+    return c !== void 0 && !(0, t.alwaysValidSchema)(r, c);
   }
   return ji.default = n, ji;
 }
@@ -13812,7 +13812,7 @@ var Wp;
 function vw() {
   if (Wp) return Pi;
   Wp = 1, Object.defineProperty(Pi, "__esModule", { value: !0 });
-  const e = v0(), t = sw(), a = _0(), n = ow(), l = cw(), r = hl(), i = uw(), u = E0(), o = lw(), c = fw(), s = dw(), d = hw(), f = pw(), m = mw(), y = gw(), v = yw();
+  const e = v0(), t = sw(), a = _0(), n = ow(), l = cw(), r = hl(), i = uw(), c = E0(), o = lw(), u = fw(), s = dw(), d = hw(), f = pw(), m = mw(), y = gw(), v = yw();
   function h(g = !1) {
     const p = [
       // any
@@ -13824,10 +13824,10 @@ function vw() {
       v.default,
       // object
       i.default,
-      u.default,
+      c.default,
       r.default,
       o.default,
-      c.default
+      u.default
     ];
     return g ? p.push(t.default, n.default) : p.push(e.default, a.default), p.push(l.default), p;
   }
@@ -13840,18 +13840,18 @@ function w0() {
   const e = Ne(), t = Lt(), a = hs(), n = fl(), l = {
     keyword: "$dynamicAnchor",
     schemaType: "string",
-    code: (u) => r(u, u.schema)
+    code: (c) => r(c, c.schema)
   };
-  function r(u, o) {
-    const { gen: c, it: s } = u;
+  function r(c, o) {
+    const { gen: u, it: s } = c;
     s.schemaEnv.root.dynamicAnchors[o] = !0;
-    const d = (0, e._)`${t.default.dynamicAnchors}${(0, e.getProperty)(o)}`, f = s.errSchemaPath === "#" ? s.validateName : i(u);
-    c.if((0, e._)`!${d}`, () => c.assign(d, f));
+    const d = (0, e._)`${t.default.dynamicAnchors}${(0, e.getProperty)(o)}`, f = s.errSchemaPath === "#" ? s.validateName : i(c);
+    u.if((0, e._)`!${d}`, () => u.assign(d, f));
   }
   Gr.dynamicAnchor = r;
-  function i(u) {
-    const { schemaEnv: o, schema: c, self: s } = u.it, { root: d, baseId: f, localRefs: m, meta: y } = o.root, { schemaId: v } = s.opts, h = new a.SchemaEnv({ schema: c, schemaId: v, root: d, baseId: f, localRefs: m, meta: y });
-    return a.compileSchema.call(s, h), (0, n.getValidate)(u, h);
+  function i(c) {
+    const { schemaEnv: o, schema: u, self: s } = c.it, { root: d, baseId: f, localRefs: m, meta: y } = o.root, { schemaId: v } = s.opts, h = new a.SchemaEnv({ schema: u, schemaId: v, root: d, baseId: f, localRefs: m, meta: y });
+    return a.compileSchema.call(s, h), (0, n.getValidate)(c, h);
   }
   return Gr.default = l, Gr;
 }
@@ -13865,26 +13865,26 @@ function $0() {
     code: (r) => l(r, r.schema)
   };
   function l(r, i) {
-    const { gen: u, keyword: o, it: c } = r;
+    const { gen: c, keyword: o, it: u } = r;
     if (i[0] !== "#")
       throw new Error(`"${o}" only supports hash fragment reference`);
     const s = i.slice(1);
-    if (c.allErrors)
+    if (u.allErrors)
       d();
     else {
-      const m = u.let("valid", !1);
+      const m = c.let("valid", !1);
       d(m), r.ok(m);
     }
     function d(m) {
-      if (c.schemaEnv.root.dynamicAnchors[s]) {
-        const y = u.let("_v", (0, e._)`${t.default.dynamicAnchors}${(0, e.getProperty)(s)}`);
-        u.if(y, f(y, m), f(c.validateName, m));
+      if (u.schemaEnv.root.dynamicAnchors[s]) {
+        const y = c.let("_v", (0, e._)`${t.default.dynamicAnchors}${(0, e.getProperty)(s)}`);
+        c.if(y, f(y, m), f(u.validateName, m));
       } else
-        f(c.validateName, m)();
+        f(u.validateName, m)();
     }
     function f(m, y) {
-      return y ? () => u.block(() => {
-        (0, a.callRef)(r, m), u.let(y, !0);
+      return y ? () => c.block(() => {
+        (0, a.callRef)(r, m), c.let(y, !0);
       }) : () => (0, a.callRef)(r, m);
     }
   }
@@ -13981,17 +13981,17 @@ function Tw() {
       params: ({ params: r }) => (0, e._)`{unevaluatedProperty: ${r.unevaluatedProperty}}`
     },
     code(r) {
-      const { gen: i, schema: u, data: o, errsCount: c, it: s } = r;
-      if (!c)
+      const { gen: i, schema: c, data: o, errsCount: u, it: s } = r;
+      if (!u)
         throw new Error("ajv implementation error");
       const { allErrors: d, props: f } = s;
-      f instanceof e.Name ? i.if((0, e._)`${f} !== true`, () => i.forIn("key", o, (h) => i.if(y(f, h), () => m(h)))) : f !== !0 && i.forIn("key", o, (h) => f === void 0 ? m(h) : i.if(v(f, h), () => m(h))), s.props = !0, r.ok((0, e._)`${c} === ${a.default.errors}`);
+      f instanceof e.Name ? i.if((0, e._)`${f} !== true`, () => i.forIn("key", o, (h) => i.if(y(f, h), () => m(h)))) : f !== !0 && i.forIn("key", o, (h) => f === void 0 ? m(h) : i.if(v(f, h), () => m(h))), s.props = !0, r.ok((0, e._)`${u} === ${a.default.errors}`);
       function m(h) {
-        if (u === !1) {
+        if (c === !1) {
           r.setParams({ unevaluatedProperty: h }), r.error(), d || i.break();
           return;
         }
-        if (!(0, t.alwaysValidSchema)(s, u)) {
+        if (!(0, t.alwaysValidSchema)(s, c)) {
           const g = i.name("valid");
           r.subschema({
             keyword: "unevaluatedProperties",
@@ -14026,15 +14026,15 @@ function Pw() {
       params: ({ params: { len: l } }) => (0, e._)`{limit: ${l}}`
     },
     code(l) {
-      const { gen: r, schema: i, data: u, it: o } = l, c = o.items || 0;
-      if (c === !0)
+      const { gen: r, schema: i, data: c, it: o } = l, u = o.items || 0;
+      if (u === !0)
         return;
-      const s = r.const("len", (0, e._)`${u}.length`);
+      const s = r.const("len", (0, e._)`${c}.length`);
       if (i === !1)
-        l.setParams({ len: c }), l.fail((0, e._)`${s} > ${c}`);
+        l.setParams({ len: u }), l.fail((0, e._)`${s} > ${u}`);
       else if (typeof i == "object" && !(0, t.alwaysValidSchema)(o, i)) {
-        const f = r.var("valid", (0, e._)`${s} <= ${c}`);
-        r.if((0, e.not)(f), () => d(f, c)), l.ok(f);
+        const f = r.var("valid", (0, e._)`${s} <= ${u}`);
+        r.if((0, e.not)(f), () => d(f, u)), l.ok(f);
       }
       o.items = !0;
       function d(f, m) {
@@ -14067,18 +14067,18 @@ function Iw() {
       params: ({ schemaCode: n }) => (0, e._)`{format: ${n}}`
     },
     code(n, l) {
-      const { gen: r, data: i, $data: u, schema: o, schemaCode: c, it: s } = n, { opts: d, errSchemaPath: f, schemaEnv: m, self: y } = s;
+      const { gen: r, data: i, $data: c, schema: o, schemaCode: u, it: s } = n, { opts: d, errSchemaPath: f, schemaEnv: m, self: y } = s;
       if (!d.validateFormats)
         return;
-      u ? v() : h();
+      c ? v() : h();
       function v() {
         const g = r.scopeValue("formats", {
           ref: y.formats,
           code: d.code.formats
-        }), p = r.const("fDef", (0, e._)`${g}[${c}]`), E = r.let("fType"), b = r.let("format");
+        }), p = r.const("fDef", (0, e._)`${g}[${u}]`), E = r.let("fType"), b = r.let("format");
         r.if((0, e._)`typeof ${p} == "object" && !(${p} instanceof RegExp)`, () => r.assign(E, (0, e._)`${p}.type || "string"`).assign(b, (0, e._)`${p}.validate`), () => r.assign(E, (0, e._)`"string"`).assign(b, p)), n.fail$data((0, e.or)($(), _()));
         function $() {
-          return d.strictSchema === !1 ? e.nil : (0, e._)`${c} && !${b}`;
+          return d.strictSchema === !1 ? e.nil : (0, e._)`${u} && !${b}`;
         }
         function _() {
           const w = m.$async ? (0, e._)`(${p}.async ? await ${b}(${i}) : ${b}(${i}))` : (0, e._)`${b}(${i})`, T = (0, e._)`(typeof ${b} == "function" ? ${w} : ${b}.test(${i}))`;
@@ -14149,14 +14149,14 @@ var fm;
 function Cw() {
   if (fm) return fi;
   fm = 1, Object.defineProperty(fi, "__esModule", { value: !0 });
-  const e = KE(), t = aw(), a = vw(), n = ww(), l = Rw(), r = Nw(), i = Ow(), u = Aw(), o = [
+  const e = KE(), t = aw(), a = vw(), n = ww(), l = Rw(), r = Nw(), i = Ow(), c = Aw(), o = [
     n.default,
     e.default,
     t.default,
     (0, a.default)(!0),
     i.default,
-    u.metadataVocabulary,
-    u.contentVocabulary,
+    c.metadataVocabulary,
+    c.contentVocabulary,
     l.default,
     r.default
   ];
@@ -14180,11 +14180,11 @@ function Lw() {
     type: "object",
     schemaType: "object",
     error: {
-      message: ({ params: { discrError: u, tagName: o } }) => u === t.DiscrError.Tag ? `tag "${o}" must be string` : `value of tag "${o}" must be in oneOf`,
-      params: ({ params: { discrError: u, tag: o, tagName: c } }) => (0, e._)`{error: ${u}, tag: ${c}, tagValue: ${o}}`
+      message: ({ params: { discrError: c, tagName: o } }) => c === t.DiscrError.Tag ? `tag "${o}" must be string` : `value of tag "${o}" must be in oneOf`,
+      params: ({ params: { discrError: c, tag: o, tagName: u } }) => (0, e._)`{error: ${c}, tag: ${u}, tagValue: ${o}}`
     },
-    code(u) {
-      const { gen: o, data: c, schema: s, parentSchema: d, it: f } = u, { oneOf: m } = d;
+    code(c) {
+      const { gen: o, data: u, schema: s, parentSchema: d, it: f } = c, { oneOf: m } = d;
       if (!f.opts.discriminator)
         throw new Error("discriminator: requires discriminator option");
       const y = s.propertyName;
@@ -14194,18 +14194,18 @@ function Lw() {
         throw new Error("discriminator: mapping is not supported");
       if (!m)
         throw new Error("discriminator: requires oneOf keyword");
-      const v = o.let("valid", !1), h = o.const("tag", (0, e._)`${c}${(0, e.getProperty)(y)}`);
-      o.if((0, e._)`typeof ${h} == "string"`, () => g(), () => u.error(!1, { discrError: t.DiscrError.Tag, tag: h, tagName: y })), u.ok(v);
+      const v = o.let("valid", !1), h = o.const("tag", (0, e._)`${u}${(0, e.getProperty)(y)}`);
+      o.if((0, e._)`typeof ${h} == "string"`, () => g(), () => c.error(!1, { discrError: t.DiscrError.Tag, tag: h, tagName: y })), c.ok(v);
       function g() {
         const b = E();
         o.if(!1);
         for (const $ in b)
           o.elseIf((0, e._)`${h} === ${$}`), o.assign(v, p(b[$]));
-        o.else(), u.error(!1, { discrError: t.DiscrError.Mapping, tag: h, tagName: y }), o.endIf();
+        o.else(), c.error(!1, { discrError: t.DiscrError.Mapping, tag: h, tagName: y }), o.endIf();
       }
       function p(b) {
-        const $ = o.name("valid"), _ = u.subschema({ keyword: "oneOf", schemaProp: b }, $);
-        return u.mergeEvaluated(_, e.Name), $;
+        const $ = o.name("valid"), _ = c.subschema({ keyword: "oneOf", schemaProp: b }, $);
+        return c.mergeEvaluated(_, e.Name), $;
       }
       function E() {
         var b;
@@ -14323,8 +14323,8 @@ var pm;
 function Y$() {
   if (pm) return ea;
   pm = 1, Object.defineProperty(ea, "__esModule", { value: !0 });
-  const e = Bw, t = Zw, a = o$, n = m$, l = b$, r = C$, i = M$, u = W$, o = ["/properties"];
-  function c(s) {
+  const e = Bw, t = Zw, a = o$, n = m$, l = b$, r = C$, i = M$, c = W$, o = ["/properties"];
+  function u(s) {
     return [
       e,
       t,
@@ -14333,20 +14333,20 @@ function Y$() {
       l,
       d(this, r),
       i,
-      d(this, u)
+      d(this, c)
     ].forEach((f) => this.addMetaSchema(f, void 0, !1)), this;
     function d(f, m) {
       return s ? f.$dataMetaSchema(m, o) : m;
     }
   }
-  return ea.default = c, ea;
+  return ea.default = u, ea;
 }
 var mm;
 function J$() {
   return mm || (mm = 1, (function(e, t) {
     Object.defineProperty(t, "__esModule", { value: !0 }), t.MissingRefError = t.ValidationError = t.CodeGen = t.Name = t.nil = t.stringify = t.str = t._ = t.KeywordCxt = t.Ajv2020 = void 0;
     const a = HE(), n = Cw(), l = Lw(), r = Y$(), i = "https://json-schema.org/draft/2020-12/schema";
-    class u extends a.default {
+    class c extends a.default {
       constructor(m = {}) {
         super({
           ...m,
@@ -14367,24 +14367,24 @@ function J$() {
         return this.opts.defaultMeta = super.defaultMeta() || (this.getSchema(i) ? i : void 0);
       }
     }
-    t.Ajv2020 = u, e.exports = t = u, e.exports.Ajv2020 = u, Object.defineProperty(t, "__esModule", { value: !0 }), t.default = u;
+    t.Ajv2020 = c, e.exports = t = c, e.exports.Ajv2020 = c, Object.defineProperty(t, "__esModule", { value: !0 }), t.default = c;
     var o = fs();
     Object.defineProperty(t, "KeywordCxt", { enumerable: !0, get: function() {
       return o.KeywordCxt;
     } });
-    var c = Ne();
+    var u = Ne();
     Object.defineProperty(t, "_", { enumerable: !0, get: function() {
-      return c._;
+      return u._;
     } }), Object.defineProperty(t, "str", { enumerable: !0, get: function() {
-      return c.str;
+      return u.str;
     } }), Object.defineProperty(t, "stringify", { enumerable: !0, get: function() {
-      return c.stringify;
+      return u.stringify;
     } }), Object.defineProperty(t, "nil", { enumerable: !0, get: function() {
-      return c.nil;
+      return u.nil;
     } }), Object.defineProperty(t, "Name", { enumerable: !0, get: function() {
-      return c.Name;
+      return u.Name;
     } }), Object.defineProperty(t, "CodeGen", { enumerable: !0, get: function() {
-      return c.CodeGen;
+      return u.CodeGen;
     } });
     var s = ll();
     Object.defineProperty(t, "ValidationError", { enumerable: !0, get: function() {
@@ -14407,7 +14407,7 @@ function Z$() {
       // date: http://tools.ietf.org/html/rfc3339#section-5.6
       date: t(r, i),
       // date-time: http://tools.ietf.org/html/rfc3339#section-5.6
-      time: t(o(!0), c),
+      time: t(o(!0), u),
       "date-time": t(f(!0), m),
       "iso-time": t(o(), s),
       "iso-date-time": t(f(), y),
@@ -14452,7 +14452,7 @@ function Z$() {
     }, e.fastFormats = {
       ...e.fullFormats,
       date: t(/^\d\d\d\d-[0-1]\d-[0-3]\d$/, i),
-      time: t(/^(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)$/i, c),
+      time: t(/^(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)$/i, u),
       "date-time": t(/^\d\d\d\d-[0-1]\d-[0-3]\dt(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)$/i, m),
       "iso-time": t(/^(?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)?$/i, s),
       "iso-date-time": t(/^\d\d\d\d-[0-1]\d-[0-3]\d[t\s](?:[0-2]\d:[0-5]\d:[0-5]\d|23:59:60)(?:\.\d+)?(?:z|[+-]\d\d(?::?\d\d)?)?$/i, y),
@@ -14479,10 +14479,10 @@ function Z$() {
       if (q && M)
         return q > M ? 1 : q < M ? -1 : 0;
     }
-    const u = /^(\d\d):(\d\d):(\d\d(?:\.\d+)?)(z|([+-])(\d\d)(?::?(\d\d))?)?$/i;
+    const c = /^(\d\d):(\d\d):(\d\d(?:\.\d+)?)(z|([+-])(\d\d)(?::?(\d\d))?)?$/i;
     function o(q) {
       return function(K) {
-        const L = u.exec(K);
+        const L = c.exec(K);
         if (!L)
           return !1;
         const F = +L[1], Y = +L[2], B = +L[3], W = L[4], Z = L[5] === "-" ? -1 : 1, V = +(L[6] || 0), C = +(L[7] || 0);
@@ -14494,7 +14494,7 @@ function Z$() {
         return (D === 23 || D === -1) && (j === 59 || j === -1) && B < 61;
       };
     }
-    function c(q, M) {
+    function u(q, M) {
       if (!(q && M))
         return;
       const K = (/* @__PURE__ */ new Date("2020-01-01T" + q)).valueOf(), L = (/* @__PURE__ */ new Date("2020-01-01T" + M)).valueOf();
@@ -14504,7 +14504,7 @@ function Z$() {
     function s(q, M) {
       if (!(q && M))
         return;
-      const K = u.exec(q), L = u.exec(M);
+      const K = c.exec(q), L = c.exec(M);
       if (K && L)
         return q = K[1] + K[2] + K[3], M = L[1] + L[2] + L[3], q > M ? 1 : q < M ? -1 : 0;
     }
@@ -14528,7 +14528,7 @@ function Z$() {
         return;
       const [K, L] = q.split(d), [F, Y] = M.split(d), B = i(K, F);
       if (B !== void 0)
-        return B || c(L, Y);
+        return B || u(L, Y);
     }
     const v = /\/|:/, h = /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:){0,1}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)|[Vv][0-9a-f]+\.[a-z0-9\-._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[a-z0-9\-._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)(?:\?(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
     function g(q) {
@@ -14611,7 +14611,7 @@ function Wa() {
       const E = [g[0]];
       let b = 0;
       for (; b < p.length; )
-        u(E, p[b]), E.push(g[++b]);
+        c(E, p[b]), E.push(g[++b]);
       return new n(E);
     }
     e._ = l;
@@ -14620,19 +14620,19 @@ function Wa() {
       const E = [m(g[0])];
       let b = 0;
       for (; b < p.length; )
-        E.push(r), u(E, p[b]), E.push(r, m(g[++b]));
+        E.push(r), c(E, p[b]), E.push(r, m(g[++b]));
       return o(E), new n(E);
     }
     e.str = i;
-    function u(g, p) {
+    function c(g, p) {
       p instanceof n ? g.push(...p._items) : p instanceof a ? g.push(p) : g.push(d(p));
     }
-    e.addCodeArg = u;
+    e.addCodeArg = c;
     function o(g) {
       let p = 1;
       for (; p < g.length - 1; ) {
         if (g[p] === r) {
-          const E = c(g[p - 1], g[p + 1]);
+          const E = u(g[p - 1], g[p + 1]);
           if (E !== void 0) {
             g.splice(p - 1, 3, E);
             continue;
@@ -14642,7 +14642,7 @@ function Wa() {
         p++;
       }
     }
-    function c(g, p) {
+    function u(g, p) {
       if (p === '""')
         return g;
       if (g === '""')
@@ -14689,8 +14689,8 @@ function _m() {
     Object.defineProperty(e, "__esModule", { value: !0 }), e.ValueScope = e.ValueScopeName = e.Scope = e.varKinds = e.UsedValueState = void 0;
     const t = Wa();
     class a extends Error {
-      constructor(c) {
-        super(`CodeGen: "code" for ${c} not defined`), this.value = c.value;
+      constructor(u) {
+        super(`CodeGen: "code" for ${u} not defined`), this.value = u.value;
       }
     }
     var n;
@@ -14702,52 +14702,52 @@ function _m() {
       var: new t.Name("var")
     };
     class l {
-      constructor({ prefixes: c, parent: s } = {}) {
-        this._names = {}, this._prefixes = c, this._parent = s;
+      constructor({ prefixes: u, parent: s } = {}) {
+        this._names = {}, this._prefixes = u, this._parent = s;
       }
-      toName(c) {
-        return c instanceof t.Name ? c : this.name(c);
+      toName(u) {
+        return u instanceof t.Name ? u : this.name(u);
       }
-      name(c) {
-        return new t.Name(this._newName(c));
+      name(u) {
+        return new t.Name(this._newName(u));
       }
-      _newName(c) {
-        const s = this._names[c] || this._nameGroup(c);
-        return `${c}${s.index++}`;
+      _newName(u) {
+        const s = this._names[u] || this._nameGroup(u);
+        return `${u}${s.index++}`;
       }
-      _nameGroup(c) {
+      _nameGroup(u) {
         var s, d;
-        if (!((d = (s = this._parent) === null || s === void 0 ? void 0 : s._prefixes) === null || d === void 0) && d.has(c) || this._prefixes && !this._prefixes.has(c))
-          throw new Error(`CodeGen: prefix "${c}" is not allowed in this scope`);
-        return this._names[c] = { prefix: c, index: 0 };
+        if (!((d = (s = this._parent) === null || s === void 0 ? void 0 : s._prefixes) === null || d === void 0) && d.has(u) || this._prefixes && !this._prefixes.has(u))
+          throw new Error(`CodeGen: prefix "${u}" is not allowed in this scope`);
+        return this._names[u] = { prefix: u, index: 0 };
       }
     }
     e.Scope = l;
     class r extends t.Name {
-      constructor(c, s) {
-        super(s), this.prefix = c;
+      constructor(u, s) {
+        super(s), this.prefix = u;
       }
-      setValue(c, { property: s, itemIndex: d }) {
-        this.value = c, this.scopePath = (0, t._)`.${new t.Name(s)}[${d}]`;
+      setValue(u, { property: s, itemIndex: d }) {
+        this.value = u, this.scopePath = (0, t._)`.${new t.Name(s)}[${d}]`;
       }
     }
     e.ValueScopeName = r;
     const i = (0, t._)`\n`;
-    class u extends l {
-      constructor(c) {
-        super(c), this._values = {}, this._scope = c.scope, this.opts = { ...c, _n: c.lines ? i : t.nil };
+    class c extends l {
+      constructor(u) {
+        super(u), this._values = {}, this._scope = u.scope, this.opts = { ...u, _n: u.lines ? i : t.nil };
       }
       get() {
         return this._scope;
       }
-      name(c) {
-        return new r(c, this._newName(c));
+      name(u) {
+        return new r(u, this._newName(u));
       }
-      value(c, s) {
+      value(u, s) {
         var d;
         if (s.ref === void 0)
           throw new Error("CodeGen: ref must be passed in value");
-        const f = this.toName(c), { prefix: m } = f, y = (d = s.key) !== null && d !== void 0 ? d : s.ref;
+        const f = this.toName(u), { prefix: m } = f, y = (d = s.key) !== null && d !== void 0 ? d : s.ref;
         let v = this._values[m];
         if (v) {
           const p = v.get(y);
@@ -14759,29 +14759,29 @@ function _m() {
         const h = this._scope[m] || (this._scope[m] = []), g = h.length;
         return h[g] = s.ref, f.setValue(s, { property: m, itemIndex: g }), f;
       }
-      getValue(c, s) {
-        const d = this._values[c];
+      getValue(u, s) {
+        const d = this._values[u];
         if (d)
           return d.get(s);
       }
-      scopeRefs(c, s = this._values) {
+      scopeRefs(u, s = this._values) {
         return this._reduceValues(s, (d) => {
           if (d.scopePath === void 0)
             throw new Error(`CodeGen: name "${d}" has no value`);
-          return (0, t._)`${c}${d.scopePath}`;
+          return (0, t._)`${u}${d.scopePath}`;
         });
       }
-      scopeCode(c = this._values, s, d) {
-        return this._reduceValues(c, (f) => {
+      scopeCode(u = this._values, s, d) {
+        return this._reduceValues(u, (f) => {
           if (f.value === void 0)
             throw new Error(`CodeGen: name "${f}" has no value`);
           return f.value.code;
         }, s, d);
       }
-      _reduceValues(c, s, d = {}, f) {
+      _reduceValues(u, s, d = {}, f) {
         let m = t.nil;
-        for (const y in c) {
-          const v = c[y];
+        for (const y in u) {
+          const v = u[y];
           if (!v)
             continue;
           const h = d[y] = d[y] || /* @__PURE__ */ new Map();
@@ -14803,7 +14803,7 @@ function _m() {
         return m;
       }
     }
-    e.ValueScope = u;
+    e.ValueScope = c;
   })(Bc)), Bc;
 }
 var Em;
@@ -14874,7 +14874,7 @@ function De() {
         return this.rhs instanceof t._CodeOrName ? this.rhs.names : {};
       }
     }
-    class u extends r {
+    class c extends r {
       constructor(R, N, x) {
         super(), this.lhs = R, this.rhs = N, this.sideEffects = x;
       }
@@ -14890,7 +14890,7 @@ function De() {
         return K(R, this.rhs);
       }
     }
-    class o extends u {
+    class o extends c {
       constructor(R, N, x, O) {
         super(R, x, O), this.op = N;
       }
@@ -14898,7 +14898,7 @@ function De() {
         return `${this.lhs} ${this.op}= ${this.rhs};` + R;
       }
     }
-    class c extends r {
+    class u extends r {
       constructor(R) {
         super(), this.label = R, this.names = {};
       }
@@ -15159,7 +15159,7 @@ function De() {
       }
       // assignment code
       assign(R, N, x) {
-        return this._leafNode(new u(R, N, x));
+        return this._leafNode(new c(R, N, x));
       }
       // `+=` code
       add(R, N) {
@@ -15235,7 +15235,7 @@ function De() {
       }
       // `label` statement
       label(R) {
-        return this._leafNode(new c(R));
+        return this._leafNode(new u(R));
       }
       // `break` statement
       break(R) {
@@ -15411,7 +15411,7 @@ function Ue() {
     return !1;
   }
   Ce.schemaHasRulesButRef = i;
-  function u({ topSchemaRef: $, schemaPath: _ }, w, T, P) {
+  function c({ topSchemaRef: $, schemaPath: _ }, w, T, P) {
     if (!P) {
       if (typeof w == "number" || typeof w == "boolean")
         return w;
@@ -15420,15 +15420,15 @@ function Ue() {
     }
     return (0, e._)`${$}${_}${(0, e.getProperty)(T)}`;
   }
-  Ce.schemaRefOrVal = u;
+  Ce.schemaRefOrVal = c;
   function o($) {
     return d(decodeURIComponent($));
   }
   Ce.unescapeFragment = o;
-  function c($) {
+  function u($) {
     return encodeURIComponent(s($));
   }
-  Ce.escapeFragment = c;
+  Ce.escapeFragment = u;
   function s($) {
     return typeof $ == "number" ? `${$}` : $.replace(/~/g, "~0").replace(/\//g, "~1");
   }
@@ -15556,19 +15556,19 @@ function ps() {
     };
     function l(h, g = e.keywordError, p, E) {
       const { it: b } = h, { gen: $, compositeRule: _, allErrors: w } = b, T = d(h, g, p);
-      E ?? (_ || w) ? o($, T) : c(b, (0, t._)`[${T}]`);
+      E ?? (_ || w) ? o($, T) : u(b, (0, t._)`[${T}]`);
     }
     e.reportError = l;
     function r(h, g = e.keywordError, p) {
       const { it: E } = h, { gen: b, compositeRule: $, allErrors: _ } = E, w = d(h, g, p);
-      o(b, w), $ || _ || c(E, n.default.vErrors);
+      o(b, w), $ || _ || u(E, n.default.vErrors);
     }
     e.reportExtraError = r;
     function i(h, g) {
       h.assign(n.default.errors, g), h.if((0, t._)`${n.default.vErrors} !== null`, () => h.if(g, () => h.assign((0, t._)`${n.default.vErrors}.length`, g), () => h.assign(n.default.vErrors, null)));
     }
     e.resetErrorsCount = i;
-    function u({ gen: h, keyword: g, schemaValue: p, data: E, errsCount: b, it: $ }) {
+    function c({ gen: h, keyword: g, schemaValue: p, data: E, errsCount: b, it: $ }) {
       if (b === void 0)
         throw new Error("ajv implementation error");
       const _ = h.name("err");
@@ -15576,12 +15576,12 @@ function ps() {
         h.const(_, (0, t._)`${n.default.vErrors}[${w}]`), h.if((0, t._)`${_}.instancePath === undefined`, () => h.assign((0, t._)`${_}.instancePath`, (0, t.strConcat)(n.default.instancePath, $.errorPath))), h.assign((0, t._)`${_}.schemaPath`, (0, t.str)`${$.errSchemaPath}/${g}`), $.opts.verbose && (h.assign((0, t._)`${_}.schema`, p), h.assign((0, t._)`${_}.data`, E));
       });
     }
-    e.extendErrors = u;
+    e.extendErrors = c;
     function o(h, g) {
       const p = h.const("err", g);
       h.if((0, t._)`${n.default.vErrors} === null`, () => h.assign(n.default.vErrors, (0, t._)`[${p}]`), (0, t._)`${n.default.vErrors}.push(${p})`), h.code((0, t._)`${n.default.errors}++`);
     }
-    function c(h, g) {
+    function u(h, g) {
       const { gen: p, validateName: E, schemaEnv: b } = h;
       b.$async ? p.throw((0, t._)`new ${h.ValidationError}(${g})`) : (p.assign((0, t._)`${E}.errors`, g), p.return(!1));
     }
@@ -15627,26 +15627,26 @@ function eS() {
   const e = ps(), t = De(), a = dr(), n = {
     message: "boolean schema is false"
   };
-  function l(u) {
-    const { gen: o, schema: c, validateName: s } = u;
-    c === !1 ? i(u, !1) : typeof c == "object" && c.$async === !0 ? o.return(a.default.data) : (o.assign((0, t._)`${s}.errors`, null), o.return(!0));
+  function l(c) {
+    const { gen: o, schema: u, validateName: s } = c;
+    u === !1 ? i(c, !1) : typeof u == "object" && u.$async === !0 ? o.return(a.default.data) : (o.assign((0, t._)`${s}.errors`, null), o.return(!0));
   }
   Pr.topBoolOrEmptySchema = l;
-  function r(u, o) {
-    const { gen: c, schema: s } = u;
-    s === !1 ? (c.var(o, !1), i(u)) : c.var(o, !0);
+  function r(c, o) {
+    const { gen: u, schema: s } = c;
+    s === !1 ? (u.var(o, !1), i(c)) : u.var(o, !0);
   }
   Pr.boolOrEmptySchema = r;
-  function i(u, o) {
-    const { gen: c, data: s } = u, d = {
-      gen: c,
+  function i(c, o) {
+    const { gen: u, data: s } = c, d = {
+      gen: u,
       keyword: "false schema",
       data: s,
       schema: !1,
       schemaCode: !1,
       schemaValue: !1,
       params: {},
-      it: u
+      it: c
     };
     (0, e.reportError)(d, n, void 0, o);
   }
@@ -15707,7 +15707,7 @@ function Ya() {
     p[p.Correct = 0] = "Correct", p[p.Wrong = 1] = "Wrong";
   })(r || (tt.DataType = r = {}));
   function i(p) {
-    const E = u(p.type);
+    const E = c(p.type);
     if (E.includes("null")) {
       if (p.nullable === !1)
         throw new Error("type: null contradicts nullable: false");
@@ -15719,13 +15719,13 @@ function Ya() {
     return E;
   }
   tt.getSchemaTypes = i;
-  function u(p) {
+  function c(p) {
     const E = Array.isArray(p) ? p : p ? [p] : [];
     if (E.every(e.isJSONType))
       return E;
     throw new Error("type must be JSONType or JSONType[]: " + E.join(","));
   }
-  tt.getJSONTypes = u;
+  tt.getJSONTypes = c;
   function o(p, E) {
     const { gen: b, data: $, opts: _ } = p, w = s(E, _.coerceTypes), T = E.length > 0 && !(w.length === 0 && E.length === 1 && (0, t.schemaHasRulesForType)(p, E[0]));
     if (T) {
@@ -15737,15 +15737,15 @@ function Ya() {
     return T;
   }
   tt.coerceAndCheckDataType = o;
-  const c = /* @__PURE__ */ new Set(["string", "number", "integer", "boolean", "null"]);
+  const u = /* @__PURE__ */ new Set(["string", "number", "integer", "boolean", "null"]);
   function s(p, E) {
-    return E ? p.filter((b) => c.has(b) || E === "array" && b === "array") : [];
+    return E ? p.filter((b) => u.has(b) || E === "array" && b === "array") : [];
   }
   function d(p, E, b) {
     const { gen: $, data: _, opts: w } = p, T = $.let("dataType", (0, n._)`typeof ${_}`), P = $.let("coerced", (0, n._)`undefined`);
     w.coerceTypes === "array" && $.if((0, n._)`${T} == 'object' && Array.isArray(${_}) && ${_}.length == 1`, () => $.assign(_, (0, n._)`${_}[0]`).assign(T, (0, n._)`typeof ${_}`).if(y(E, _, w.strictNumbers), () => $.assign(P, _))), $.if((0, n._)`${P} !== undefined`);
     for (const q of b)
-      (c.has(q) || q === "array" && w.coerceTypes === "array") && G(q);
+      (u.has(q) || q === "array" && w.coerceTypes === "array") && G(q);
     $.else(), h(p), $.endIf(), $.if((0, n._)`${P} !== undefined`, () => {
       $.assign(_, P), f(p, P);
     });
@@ -15851,24 +15851,24 @@ function tS() {
   Nm = 1, Object.defineProperty(On, "__esModule", { value: !0 }), On.assignDefaults = void 0;
   const e = De(), t = Ue();
   function a(l, r) {
-    const { properties: i, items: u } = l.schema;
+    const { properties: i, items: c } = l.schema;
     if (r === "object" && i)
       for (const o in i)
         n(l, o, i[o].default);
-    else r === "array" && Array.isArray(u) && u.forEach((o, c) => n(l, c, o.default));
+    else r === "array" && Array.isArray(c) && c.forEach((o, u) => n(l, u, o.default));
   }
   On.assignDefaults = a;
   function n(l, r, i) {
-    const { gen: u, compositeRule: o, data: c, opts: s } = l;
+    const { gen: c, compositeRule: o, data: u, opts: s } = l;
     if (i === void 0)
       return;
-    const d = (0, e._)`${c}${(0, e.getProperty)(r)}`;
+    const d = (0, e._)`${u}${(0, e.getProperty)(r)}`;
     if (o) {
       (0, t.checkStrictMode)(l, `default is ignored for: ${d}`);
       return;
     }
     let f = (0, e._)`${d} === undefined`;
-    s.useDefaults === "empty" && (f = (0, e._)`${f} || ${d} === null || ${d} === ""`), u.if(f, (0, e._)`${d} = ${(0, e.stringify)(i)}`);
+    s.useDefaults === "empty" && (f = (0, e._)`${f} || ${d} === null || ${d} === ""`), c.if(f, (0, e._)`${d} = ${(0, e.stringify)(i)}`);
   }
   return On;
 }
@@ -15892,23 +15892,23 @@ function qt() {
     p.setParams({ missingProperty: E }, !0), p.error();
   }
   Ve.reportMissingProp = i;
-  function u(p) {
+  function c(p) {
     return p.scopeValue("func", {
       // eslint-disable-next-line @typescript-eslint/unbound-method
       ref: Object.prototype.hasOwnProperty,
       code: (0, e._)`Object.prototype.hasOwnProperty`
     });
   }
-  Ve.hasPropFunc = u;
+  Ve.hasPropFunc = c;
   function o(p, E, b) {
-    return (0, e._)`${u(p)}.call(${E}, ${b})`;
+    return (0, e._)`${c(p)}.call(${E}, ${b})`;
   }
   Ve.isOwnProperty = o;
-  function c(p, E, b, $) {
+  function u(p, E, b, $) {
     const _ = (0, e._)`${E}${(0, e.getProperty)(b)} !== undefined`;
     return $ ? (0, e._)`${_} && ${o(p, E, b)}` : _;
   }
-  Ve.propertyInData = c;
+  Ve.propertyInData = u;
   function s(p, E, b, $) {
     const _ = (0, e._)`${E}${(0, e.getProperty)(b)} === undefined`;
     return $ ? (0, e.or)(_, (0, e.not)(o(p, E, b))) : _;
@@ -15987,7 +15987,7 @@ function rS() {
   Om = 1, Object.defineProperty(It, "__esModule", { value: !0 }), It.validateKeywordUsage = It.validSchemaType = It.funcKeywordCode = It.macroKeywordCode = void 0;
   const e = De(), t = dr(), a = qt(), n = ps();
   function l(f, m) {
-    const { gen: y, keyword: v, schema: h, parentSchema: g, it: p } = f, E = m.macro.call(p.self, h, g, p), b = c(y, v, E);
+    const { gen: y, keyword: v, schema: h, parentSchema: g, it: p } = f, E = m.macro.call(p.self, h, g, p), b = u(y, v, E);
     p.opts.validateSchema !== !1 && p.self.validateSchema(E, !0);
     const $ = y.name("valid");
     f.subschema({
@@ -16003,14 +16003,14 @@ function rS() {
     var y;
     const { gen: v, keyword: h, schema: g, parentSchema: p, $data: E, it: b } = f;
     o(b, m);
-    const $ = !E && m.compile ? m.compile.call(b.self, g, p, b) : m.validate, _ = c(v, h, $), w = v.let("valid");
+    const $ = !E && m.compile ? m.compile.call(b.self, g, p, b) : m.validate, _ = u(v, h, $), w = v.let("valid");
     f.block$data(w, T), f.ok((y = m.valid) !== null && y !== void 0 ? y : w);
     function T() {
       if (m.errors === !1)
         q(), m.modifying && i(f), M(() => f.error());
       else {
         const K = m.async ? P() : G();
-        m.modifying && i(f), M(() => u(f, K));
+        m.modifying && i(f), M(() => c(f, K));
       }
     }
     function P() {
@@ -16035,7 +16035,7 @@ function rS() {
     const { gen: m, data: y, it: v } = f;
     m.if(v.parentData, () => m.assign(y, (0, e._)`${v.parentData}[${v.parentDataProperty}]`));
   }
-  function u(f, m) {
+  function c(f, m) {
     const { gen: y } = f;
     y.if((0, e._)`Array.isArray(${m})`, () => {
       y.assign(t.default.vErrors, (0, e._)`${t.default.vErrors} === null ? ${m} : ${t.default.vErrors}.concat(${m})`).assign(t.default.errors, (0, e._)`${t.default.vErrors}.length`), (0, n.extendErrors)(f);
@@ -16045,7 +16045,7 @@ function rS() {
     if (m.async && !f.$async)
       throw new Error("async keyword in sync schema");
   }
-  function c(f, m, y) {
+  function u(f, m, y) {
     if (y === void 0)
       throw new Error(`keyword "${m}" failed to compile`);
     return f.scopeValue("keyword", typeof y == "function" ? { ref: y } : { ref: y, code: (0, e.stringify)(y) });
@@ -16075,27 +16075,27 @@ function nS() {
   if (Am) return Yt;
   Am = 1, Object.defineProperty(Yt, "__esModule", { value: !0 }), Yt.extendSubschemaMode = Yt.extendSubschemaData = Yt.getSubschema = void 0;
   const e = De(), t = Ue();
-  function a(r, { keyword: i, schemaProp: u, schema: o, schemaPath: c, errSchemaPath: s, topSchemaRef: d }) {
+  function a(r, { keyword: i, schemaProp: c, schema: o, schemaPath: u, errSchemaPath: s, topSchemaRef: d }) {
     if (i !== void 0 && o !== void 0)
       throw new Error('both "keyword" and "schema" passed, only one allowed');
     if (i !== void 0) {
       const f = r.schema[i];
-      return u === void 0 ? {
+      return c === void 0 ? {
         schema: f,
         schemaPath: (0, e._)`${r.schemaPath}${(0, e.getProperty)(i)}`,
         errSchemaPath: `${r.errSchemaPath}/${i}`
       } : {
-        schema: f[u],
-        schemaPath: (0, e._)`${r.schemaPath}${(0, e.getProperty)(i)}${(0, e.getProperty)(u)}`,
-        errSchemaPath: `${r.errSchemaPath}/${i}/${(0, t.escapeFragment)(u)}`
+        schema: f[c],
+        schemaPath: (0, e._)`${r.schemaPath}${(0, e.getProperty)(i)}${(0, e.getProperty)(c)}`,
+        errSchemaPath: `${r.errSchemaPath}/${i}/${(0, t.escapeFragment)(c)}`
       };
     }
     if (o !== void 0) {
-      if (c === void 0 || s === void 0 || d === void 0)
+      if (u === void 0 || s === void 0 || d === void 0)
         throw new Error('"schemaPath", "errSchemaPath" and "topSchemaRef" are required with "schema"');
       return {
         schema: o,
-        schemaPath: c,
+        schemaPath: u,
         topSchemaRef: d,
         errSchemaPath: s
       };
@@ -16103,16 +16103,16 @@ function nS() {
     throw new Error('either "keyword" or "schema" must be passed');
   }
   Yt.getSubschema = a;
-  function n(r, i, { dataProp: u, dataPropType: o, data: c, dataTypes: s, propertyName: d }) {
-    if (c !== void 0 && u !== void 0)
+  function n(r, i, { dataProp: c, dataPropType: o, data: u, dataTypes: s, propertyName: d }) {
+    if (u !== void 0 && c !== void 0)
       throw new Error('both "data" and "dataProp" passed, only one allowed');
     const { gen: f } = i;
-    if (u !== void 0) {
-      const { errorPath: y, dataPathArr: v, opts: h } = i, g = f.let("data", (0, e._)`${i.data}${(0, e.getProperty)(u)}`, !0);
-      m(g), r.errorPath = (0, e.str)`${y}${(0, t.getErrorPath)(u, o, h.jsPropertySyntax)}`, r.parentDataProperty = (0, e._)`${u}`, r.dataPathArr = [...v, r.parentDataProperty];
-    }
     if (c !== void 0) {
-      const y = c instanceof e.Name ? c : f.let("data", c, !0);
+      const { errorPath: y, dataPathArr: v, opts: h } = i, g = f.let("data", (0, e._)`${i.data}${(0, e.getProperty)(c)}`, !0);
+      m(g), r.errorPath = (0, e.str)`${y}${(0, t.getErrorPath)(c, o, h.jsPropertySyntax)}`, r.parentDataProperty = (0, e._)`${c}`, r.dataPathArr = [...v, r.parentDataProperty];
+    }
+    if (u !== void 0) {
+      const y = u instanceof e.Name ? u : f.let("data", u, !0);
       m(y), d !== void 0 && (r.propertyName = d);
     }
     s && (r.dataTypes = s);
@@ -16121,8 +16121,8 @@ function nS() {
     }
   }
   Yt.extendSubschemaData = n;
-  function l(r, { jtdDiscriminator: i, jtdMetadata: u, compositeRule: o, createErrors: c, allErrors: s }) {
-    o !== void 0 && (r.compositeRule = o), c !== void 0 && (r.createErrors = c), s !== void 0 && (r.allErrors = s), r.jtdDiscriminator = i, r.jtdMetadata = u;
+  function l(r, { jtdDiscriminator: i, jtdMetadata: c, compositeRule: o, createErrors: u, allErrors: s }) {
+    o !== void 0 && (r.compositeRule = o), u !== void 0 && (r.createErrors = u), s !== void 0 && (r.allErrors = s), r.jtdDiscriminator = i, r.jtdMetadata = c;
   }
   return Yt.extendSubschemaMode = l, Yt;
 }
@@ -16133,9 +16133,9 @@ function iS() {
   var e = Hc.exports = function(n, l, r) {
     typeof l == "function" && (r = l, l = {}), r = l.cb || r;
     var i = typeof r == "function" ? r : r.pre || function() {
-    }, u = r.post || function() {
+    }, c = r.post || function() {
     };
-    t(l, i, u, n, "", n);
+    t(l, i, c, n, "", n);
   };
   e.keywords = {
     additionalItems: !0,
@@ -16178,22 +16178,22 @@ function iS() {
     maxProperties: !0,
     minProperties: !0
   };
-  function t(n, l, r, i, u, o, c, s, d, f) {
+  function t(n, l, r, i, c, o, u, s, d, f) {
     if (i && typeof i == "object" && !Array.isArray(i)) {
-      l(i, u, o, c, s, d, f);
+      l(i, c, o, u, s, d, f);
       for (var m in i) {
         var y = i[m];
         if (Array.isArray(y)) {
           if (m in e.arrayKeywords)
             for (var v = 0; v < y.length; v++)
-              t(n, l, r, y[v], u + "/" + m + "/" + v, o, u, m, i, v);
+              t(n, l, r, y[v], c + "/" + m + "/" + v, o, c, m, i, v);
         } else if (m in e.propsKeywords) {
           if (y && typeof y == "object")
             for (var h in y)
-              t(n, l, r, y[h], u + "/" + m + "/" + a(h), o, u, m, i, h);
-        } else (m in e.keywords || n.allKeys && !(m in e.skipKeywords)) && t(n, l, r, y, u + "/" + m, o, u, m, i);
+              t(n, l, r, y[h], c + "/" + m + "/" + a(h), o, c, m, i, h);
+        } else (m in e.keywords || n.allKeys && !(m in e.skipKeywords)) && t(n, l, r, y, c + "/" + m, o, c, m, i);
       }
-      r(i, u, o, c, s, d, f);
+      r(i, c, o, u, s, d, f);
     }
   }
   function a(n) {
@@ -16224,7 +16224,7 @@ function ms() {
     "const"
   ]);
   function l(v, h = !0) {
-    return typeof v == "boolean" ? !0 : h === !0 ? !i(v) : h ? u(v) <= h : !1;
+    return typeof v == "boolean" ? !0 : h === !0 ? !i(v) : h ? c(v) <= h : !1;
   }
   ft.inlineRef = l;
   const r = /* @__PURE__ */ new Set([
@@ -16244,12 +16244,12 @@ function ms() {
     }
     return !1;
   }
-  function u(v) {
+  function c(v) {
     let h = 0;
     for (const g in v) {
       if (g === "$ref")
         return 1 / 0;
-      if (h++, !n.has(g) && (typeof v[g] == "object" && (0, e.eachItem)(v[g], (p) => h += u(p)), h === 1 / 0))
+      if (h++, !n.has(g) && (typeof v[g] == "object" && (0, e.eachItem)(v[g], (p) => h += c(p)), h === 1 / 0))
         return 1 / 0;
     }
     return h;
@@ -16257,13 +16257,13 @@ function ms() {
   function o(v, h = "", g) {
     g !== !1 && (h = d(h));
     const p = v.parse(h);
-    return c(v, p);
+    return u(v, p);
   }
   ft.getFullPath = o;
-  function c(v, h) {
+  function u(v, h) {
     return v.serialize(h).split("#")[0] + "#";
   }
-  ft._getFullPath = c;
+  ft._getFullPath = u;
   const s = /#\/?$/;
   function d(v) {
     return v ? v.replace(s, "") : "";
@@ -16314,7 +16314,7 @@ var Lm;
 function gs() {
   if (Lm) return Xt;
   Lm = 1, Object.defineProperty(Xt, "__esModule", { value: !0 }), Xt.getData = Xt.KeywordCxt = Xt.validateFunctionCode = void 0;
-  const e = eS(), t = Ya(), a = b0(), n = Ya(), l = tS(), r = rS(), i = nS(), u = De(), o = dr(), c = ms(), s = Ue(), d = ps();
+  const e = eS(), t = Ya(), a = b0(), n = Ya(), l = tS(), r = rS(), i = nS(), c = De(), o = dr(), u = ms(), s = Ue(), d = ps();
   function f(A) {
     if ($(A) && (w(A), b(A))) {
       h(A);
@@ -16324,18 +16324,18 @@ function gs() {
   }
   Xt.validateFunctionCode = f;
   function m({ gen: A, validateName: k, schema: X, schemaEnv: J, opts: re }, fe) {
-    re.code.es5 ? A.func(k, (0, u._)`${o.default.data}, ${o.default.valCxt}`, J.$async, () => {
-      A.code((0, u._)`"use strict"; ${p(X, re)}`), v(A, re), A.code(fe);
-    }) : A.func(k, (0, u._)`${o.default.data}, ${y(re)}`, J.$async, () => A.code(p(X, re)).code(fe));
+    re.code.es5 ? A.func(k, (0, c._)`${o.default.data}, ${o.default.valCxt}`, J.$async, () => {
+      A.code((0, c._)`"use strict"; ${p(X, re)}`), v(A, re), A.code(fe);
+    }) : A.func(k, (0, c._)`${o.default.data}, ${y(re)}`, J.$async, () => A.code(p(X, re)).code(fe));
   }
   function y(A) {
-    return (0, u._)`{${o.default.instancePath}="", ${o.default.parentData}, ${o.default.parentDataProperty}, ${o.default.rootData}=${o.default.data}${A.dynamicRef ? (0, u._)`, ${o.default.dynamicAnchors}={}` : u.nil}}={}`;
+    return (0, c._)`{${o.default.instancePath}="", ${o.default.parentData}, ${o.default.parentDataProperty}, ${o.default.rootData}=${o.default.data}${A.dynamicRef ? (0, c._)`, ${o.default.dynamicAnchors}={}` : c.nil}}={}`;
   }
   function v(A, k) {
     A.if(o.default.valCxt, () => {
-      A.var(o.default.instancePath, (0, u._)`${o.default.valCxt}.${o.default.instancePath}`), A.var(o.default.parentData, (0, u._)`${o.default.valCxt}.${o.default.parentData}`), A.var(o.default.parentDataProperty, (0, u._)`${o.default.valCxt}.${o.default.parentDataProperty}`), A.var(o.default.rootData, (0, u._)`${o.default.valCxt}.${o.default.rootData}`), k.dynamicRef && A.var(o.default.dynamicAnchors, (0, u._)`${o.default.valCxt}.${o.default.dynamicAnchors}`);
+      A.var(o.default.instancePath, (0, c._)`${o.default.valCxt}.${o.default.instancePath}`), A.var(o.default.parentData, (0, c._)`${o.default.valCxt}.${o.default.parentData}`), A.var(o.default.parentDataProperty, (0, c._)`${o.default.valCxt}.${o.default.parentDataProperty}`), A.var(o.default.rootData, (0, c._)`${o.default.valCxt}.${o.default.rootData}`), k.dynamicRef && A.var(o.default.dynamicAnchors, (0, c._)`${o.default.valCxt}.${o.default.dynamicAnchors}`);
     }, () => {
-      A.var(o.default.instancePath, (0, u._)`""`), A.var(o.default.parentData, (0, u._)`undefined`), A.var(o.default.parentDataProperty, (0, u._)`undefined`), A.var(o.default.rootData, o.default.data), k.dynamicRef && A.var(o.default.dynamicAnchors, (0, u._)`{}`);
+      A.var(o.default.instancePath, (0, c._)`""`), A.var(o.default.parentData, (0, c._)`undefined`), A.var(o.default.parentDataProperty, (0, c._)`undefined`), A.var(o.default.rootData, o.default.data), k.dynamicRef && A.var(o.default.dynamicAnchors, (0, c._)`{}`);
     });
   }
   function h(A) {
@@ -16346,11 +16346,11 @@ function gs() {
   }
   function g(A) {
     const { gen: k, validateName: X } = A;
-    A.evaluated = k.const("evaluated", (0, u._)`${X}.evaluated`), k.if((0, u._)`${A.evaluated}.dynamicProps`, () => k.assign((0, u._)`${A.evaluated}.props`, (0, u._)`undefined`)), k.if((0, u._)`${A.evaluated}.dynamicItems`, () => k.assign((0, u._)`${A.evaluated}.items`, (0, u._)`undefined`));
+    A.evaluated = k.const("evaluated", (0, c._)`${X}.evaluated`), k.if((0, c._)`${A.evaluated}.dynamicProps`, () => k.assign((0, c._)`${A.evaluated}.props`, (0, c._)`undefined`)), k.if((0, c._)`${A.evaluated}.dynamicItems`, () => k.assign((0, c._)`${A.evaluated}.items`, (0, c._)`undefined`));
   }
   function p(A, k) {
     const X = typeof A == "object" && A[k.schemaId];
-    return X && (k.code.source || k.code.process) ? (0, u._)`/*# sourceURL=${X} */` : u.nil;
+    return X && (k.code.source || k.code.process) ? (0, c._)`/*# sourceURL=${X} */` : c.nil;
   }
   function E(A, k) {
     if ($(A) && (w(A), b(A))) {
@@ -16374,7 +16374,7 @@ function gs() {
     const { schema: X, gen: J, opts: re } = A;
     re.$comment && X.$comment && K(A), q(A), M(A);
     const fe = J.const("_errs", o.default.errors);
-    T(A, fe), J.var(k, (0, u._)`${fe} === ${o.default.errors}`);
+    T(A, fe), J.var(k, (0, c._)`${fe} === ${o.default.errors}`);
   }
   function w(A) {
     (0, s.checkUnknownRules)(A), P(A);
@@ -16395,7 +16395,7 @@ function gs() {
   }
   function q(A) {
     const k = A.schema[A.opts.schemaId];
-    k && (A.baseId = (0, c.resolveUrl)(A.opts.uriResolver, A.baseId, k));
+    k && (A.baseId = (0, u.resolveUrl)(A.opts.uriResolver, A.baseId, k));
   }
   function M(A) {
     if (A.schema.$async && !A.schemaEnv.$async)
@@ -16404,18 +16404,18 @@ function gs() {
   function K({ gen: A, schemaEnv: k, schema: X, errSchemaPath: J, opts: re }) {
     const fe = X.$comment;
     if (re.$comment === !0)
-      A.code((0, u._)`${o.default.self}.logger.log(${fe})`);
+      A.code((0, c._)`${o.default.self}.logger.log(${fe})`);
     else if (typeof re.$comment == "function") {
-      const ye = (0, u.str)`${J}/$comment`, Ie = A.scopeValue("root", { ref: k.root });
-      A.code((0, u._)`${o.default.self}.opts.$comment(${fe}, ${ye}, ${Ie}.schema)`);
+      const ye = (0, c.str)`${J}/$comment`, Ie = A.scopeValue("root", { ref: k.root });
+      A.code((0, c._)`${o.default.self}.opts.$comment(${fe}, ${ye}, ${Ie}.schema)`);
     }
   }
   function L(A) {
     const { gen: k, schemaEnv: X, validateName: J, ValidationError: re, opts: fe } = A;
-    X.$async ? k.if((0, u._)`${o.default.errors} === 0`, () => k.return(o.default.data), () => k.throw((0, u._)`new ${re}(${o.default.vErrors})`)) : (k.assign((0, u._)`${J}.errors`, o.default.vErrors), fe.unevaluated && F(A), k.return((0, u._)`${o.default.errors} === 0`));
+    X.$async ? k.if((0, c._)`${o.default.errors} === 0`, () => k.return(o.default.data), () => k.throw((0, c._)`new ${re}(${o.default.vErrors})`)) : (k.assign((0, c._)`${J}.errors`, o.default.vErrors), fe.unevaluated && F(A), k.return((0, c._)`${o.default.errors} === 0`));
   }
   function F({ gen: A, evaluated: k, props: X, items: J }) {
-    X instanceof u.Name && A.assign((0, u._)`${k}.props`, X), J instanceof u.Name && A.assign((0, u._)`${k}.items`, J);
+    X instanceof c.Name && A.assign((0, c._)`${k}.props`, X), J instanceof c.Name && A.assign((0, c._)`${k}.items`, J);
   }
   function Y(A, k, X, J) {
     const { gen: re, schema: fe, data: ye, allErrors: Ie, opts: Le, self: Oe } = A, { RULES: be } = Oe;
@@ -16429,7 +16429,7 @@ function gs() {
       S(be.post);
     });
     function S(te) {
-      (0, a.shouldUseGroup)(fe, te) && (te.type ? (re.if((0, n.checkDataType)(te.type, ye, Le.strictNumbers)), B(A, te), k.length === 1 && k[0] === te.type && X && (re.else(), (0, n.reportTypeError)(A)), re.endIf()) : B(A, te), Ie || re.if((0, u._)`${o.default.errors} === ${J || 0}`));
+      (0, a.shouldUseGroup)(fe, te) && (te.type ? (re.if((0, n.checkDataType)(te.type, ye, Le.strictNumbers)), B(A, te), k.length === 1 && k[0] === te.type && X && (re.else(), (0, n.reportTypeError)(A)), re.endIf()) : B(A, te), Ie || re.if((0, c._)`${o.default.errors} === ${J || 0}`));
     }
   }
   function B(A, k) {
@@ -16491,13 +16491,13 @@ function gs() {
       ("code" in X ? X.trackErrors : X.errors !== !1) && (this.errsCount = k.gen.const("_errs", o.default.errors));
     }
     result(k, X, J) {
-      this.failResult((0, u.not)(k), X, J);
+      this.failResult((0, c.not)(k), X, J);
     }
     failResult(k, X, J) {
       this.gen.if(k), J ? J() : this.error(), X ? (this.gen.else(), X(), this.allErrors && this.gen.endIf()) : this.allErrors ? this.gen.endIf() : this.gen.else();
     }
     pass(k, X) {
-      this.failResult((0, u.not)(k), void 0, X);
+      this.failResult((0, c.not)(k), void 0, X);
     }
     fail(k) {
       if (k === void 0) {
@@ -16510,7 +16510,7 @@ function gs() {
       if (!this.$data)
         return this.fail(k);
       const { schemaCode: X } = this;
-      this.fail((0, u._)`${X} !== undefined && (${(0, u.or)(this.invalid$data(), k)})`);
+      this.fail((0, c._)`${X} !== undefined && (${(0, c.or)(this.invalid$data(), k)})`);
     }
     error(k, X, J) {
       if (X) {
@@ -16536,35 +16536,35 @@ function gs() {
     setParams(k, X) {
       X ? Object.assign(this.params, k) : this.params = k;
     }
-    block$data(k, X, J = u.nil) {
+    block$data(k, X, J = c.nil) {
       this.gen.block(() => {
         this.check$data(k, J), X();
       });
     }
-    check$data(k = u.nil, X = u.nil) {
+    check$data(k = c.nil, X = c.nil) {
       if (!this.$data)
         return;
       const { gen: J, schemaCode: re, schemaType: fe, def: ye } = this;
-      J.if((0, u.or)((0, u._)`${re} === undefined`, X)), k !== u.nil && J.assign(k, !0), (fe.length || ye.validateSchema) && (J.elseIf(this.invalid$data()), this.$dataError(), k !== u.nil && J.assign(k, !1)), J.else();
+      J.if((0, c.or)((0, c._)`${re} === undefined`, X)), k !== c.nil && J.assign(k, !0), (fe.length || ye.validateSchema) && (J.elseIf(this.invalid$data()), this.$dataError(), k !== c.nil && J.assign(k, !1)), J.else();
     }
     invalid$data() {
       const { gen: k, schemaCode: X, schemaType: J, def: re, it: fe } = this;
-      return (0, u.or)(ye(), Ie());
+      return (0, c.or)(ye(), Ie());
       function ye() {
         if (J.length) {
-          if (!(X instanceof u.Name))
+          if (!(X instanceof c.Name))
             throw new Error("ajv implementation error");
           const Le = Array.isArray(J) ? J : [J];
-          return (0, u._)`${(0, n.checkDataTypes)(Le, X, fe.opts.strictNumbers, n.DataType.Wrong)}`;
+          return (0, c._)`${(0, n.checkDataTypes)(Le, X, fe.opts.strictNumbers, n.DataType.Wrong)}`;
         }
-        return u.nil;
+        return c.nil;
       }
       function Ie() {
         if (re.validateSchema) {
           const Le = k.scopeValue("validate$data", { ref: re.validateSchema });
-          return (0, u._)`!${Le}(${X})`;
+          return (0, c._)`!${Le}(${X})`;
         }
-        return u.nil;
+        return c.nil;
       }
     }
     subschema(k, X) {
@@ -16580,7 +16580,7 @@ function gs() {
     mergeValidEvaluated(k, X) {
       const { it: J, gen: re } = this;
       if (J.opts.unevaluated && (J.props !== !0 || J.items !== !0))
-        return re.if(X, () => this.mergeEvaluated(k, u.Name)), !0;
+        return re.if(X, () => this.mergeEvaluated(k, c.Name)), !0;
     }
   }
   Xt.KeywordCxt = x;
@@ -16615,7 +16615,7 @@ function gs() {
     let ye = fe;
     const Ie = re.split("/");
     for (const Oe of Ie)
-      Oe && (fe = (0, u._)`${fe}${(0, u.getProperty)((0, s.unescapeJsonPointer)(Oe))}`, ye = (0, u._)`${ye} && ${fe}`);
+      Oe && (fe = (0, c._)`${fe}${(0, c.getProperty)((0, s.unescapeJsonPointer)(Oe))}`, ye = (0, c._)`${ye} && ${fe}`);
     return ye;
     function Le(Oe, be) {
       return `Cannot access ${Oe} ${be} levels up, current level is ${k}`;
@@ -16660,7 +16660,7 @@ function ml() {
     }
   }
   Et.SchemaEnv = i;
-  function u(h) {
+  function c(h) {
     const g = s.call(this, h);
     if (g)
       return g;
@@ -16719,7 +16719,7 @@ function ml() {
       this._compilations.delete(h);
     }
   }
-  Et.compileSchema = u;
+  Et.compileSchema = c;
   function o(h, g, p) {
     var E;
     p = (0, n.resolveUrl)(this.opts.uriResolver, g, p);
@@ -16732,11 +16732,11 @@ function ml() {
       _ && ($ = new i({ schema: _, schemaId: w, root: h, baseId: g }));
     }
     if ($ !== void 0)
-      return h.refs[p] = c.call(this, $);
+      return h.refs[p] = u.call(this, $);
   }
   Et.resolveRef = o;
-  function c(h) {
-    return (0, n.inlineRef)(h.schema, this.opts.inlineRefs) ? h.schema : h.validate ? h : u.call(this, h);
+  function u(h) {
+    return (0, n.inlineRef)(h.schema, this.opts.inlineRefs) ? h.schema : h.validate ? h : c.call(this, h);
   }
   function s(h) {
     for (const g of this._compilations)
@@ -16764,7 +16764,7 @@ function ml() {
       return typeof w?.schema != "object" ? void 0 : v.call(this, p, w);
     }
     if (typeof _?.schema == "object") {
-      if (_.validate || u.call(this, _), $ === (0, n.normalizeId)(g)) {
+      if (_.validate || c.call(this, _), $ === (0, n.normalizeId)(g)) {
         const { schema: w } = _, { schemaId: T } = this.opts, P = w[T];
         return P && (b = (0, n.resolveUrl)(this.opts.uriResolver, b, P)), new i({ schema: w, schemaId: T, root: h, baseId: b });
       }
@@ -16841,7 +16841,7 @@ function hS() {
     } }), Object.defineProperty(e, "CodeGen", { enumerable: !0, get: function() {
       return a.CodeGen;
     } });
-    const n = pl(), l = ys(), r = S0(), i = ml(), u = De(), o = ms(), c = Ya(), s = Ue(), d = fS, f = dS(), m = (V, C) => new RegExp(V, C);
+    const n = pl(), l = ys(), r = S0(), i = ml(), c = De(), o = ms(), u = Ya(), s = Ue(), d = fS, f = dS(), m = (V, C) => new RegExp(V, C);
     m.code = "new RegExp";
     const y = ["removeAdditional", "useDefaults", "coerceTypes"], v = /* @__PURE__ */ new Set([
       "validate",
@@ -16906,7 +16906,7 @@ function hS() {
       constructor(C = {}) {
         this.schemas = {}, this.refs = {}, this.formats = {}, this._compilations = /* @__PURE__ */ new Set(), this._loading = {}, this._cache = /* @__PURE__ */ new Map(), C = this.opts = { ...C, ...E(C) };
         const { es5: j, lines: D } = this.opts.code;
-        this.scope = new u.ValueScope({ scope: {}, prefixes: v, es5: j, lines: D }), this.logger = M(C.logger);
+        this.scope = new c.ValueScope({ scope: {}, prefixes: v, es5: j, lines: D }), this.logger = M(C.logger);
         const R = C.validateFormats;
         C.validateFormats = !1, this.RULES = (0, r.getRules)(), $.call(this, h, C, "NOT SUPPORTED"), $.call(this, g, C, "DEPRECATED", "warn"), this._metaOpts = G.call(this), C.formats && T.call(this), this._addVocabularies(), this._addDefaultMetaSchema(), C.keywords && P.call(this, C.keywords), typeof C.meta == "object" && this.addMetaSchema(C.meta), w.call(this), C.validateFormats = R;
       }
@@ -17074,8 +17074,8 @@ function hS() {
         B.call(this, j);
         const R = {
           ...j,
-          type: (0, c.getJSONTypes)(j.type),
-          schemaType: (0, c.getJSONTypes)(j.schemaType)
+          type: (0, u.getJSONTypes)(j.type),
+          schemaType: (0, u.getJSONTypes)(j.schemaType)
         };
         return (0, s.eachItem)(D, R.type.length === 0 ? (N) => F.call(this, N, R) : (N) => R.type.forEach((x) => F.call(this, N, R, x))), this;
       }
@@ -17240,8 +17240,8 @@ function hS() {
         keyword: V,
         definition: {
           ...C,
-          type: (0, c.getJSONTypes)(C.type),
-          schemaType: (0, c.getJSONTypes)(C.schemaType)
+          type: (0, u.getJSONTypes)(C.type),
+          schemaType: (0, u.getJSONTypes)(C.schemaType)
         }
       };
       C.before ? Y.call(this, x, O, C.before) : x.rules.push(O), N.all[V] = O, (D = C.implements) === null || D === void 0 || D.forEach((I) => this.addKeyword(I));
@@ -17281,8 +17281,8 @@ function mS() {
   const e = ys(), t = qt(), a = De(), n = dr(), l = ml(), r = Ue(), i = {
     keyword: "$ref",
     schemaType: "string",
-    code(c) {
-      const { gen: s, schema: d, it: f } = c, { baseId: m, schemaEnv: y, validateName: v, opts: h, self: g } = f, { root: p } = y;
+    code(u) {
+      const { gen: s, schema: d, it: f } = u, { baseId: m, schemaEnv: y, validateName: v, opts: h, self: g } = f, { root: p } = y;
       if ((d === "#" || d === "#/") && m === p.baseId)
         return b();
       const E = l.resolveRef.call(g, p, m, d);
@@ -17293,46 +17293,46 @@ function mS() {
       return _(E);
       function b() {
         if (y === p)
-          return o(c, v, y, y.$async);
+          return o(u, v, y, y.$async);
         const w = s.scopeValue("root", { ref: p });
-        return o(c, (0, a._)`${w}.validate`, p, p.$async);
+        return o(u, (0, a._)`${w}.validate`, p, p.$async);
       }
       function $(w) {
-        const T = u(c, w);
-        o(c, T, w, w.$async);
+        const T = c(u, w);
+        o(u, T, w, w.$async);
       }
       function _(w) {
-        const T = s.scopeValue("schema", h.code.source === !0 ? { ref: w, code: (0, a.stringify)(w) } : { ref: w }), P = s.name("valid"), G = c.subschema({
+        const T = s.scopeValue("schema", h.code.source === !0 ? { ref: w, code: (0, a.stringify)(w) } : { ref: w }), P = s.name("valid"), G = u.subschema({
           schema: w,
           dataTypes: [],
           schemaPath: a.nil,
           topSchemaRef: T,
           errSchemaPath: d
         }, P);
-        c.mergeEvaluated(G), c.ok(P);
+        u.mergeEvaluated(G), u.ok(P);
       }
     }
   };
-  function u(c, s) {
-    const { gen: d } = c;
+  function c(u, s) {
+    const { gen: d } = u;
     return s.validate ? d.scopeValue("validate", { ref: s.validate }) : (0, a._)`${d.scopeValue("wrapper", { ref: s })}.validate`;
   }
-  or.getValidate = u;
-  function o(c, s, d, f) {
-    const { gen: m, it: y } = c, { allErrors: v, schemaEnv: h, opts: g } = y, p = g.passContext ? n.default.this : a.nil;
+  or.getValidate = c;
+  function o(u, s, d, f) {
+    const { gen: m, it: y } = u, { allErrors: v, schemaEnv: h, opts: g } = y, p = g.passContext ? n.default.this : a.nil;
     f ? E() : b();
     function E() {
       if (!h.$async)
         throw new Error("async schema referenced by sync schema");
       const w = m.let("valid");
       m.try(() => {
-        m.code((0, a._)`await ${(0, t.callValidateCode)(c, s, p)}`), _(s), v || m.assign(w, !0);
+        m.code((0, a._)`await ${(0, t.callValidateCode)(u, s, p)}`), _(s), v || m.assign(w, !0);
       }, (T) => {
         m.if((0, a._)`!(${T} instanceof ${y.ValidationError})`, () => m.throw(T)), $(T), v || m.assign(w, !1);
-      }), c.ok(w);
+      }), u.ok(w);
     }
     function b() {
-      c.result((0, t.callValidateCode)(c, s, p), () => _(s), () => $(s));
+      u.result((0, t.callValidateCode)(u, s, p), () => _(s), () => $(s));
     }
     function $(w) {
       const T = (0, a._)`${w}.errors`;
@@ -17396,8 +17396,8 @@ function yS() {
     $data: !0,
     error: n,
     code(r) {
-      const { keyword: i, data: u, schemaCode: o } = r;
-      r.fail$data((0, e._)`${u} ${a[i].fail} ${o} || isNaN(${u})`);
+      const { keyword: i, data: c, schemaCode: o } = r;
+      r.fail$data((0, e._)`${c} ${a[i].fail} ${o} || isNaN(${c})`);
     }
   };
   return fa.default = l, fa;
@@ -17416,8 +17416,8 @@ function vS() {
       params: ({ schemaCode: n }) => (0, e._)`{multipleOf: ${n}}`
     },
     code(n) {
-      const { gen: l, data: r, schemaCode: i, it: u } = n, o = u.opts.multipleOfPrecision, c = l.let("res"), s = o ? (0, e._)`Math.abs(Math.round(${c}) - ${c}) > 1e-${o}` : (0, e._)`${c} !== parseInt(${c})`;
-      n.fail$data((0, e._)`(${i} === 0 || (${c} = ${r}/${i}, ${s}))`);
+      const { gen: l, data: r, schemaCode: i, it: c } = n, o = c.opts.multipleOfPrecision, u = l.let("res"), s = o ? (0, e._)`Math.abs(Math.round(${u}) - ${u}) > 1e-${o}` : (0, e._)`${u} !== parseInt(${u})`;
+      n.fail$data((0, e._)`(${i} === 0 || (${u} = ${r}/${i}, ${s}))`);
     }
   };
   return da.default = a, da;
@@ -17446,13 +17446,13 @@ function ES() {
     $data: !0,
     error: {
       message({ keyword: r, schemaCode: i }) {
-        const u = r === "maxLength" ? "more" : "fewer";
-        return (0, e.str)`must NOT have ${u} than ${i} characters`;
+        const c = r === "maxLength" ? "more" : "fewer";
+        return (0, e.str)`must NOT have ${c} than ${i} characters`;
       },
       params: ({ schemaCode: r }) => (0, e._)`{limit: ${r}}`
     },
     code(r) {
-      const { keyword: i, data: u, schemaCode: o, it: c } = r, s = i === "maxLength" ? e.operators.GT : e.operators.LT, d = c.opts.unicode === !1 ? (0, e._)`${u}.length` : (0, e._)`${(0, t.useFunc)(r.gen, a.default)}(${u})`;
+      const { keyword: i, data: c, schemaCode: o, it: u } = r, s = i === "maxLength" ? e.operators.GT : e.operators.LT, d = u.opts.unicode === !1 ? (0, e._)`${c}.length` : (0, e._)`${(0, t.useFunc)(r.gen, a.default)}(${c})`;
       r.fail$data((0, e._)`${d} ${s} ${o}`);
     }
   };
@@ -17472,7 +17472,7 @@ function wS() {
       params: ({ schemaCode: l }) => (0, t._)`{pattern: ${l}}`
     },
     code(l) {
-      const { data: r, $data: i, schema: u, schemaCode: o, it: c } = l, s = c.opts.unicodeRegExp ? "u" : "", d = i ? (0, t._)`(new RegExp(${o}, ${s}))` : (0, e.usePattern)(l, u);
+      const { data: r, $data: i, schema: c, schemaCode: o, it: u } = l, s = u.opts.unicodeRegExp ? "u" : "", d = i ? (0, t._)`(new RegExp(${o}, ${s}))` : (0, e.usePattern)(l, c);
       l.fail$data((0, t._)`!${d}.test(${r})`);
     }
   };
@@ -17495,8 +17495,8 @@ function $S() {
       params: ({ schemaCode: n }) => (0, e._)`{limit: ${n}}`
     },
     code(n) {
-      const { keyword: l, data: r, schemaCode: i } = n, u = l === "maxProperties" ? e.operators.GT : e.operators.LT;
-      n.fail$data((0, e._)`Object.keys(${r}).length ${u} ${i}`);
+      const { keyword: l, data: r, schemaCode: i } = n, c = l === "maxProperties" ? e.operators.GT : e.operators.LT;
+      n.fail$data((0, e._)`Object.keys(${r}).length ${c} ${i}`);
     }
   };
   return ga.default = a, ga;
@@ -17515,13 +17515,13 @@ function SS() {
       params: ({ params: { missingProperty: r } }) => (0, t._)`{missingProperty: ${r}}`
     },
     code(r) {
-      const { gen: i, schema: u, schemaCode: o, data: c, $data: s, it: d } = r, { opts: f } = d;
-      if (!s && u.length === 0)
+      const { gen: i, schema: c, schemaCode: o, data: u, $data: s, it: d } = r, { opts: f } = d;
+      if (!s && c.length === 0)
         return;
-      const m = u.length >= f.loopRequired;
+      const m = c.length >= f.loopRequired;
       if (d.allErrors ? y() : v(), f.strictRequired) {
         const p = r.parentSchema.properties, { definedProperties: E } = r.it;
-        for (const b of u)
+        for (const b of c)
           if (p?.[b] === void 0 && !E.has(b)) {
             const $ = d.schemaEnv.baseId + d.errSchemaPath, _ = `required property "${b}" is not defined at "${$}" (strictRequired)`;
             (0, a.checkStrictMode)(d, _, d.opts.strictRequired);
@@ -17531,7 +17531,7 @@ function SS() {
         if (m || s)
           r.block$data(t.nil, h);
         else
-          for (const p of u)
+          for (const p of c)
             (0, e.checkReportMissingProp)(r, p);
       }
       function v() {
@@ -17540,16 +17540,16 @@ function SS() {
           const E = i.let("valid", !0);
           r.block$data(E, () => g(p, E)), r.ok(E);
         } else
-          i.if((0, e.checkMissingProp)(r, u, p)), (0, e.reportMissingProp)(r, p), i.else();
+          i.if((0, e.checkMissingProp)(r, c, p)), (0, e.reportMissingProp)(r, p), i.else();
       }
       function h() {
         i.forOf("prop", o, (p) => {
-          r.setParams({ missingProperty: p }), i.if((0, e.noPropertyInData)(i, c, p, f.ownProperties), () => r.error());
+          r.setParams({ missingProperty: p }), i.if((0, e.noPropertyInData)(i, u, p, f.ownProperties), () => r.error());
         });
       }
       function g(p, E) {
         r.setParams({ missingProperty: p }), i.forOf(p, o, () => {
-          i.assign(E, (0, e.propertyInData)(i, c, p, f.ownProperties)), i.if((0, t.not)(E), () => {
+          i.assign(E, (0, e.propertyInData)(i, u, p, f.ownProperties)), i.if((0, t.not)(E), () => {
             r.error(), i.break();
           });
         }, t.nil);
@@ -17575,8 +17575,8 @@ function bS() {
       params: ({ schemaCode: n }) => (0, e._)`{limit: ${n}}`
     },
     code(n) {
-      const { keyword: l, data: r, schemaCode: i } = n, u = l === "maxItems" ? e.operators.GT : e.operators.LT;
-      n.fail$data((0, e._)`${r}.length ${u} ${i}`);
+      const { keyword: l, data: r, schemaCode: i } = n, c = l === "maxItems" ? e.operators.GT : e.operators.LT;
+      n.fail$data((0, e._)`${r}.length ${c} ${i}`);
     }
   };
   return va.default = a, va;
@@ -17598,34 +17598,34 @@ function RS() {
     schemaType: "boolean",
     $data: !0,
     error: {
-      message: ({ params: { i, j: u } }) => (0, t.str)`must NOT have duplicate items (items ## ${u} and ${i} are identical)`,
-      params: ({ params: { i, j: u } }) => (0, t._)`{i: ${i}, j: ${u}}`
+      message: ({ params: { i, j: c } }) => (0, t.str)`must NOT have duplicate items (items ## ${c} and ${i} are identical)`,
+      params: ({ params: { i, j: c } }) => (0, t._)`{i: ${i}, j: ${c}}`
     },
     code(i) {
-      const { gen: u, data: o, $data: c, schema: s, parentSchema: d, schemaCode: f, it: m } = i;
-      if (!c && !s)
+      const { gen: c, data: o, $data: u, schema: s, parentSchema: d, schemaCode: f, it: m } = i;
+      if (!u && !s)
         return;
-      const y = u.let("valid"), v = d.items ? (0, e.getSchemaTypes)(d.items) : [];
+      const y = c.let("valid"), v = d.items ? (0, e.getSchemaTypes)(d.items) : [];
       i.block$data(y, h, (0, t._)`${f} === false`), i.ok(y);
       function h() {
-        const b = u.let("i", (0, t._)`${o}.length`), $ = u.let("j");
-        i.setParams({ i: b, j: $ }), u.assign(y, !0), u.if((0, t._)`${b} > 1`, () => (g() ? p : E)(b, $));
+        const b = c.let("i", (0, t._)`${o}.length`), $ = c.let("j");
+        i.setParams({ i: b, j: $ }), c.assign(y, !0), c.if((0, t._)`${b} > 1`, () => (g() ? p : E)(b, $));
       }
       function g() {
         return v.length > 0 && !v.some((b) => b === "object" || b === "array");
       }
       function p(b, $) {
-        const _ = u.name("item"), w = (0, e.checkDataTypes)(v, _, m.opts.strictNumbers, e.DataType.Wrong), T = u.const("indices", (0, t._)`{}`);
-        u.for((0, t._)`;${b}--;`, () => {
-          u.let(_, (0, t._)`${o}[${b}]`), u.if(w, (0, t._)`continue`), v.length > 1 && u.if((0, t._)`typeof ${_} == "string"`, (0, t._)`${_} += "_"`), u.if((0, t._)`typeof ${T}[${_}] == "number"`, () => {
-            u.assign($, (0, t._)`${T}[${_}]`), i.error(), u.assign(y, !1).break();
+        const _ = c.name("item"), w = (0, e.checkDataTypes)(v, _, m.opts.strictNumbers, e.DataType.Wrong), T = c.const("indices", (0, t._)`{}`);
+        c.for((0, t._)`;${b}--;`, () => {
+          c.let(_, (0, t._)`${o}[${b}]`), c.if(w, (0, t._)`continue`), v.length > 1 && c.if((0, t._)`typeof ${_} == "string"`, (0, t._)`${_} += "_"`), c.if((0, t._)`typeof ${T}[${_}] == "number"`, () => {
+            c.assign($, (0, t._)`${T}[${_}]`), i.error(), c.assign(y, !1).break();
           }).code((0, t._)`${T}[${_}] = ${b}`);
         });
       }
       function E(b, $) {
-        const _ = (0, a.useFunc)(u, n.default), w = u.name("outer");
-        u.label(w).for((0, t._)`;${b}--;`, () => u.for((0, t._)`${$} = ${b}; ${$}--;`, () => u.if((0, t._)`${_}(${o}[${b}], ${o}[${$}])`, () => {
-          i.error(), u.assign(y, !1).break(w);
+        const _ = (0, a.useFunc)(c, n.default), w = c.name("outer");
+        c.label(w).for((0, t._)`;${b}--;`, () => c.for((0, t._)`${$} = ${b}; ${$}--;`, () => c.if((0, t._)`${_}(${o}[${b}], ${o}[${$}])`, () => {
+          i.error(), c.assign(y, !1).break(w);
         })));
       }
     }
@@ -17644,8 +17644,8 @@ function TS() {
       params: ({ schemaCode: r }) => (0, e._)`{allowedValue: ${r}}`
     },
     code(r) {
-      const { gen: i, data: u, $data: o, schemaCode: c, schema: s } = r;
-      o || s && typeof s == "object" ? r.fail$data((0, e._)`!${(0, t.useFunc)(i, a.default)}(${u}, ${c})`) : r.fail((0, e._)`${s} !== ${u}`);
+      const { gen: i, data: c, $data: o, schemaCode: u, schema: s } = r;
+      o || s && typeof s == "object" ? r.fail$data((0, e._)`!${(0, t.useFunc)(i, a.default)}(${c}, ${u})`) : r.fail((0, e._)`${s} !== ${c}`);
     }
   };
   return wa.default = l, wa;
@@ -17663,28 +17663,28 @@ function PS() {
       params: ({ schemaCode: r }) => (0, e._)`{allowedValues: ${r}}`
     },
     code(r) {
-      const { gen: i, data: u, $data: o, schema: c, schemaCode: s, it: d } = r;
-      if (!o && c.length === 0)
+      const { gen: i, data: c, $data: o, schema: u, schemaCode: s, it: d } = r;
+      if (!o && u.length === 0)
         throw new Error("enum must have non-empty array");
-      const f = c.length >= d.opts.loopEnum;
+      const f = u.length >= d.opts.loopEnum;
       let m;
       const y = () => m ?? (m = (0, t.useFunc)(i, a.default));
       let v;
       if (f || o)
         v = i.let("valid"), r.block$data(v, h);
       else {
-        if (!Array.isArray(c))
+        if (!Array.isArray(u))
           throw new Error("ajv implementation error");
         const p = i.const("vSchema", s);
-        v = (0, e.or)(...c.map((E, b) => g(p, b)));
+        v = (0, e.or)(...u.map((E, b) => g(p, b)));
       }
       r.pass(v);
       function h() {
-        i.assign(v, !1), i.forOf("v", s, (p) => i.if((0, e._)`${y()}(${u}, ${p})`, () => i.assign(v, !0).break()));
+        i.assign(v, !1), i.forOf("v", s, (p) => i.if((0, e._)`${y()}(${c}, ${p})`, () => i.assign(v, !0).break()));
       }
       function g(p, E) {
-        const b = c[E];
-        return typeof b == "object" && b !== null ? (0, e._)`${y()}(${u}, ${p}[${E}])` : (0, e._)`${u} === ${b}`;
+        const b = u[E];
+        return typeof b == "object" && b !== null ? (0, e._)`${y()}(${c}, ${p}[${E}])` : (0, e._)`${c} === ${b}`;
       }
     }
   };
@@ -17694,7 +17694,7 @@ var tg;
 function NS() {
   if (tg) return la;
   tg = 1, Object.defineProperty(la, "__esModule", { value: !0 });
-  const e = yS(), t = vS(), a = ES(), n = wS(), l = $S(), r = SS(), i = bS(), u = RS(), o = TS(), c = PS(), s = [
+  const e = yS(), t = vS(), a = ES(), n = wS(), l = $S(), r = SS(), i = bS(), c = RS(), o = TS(), u = PS(), s = [
     // number
     e.default,
     t.default,
@@ -17706,12 +17706,12 @@ function NS() {
     r.default,
     // array
     i.default,
-    u.default,
+    c.default,
     // any
     { keyword: "type", schemaType: ["string", "array"] },
     { keyword: "nullable", schemaType: "boolean" },
     o.default,
-    c.default
+    u.default
   ];
   return la.default = s, la;
 }
@@ -17729,27 +17729,27 @@ function R0() {
       params: ({ params: { len: r } }) => (0, e._)`{limit: ${r}}`
     },
     code(r) {
-      const { parentSchema: i, it: u } = r, { items: o } = i;
+      const { parentSchema: i, it: c } = r, { items: o } = i;
       if (!Array.isArray(o)) {
-        (0, t.checkStrictMode)(u, '"additionalItems" is ignored when "items" is not an array of schemas');
+        (0, t.checkStrictMode)(c, '"additionalItems" is ignored when "items" is not an array of schemas');
         return;
       }
       l(r, o);
     }
   };
   function l(r, i) {
-    const { gen: u, schema: o, data: c, keyword: s, it: d } = r;
+    const { gen: c, schema: o, data: u, keyword: s, it: d } = r;
     d.items = !0;
-    const f = u.const("len", (0, e._)`${c}.length`);
+    const f = c.const("len", (0, e._)`${u}.length`);
     if (o === !1)
       r.setParams({ len: i.length }), r.pass((0, e._)`${f} <= ${i.length}`);
     else if (typeof o == "object" && !(0, t.alwaysValidSchema)(d, o)) {
-      const y = u.var("valid", (0, e._)`${f} <= ${i.length}`);
-      u.if((0, e.not)(y), () => m(y)), r.ok(y);
+      const y = c.var("valid", (0, e._)`${f} <= ${i.length}`);
+      c.if((0, e.not)(y), () => m(y)), r.ok(y);
     }
     function m(y) {
-      u.forRange("i", i.length, f, (v) => {
-        r.subschema({ keyword: s, dataProp: v, dataPropType: t.Type.Num }, y), d.allErrors || u.if((0, e.not)(y), () => u.break());
+      c.forRange("i", i.length, f, (v) => {
+        r.subschema({ keyword: s, dataProp: v, dataPropType: t.Type.Num }, y), d.allErrors || c.if((0, e.not)(y), () => c.break());
       });
     }
   }
@@ -17765,17 +17765,17 @@ function T0() {
     schemaType: ["object", "array", "boolean"],
     before: "uniqueItems",
     code(r) {
-      const { schema: i, it: u } = r;
+      const { schema: i, it: c } = r;
       if (Array.isArray(i))
         return l(r, "additionalItems", i);
-      u.items = !0, !(0, t.alwaysValidSchema)(u, i) && r.ok((0, a.validateArray)(r));
+      c.items = !0, !(0, t.alwaysValidSchema)(c, i) && r.ok((0, a.validateArray)(r));
     }
   };
-  function l(r, i, u = r.schema) {
-    const { gen: o, parentSchema: c, data: s, keyword: d, it: f } = r;
-    v(c), f.opts.unevaluated && u.length && f.items !== !0 && (f.items = t.mergeEvaluated.items(o, u.length, f.items));
+  function l(r, i, c = r.schema) {
+    const { gen: o, parentSchema: u, data: s, keyword: d, it: f } = r;
+    v(u), f.opts.unevaluated && c.length && f.items !== !0 && (f.items = t.mergeEvaluated.items(o, c.length, f.items));
     const m = o.name("valid"), y = o.const("len", (0, e._)`${s}.length`);
-    u.forEach((h, g) => {
+    c.forEach((h, g) => {
       (0, t.alwaysValidSchema)(f, h) || (o.if((0, e._)`${y} > ${g}`, () => r.subschema({
         keyword: d,
         schemaProp: g,
@@ -17783,7 +17783,7 @@ function T0() {
       }, m)), r.ok(m));
     });
     function v(h) {
-      const { opts: g, errSchemaPath: p } = f, E = u.length, b = E === h.minItems && (E === h.maxItems || h[i] === !1);
+      const { opts: g, errSchemaPath: p } = f, E = c.length, b = E === h.minItems && (E === h.maxItems || h[i] === !1);
       if (g.strictTuples && !b) {
         const $ = `"${d}" is ${E}-tuple, but minItems or maxItems/${i} are not specified or different at path "${p}"`;
         (0, t.checkStrictMode)(f, $, g.strictTuples);
@@ -17819,8 +17819,8 @@ function OS() {
       params: ({ params: { len: i } }) => (0, e._)`{limit: ${i}}`
     },
     code(i) {
-      const { schema: u, parentSchema: o, it: c } = i, { prefixItems: s } = o;
-      c.items = !0, !(0, t.alwaysValidSchema)(c, u) && (s ? (0, n.validateAdditionalItems)(i, s) : i.ok((0, a.validateArray)(i)));
+      const { schema: c, parentSchema: o, it: u } = i, { prefixItems: s } = o;
+      u.items = !0, !(0, t.alwaysValidSchema)(u, c) && (s ? (0, n.validateAdditionalItems)(i, s) : i.ok((0, a.validateArray)(i)));
     }
   };
   return Ra.default = r, Ra;
@@ -17840,25 +17840,25 @@ function AS() {
       params: ({ params: { min: l, max: r } }) => r === void 0 ? (0, e._)`{minContains: ${l}}` : (0, e._)`{minContains: ${l}, maxContains: ${r}}`
     },
     code(l) {
-      const { gen: r, schema: i, parentSchema: u, data: o, it: c } = l;
+      const { gen: r, schema: i, parentSchema: c, data: o, it: u } = l;
       let s, d;
-      const { minContains: f, maxContains: m } = u;
-      c.opts.next ? (s = f === void 0 ? 1 : f, d = m) : s = 1;
+      const { minContains: f, maxContains: m } = c;
+      u.opts.next ? (s = f === void 0 ? 1 : f, d = m) : s = 1;
       const y = r.const("len", (0, e._)`${o}.length`);
       if (l.setParams({ min: s, max: d }), d === void 0 && s === 0) {
-        (0, t.checkStrictMode)(c, '"minContains" == 0 without "maxContains": "contains" keyword ignored');
+        (0, t.checkStrictMode)(u, '"minContains" == 0 without "maxContains": "contains" keyword ignored');
         return;
       }
       if (d !== void 0 && s > d) {
-        (0, t.checkStrictMode)(c, '"minContains" > "maxContains" is always invalid'), l.fail();
+        (0, t.checkStrictMode)(u, '"minContains" > "maxContains" is always invalid'), l.fail();
         return;
       }
-      if ((0, t.alwaysValidSchema)(c, i)) {
+      if ((0, t.alwaysValidSchema)(u, i)) {
         let E = (0, e._)`${y} >= ${s}`;
         d !== void 0 && (E = (0, e._)`${E} && ${y} <= ${d}`), l.pass(E);
         return;
       }
-      c.items = !0;
+      u.items = !0;
       const v = r.name("valid");
       d === void 0 && s === 1 ? g(v, () => r.if(v, () => r.break())) : s === 0 ? (r.let(v, !0), d !== void 0 && r.if((0, e._)`${o}.length > 0`, h)) : (r.let(v, !1), h()), l.result(v, () => l.reset());
       function h() {
@@ -17888,13 +17888,13 @@ function CS() {
     Object.defineProperty(e, "__esModule", { value: !0 }), e.validateSchemaDeps = e.validatePropertyDeps = e.error = void 0;
     const t = De(), a = Ue(), n = qt();
     e.error = {
-      message: ({ params: { property: o, depsCount: c, deps: s } }) => {
-        const d = c === 1 ? "property" : "properties";
+      message: ({ params: { property: o, depsCount: u, deps: s } }) => {
+        const d = u === 1 ? "property" : "properties";
         return (0, t.str)`must have ${d} ${s} when property ${o} is present`;
       },
-      params: ({ params: { property: o, depsCount: c, deps: s, missingProperty: d } }) => (0, t._)`{property: ${o},
+      params: ({ params: { property: o, depsCount: u, deps: s, missingProperty: d } }) => (0, t._)`{property: ${o},
     missingProperty: ${d},
-    depsCount: ${c},
+    depsCount: ${u},
     deps: ${s}}`
       // TODO change to reference
     };
@@ -17904,27 +17904,27 @@ function CS() {
       schemaType: "object",
       error: e.error,
       code(o) {
-        const [c, s] = r(o);
-        i(o, c), u(o, s);
+        const [u, s] = r(o);
+        i(o, u), c(o, s);
       }
     };
     function r({ schema: o }) {
-      const c = {}, s = {};
+      const u = {}, s = {};
       for (const d in o) {
         if (d === "__proto__")
           continue;
-        const f = Array.isArray(o[d]) ? c : s;
+        const f = Array.isArray(o[d]) ? u : s;
         f[d] = o[d];
       }
-      return [c, s];
+      return [u, s];
     }
-    function i(o, c = o.schema) {
+    function i(o, u = o.schema) {
       const { gen: s, data: d, it: f } = o;
-      if (Object.keys(c).length === 0)
+      if (Object.keys(u).length === 0)
         return;
       const m = s.let("missing");
-      for (const y in c) {
-        const v = c[y];
+      for (const y in u) {
+        const v = u[y];
         if (v.length === 0)
           continue;
         const h = (0, n.propertyInData)(s, d, y, f.opts.ownProperties);
@@ -17939,10 +17939,10 @@ function CS() {
       }
     }
     e.validatePropertyDeps = i;
-    function u(o, c = o.schema) {
+    function c(o, u = o.schema) {
       const { gen: s, data: d, keyword: f, it: m } = o, y = s.name("valid");
-      for (const v in c)
-        (0, a.alwaysValidSchema)(m, c[v]) || (s.if(
+      for (const v in u)
+        (0, a.alwaysValidSchema)(m, u[v]) || (s.if(
           (0, n.propertyInData)(s, d, v, m.opts.ownProperties),
           () => {
             const h = o.subschema({ keyword: f, schemaProp: v }, y);
@@ -17952,7 +17952,7 @@ function CS() {
           // TODO var
         ), o.ok(y));
     }
-    e.validateSchemaDeps = u, e.default = l;
+    e.validateSchemaDeps = c, e.default = l;
   })(zc)), zc;
 }
 var Pa = {}, cg;
@@ -17968,21 +17968,21 @@ function DS() {
       params: ({ params: l }) => (0, e._)`{propertyName: ${l.propertyName}}`
     },
     code(l) {
-      const { gen: r, schema: i, data: u, it: o } = l;
+      const { gen: r, schema: i, data: c, it: o } = l;
       if ((0, t.alwaysValidSchema)(o, i))
         return;
-      const c = r.name("valid");
-      r.forIn("key", u, (s) => {
+      const u = r.name("valid");
+      r.forIn("key", c, (s) => {
         l.setParams({ propertyName: s }), l.subschema({
           keyword: "propertyNames",
           data: s,
           dataTypes: ["string"],
           propertyName: s,
           compositeRule: !0
-        }, c), r.if((0, e.not)(c), () => {
+        }, u), r.if((0, e.not)(u), () => {
           l.error(!0), o.allErrors || r.break();
         });
-      }), l.ok(c);
+      }), l.ok(u);
     }
   };
   return Pa.default = n, Pa;
@@ -18002,29 +18002,29 @@ function P0() {
       params: ({ params: i }) => (0, t._)`{additionalProperty: ${i.additionalProperty}}`
     },
     code(i) {
-      const { gen: u, schema: o, parentSchema: c, data: s, errsCount: d, it: f } = i;
+      const { gen: c, schema: o, parentSchema: u, data: s, errsCount: d, it: f } = i;
       if (!d)
         throw new Error("ajv implementation error");
       const { allErrors: m, opts: y } = f;
       if (f.props = !0, y.removeAdditional !== "all" && (0, n.alwaysValidSchema)(f, o))
         return;
-      const v = (0, e.allSchemaProperties)(c.properties), h = (0, e.allSchemaProperties)(c.patternProperties);
+      const v = (0, e.allSchemaProperties)(u.properties), h = (0, e.allSchemaProperties)(u.patternProperties);
       g(), i.ok((0, t._)`${d} === ${a.default.errors}`);
       function g() {
-        u.forIn("key", s, (_) => {
-          !v.length && !h.length ? b(_) : u.if(p(_), () => b(_));
+        c.forIn("key", s, (_) => {
+          !v.length && !h.length ? b(_) : c.if(p(_), () => b(_));
         });
       }
       function p(_) {
         let w;
         if (v.length > 8) {
-          const T = (0, n.schemaRefOrVal)(f, c.properties, "properties");
-          w = (0, e.isOwnProperty)(u, T, _);
+          const T = (0, n.schemaRefOrVal)(f, u.properties, "properties");
+          w = (0, e.isOwnProperty)(c, T, _);
         } else v.length ? w = (0, t.or)(...v.map((T) => (0, t._)`${_} === ${T}`)) : w = t.nil;
         return h.length && (w = (0, t.or)(w, ...h.map((T) => (0, t._)`${(0, e.usePattern)(i, T)}.test(${_})`))), (0, t.not)(w);
       }
       function E(_) {
-        u.code((0, t._)`delete ${s}[${_}]`);
+        c.code((0, t._)`delete ${s}[${_}]`);
       }
       function b(_) {
         if (y.removeAdditional === "all" || y.removeAdditional && o === !1) {
@@ -18032,14 +18032,14 @@ function P0() {
           return;
         }
         if (o === !1) {
-          i.setParams({ additionalProperty: _ }), i.error(), m || u.break();
+          i.setParams({ additionalProperty: _ }), i.error(), m || c.break();
           return;
         }
         if (typeof o == "object" && !(0, n.alwaysValidSchema)(f, o)) {
-          const w = u.name("valid");
-          y.removeAdditional === "failing" ? ($(_, w, !1), u.if((0, t.not)(w), () => {
+          const w = c.name("valid");
+          y.removeAdditional === "failing" ? ($(_, w, !1), c.if((0, t.not)(w), () => {
             i.reset(), E(_);
-          })) : ($(_, w), m || u.if((0, t.not)(w), () => u.break()));
+          })) : ($(_, w), m || c.if((0, t.not)(w), () => c.break()));
         }
       }
       function $(_, w, T) {
@@ -18067,20 +18067,20 @@ function LS() {
     type: "object",
     schemaType: "object",
     code(r) {
-      const { gen: i, schema: u, parentSchema: o, data: c, it: s } = r;
+      const { gen: i, schema: c, parentSchema: o, data: u, it: s } = r;
       s.opts.removeAdditional === "all" && o.additionalProperties === void 0 && n.default.code(new e.KeywordCxt(s, n.default, "additionalProperties"));
-      const d = (0, t.allSchemaProperties)(u);
+      const d = (0, t.allSchemaProperties)(c);
       for (const h of d)
         s.definedProperties.add(h);
       s.opts.unevaluated && d.length && s.props !== !0 && (s.props = a.mergeEvaluated.props(i, (0, a.toHash)(d), s.props));
-      const f = d.filter((h) => !(0, a.alwaysValidSchema)(s, u[h]));
+      const f = d.filter((h) => !(0, a.alwaysValidSchema)(s, c[h]));
       if (f.length === 0)
         return;
       const m = i.name("valid");
       for (const h of f)
-        y(h) ? v(h) : (i.if((0, t.propertyInData)(i, c, h, s.opts.ownProperties)), v(h), s.allErrors || i.else().var(m, !0), i.endIf()), r.it.definedProperties.add(h), r.ok(m);
+        y(h) ? v(h) : (i.if((0, t.propertyInData)(i, u, h, s.opts.ownProperties)), v(h), s.allErrors || i.else().var(m, !0), i.endIf()), r.it.definedProperties.add(h), r.ok(m);
       function y(h) {
-        return s.opts.useDefaults && !s.compositeRule && u[h].default !== void 0;
+        return s.opts.useDefaults && !s.compositeRule && c[h].default !== void 0;
       }
       function v(h) {
         r.subschema({
@@ -18102,10 +18102,10 @@ function kS() {
     type: "object",
     schemaType: "object",
     code(r) {
-      const { gen: i, schema: u, data: o, parentSchema: c, it: s } = r, { opts: d } = s, f = (0, e.allSchemaProperties)(u), m = f.filter((b) => (0, a.alwaysValidSchema)(s, u[b]));
+      const { gen: i, schema: c, data: o, parentSchema: u, it: s } = r, { opts: d } = s, f = (0, e.allSchemaProperties)(c), m = f.filter((b) => (0, a.alwaysValidSchema)(s, c[b]));
       if (f.length === 0 || m.length === f.length && (!s.opts.unevaluated || s.props === !0))
         return;
-      const y = d.strictSchema && !d.allowMatchingProperties && c.properties, v = i.name("valid");
+      const y = d.strictSchema && !d.allowMatchingProperties && u.properties, v = i.name("valid");
       s.props !== !0 && !(s.props instanceof t.Name) && (s.props = (0, n.evaluatedPropsToName)(i, s.props));
       const { props: h } = s;
       g();
@@ -18186,15 +18186,15 @@ function US() {
       params: ({ params: l }) => (0, e._)`{passingSchemas: ${l.passing}}`
     },
     code(l) {
-      const { gen: r, schema: i, parentSchema: u, it: o } = l;
+      const { gen: r, schema: i, parentSchema: c, it: o } = l;
       if (!Array.isArray(i))
         throw new Error("ajv implementation error");
-      if (o.opts.discriminator && u.discriminator)
+      if (o.opts.discriminator && c.discriminator)
         return;
-      const c = i, s = r.let("valid", !1), d = r.let("passing", null), f = r.name("_valid");
+      const u = i, s = r.let("valid", !1), d = r.let("passing", null), f = r.name("_valid");
       l.setParams({ passing: d }), r.block(m), l.result(s, () => l.reset(), () => l.error(!0));
       function m() {
-        c.forEach((y, v) => {
+        u.forEach((y, v) => {
           let h;
           (0, t.alwaysValidSchema)(o, y) ? r.var(f, !0) : h = l.subschema({
             keyword: "oneOf",
@@ -18221,11 +18221,11 @@ function jS() {
       if (!Array.isArray(l))
         throw new Error("ajv implementation error");
       const i = n.name("valid");
-      l.forEach((u, o) => {
-        if ((0, e.alwaysValidSchema)(r, u))
+      l.forEach((c, o) => {
+        if ((0, e.alwaysValidSchema)(r, c))
           return;
-        const c = a.subschema({ keyword: "allOf", schemaProp: o }, i);
-        a.ok(i), a.mergeEvaluated(c);
+        const u = a.subschema({ keyword: "allOf", schemaProp: o }, i);
+        a.ok(i), a.mergeEvaluated(u);
       });
     }
   };
@@ -18244,16 +18244,16 @@ function MS() {
       params: ({ params: r }) => (0, e._)`{failingKeyword: ${r.ifClause}}`
     },
     code(r) {
-      const { gen: i, parentSchema: u, it: o } = r;
-      u.then === void 0 && u.else === void 0 && (0, t.checkStrictMode)(o, '"if" without "then" and "else" is ignored');
-      const c = l(o, "then"), s = l(o, "else");
-      if (!c && !s)
+      const { gen: i, parentSchema: c, it: o } = r;
+      c.then === void 0 && c.else === void 0 && (0, t.checkStrictMode)(o, '"if" without "then" and "else" is ignored');
+      const u = l(o, "then"), s = l(o, "else");
+      if (!u && !s)
         return;
       const d = i.let("valid", !0), f = i.name("_valid");
-      if (m(), r.reset(), c && s) {
+      if (m(), r.reset(), u && s) {
         const v = i.let("ifClause");
         r.setParams({ ifClause: v }), i.if(f, y("then", v), y("else", v));
-      } else c ? i.if(f, y("then")) : i.if((0, e.not)(f), y("else"));
+      } else u ? i.if(f, y("then")) : i.if((0, e.not)(f), y("else"));
       r.pass(d, () => r.error(!0));
       function m() {
         const v = r.subschema({
@@ -18273,8 +18273,8 @@ function MS() {
     }
   };
   function l(r, i) {
-    const u = r.schema[i];
-    return u !== void 0 && !(0, t.alwaysValidSchema)(r, u);
+    const c = r.schema[i];
+    return c !== void 0 && !(0, t.alwaysValidSchema)(r, c);
   }
   return ka.default = n, ka;
 }
@@ -18295,7 +18295,7 @@ var vg;
 function VS() {
   if (vg) return Sa;
   vg = 1, Object.defineProperty(Sa, "__esModule", { value: !0 });
-  const e = R0(), t = IS(), a = T0(), n = OS(), l = AS(), r = CS(), i = DS(), u = P0(), o = LS(), c = kS(), s = qS(), d = FS(), f = US(), m = jS(), y = MS(), v = xS();
+  const e = R0(), t = IS(), a = T0(), n = OS(), l = AS(), r = CS(), i = DS(), c = P0(), o = LS(), u = kS(), s = qS(), d = FS(), f = US(), m = jS(), y = MS(), v = xS();
   function h(g = !1) {
     const p = [
       // any
@@ -18307,10 +18307,10 @@ function VS() {
       v.default,
       // object
       i.default,
-      u.default,
+      c.default,
       r.default,
       o.default,
-      c.default
+      u.default
     ];
     return g ? p.push(t.default, n.default) : p.push(e.default, a.default), p.push(l.default), p;
   }
@@ -18330,18 +18330,18 @@ function GS() {
       params: ({ schemaCode: n }) => (0, e._)`{format: ${n}}`
     },
     code(n, l) {
-      const { gen: r, data: i, $data: u, schema: o, schemaCode: c, it: s } = n, { opts: d, errSchemaPath: f, schemaEnv: m, self: y } = s;
+      const { gen: r, data: i, $data: c, schema: o, schemaCode: u, it: s } = n, { opts: d, errSchemaPath: f, schemaEnv: m, self: y } = s;
       if (!d.validateFormats)
         return;
-      u ? v() : h();
+      c ? v() : h();
       function v() {
         const g = r.scopeValue("formats", {
           ref: y.formats,
           code: d.code.formats
-        }), p = r.const("fDef", (0, e._)`${g}[${c}]`), E = r.let("fType"), b = r.let("format");
+        }), p = r.const("fDef", (0, e._)`${g}[${u}]`), E = r.let("fType"), b = r.let("format");
         r.if((0, e._)`typeof ${p} == "object" && !(${p} instanceof RegExp)`, () => r.assign(E, (0, e._)`${p}.type || "string"`).assign(b, (0, e._)`${p}.validate`), () => r.assign(E, (0, e._)`"string"`).assign(b, p)), n.fail$data((0, e.or)($(), _()));
         function $() {
-          return d.strictSchema === !1 ? e.nil : (0, e._)`${c} && !${b}`;
+          return d.strictSchema === !1 ? e.nil : (0, e._)`${u} && !${b}`;
         }
         function _() {
           const w = m.$async ? (0, e._)`(${p}.async ? await ${b}(${i}) : ${b}(${i}))` : (0, e._)`${b}(${i})`, T = (0, e._)`(typeof ${b} == "function" ? ${w} : ${b}.test(${i}))`;
@@ -18440,11 +18440,11 @@ function XS() {
     type: "object",
     schemaType: "object",
     error: {
-      message: ({ params: { discrError: u, tagName: o } }) => u === t.DiscrError.Tag ? `tag "${o}" must be string` : `value of tag "${o}" must be in oneOf`,
-      params: ({ params: { discrError: u, tag: o, tagName: c } }) => (0, e._)`{error: ${u}, tag: ${c}, tagValue: ${o}}`
+      message: ({ params: { discrError: c, tagName: o } }) => c === t.DiscrError.Tag ? `tag "${o}" must be string` : `value of tag "${o}" must be in oneOf`,
+      params: ({ params: { discrError: c, tag: o, tagName: u } }) => (0, e._)`{error: ${c}, tag: ${u}, tagValue: ${o}}`
     },
-    code(u) {
-      const { gen: o, data: c, schema: s, parentSchema: d, it: f } = u, { oneOf: m } = d;
+    code(c) {
+      const { gen: o, data: u, schema: s, parentSchema: d, it: f } = c, { oneOf: m } = d;
       if (!f.opts.discriminator)
         throw new Error("discriminator: requires discriminator option");
       const y = s.propertyName;
@@ -18454,18 +18454,18 @@ function XS() {
         throw new Error("discriminator: mapping is not supported");
       if (!m)
         throw new Error("discriminator: requires oneOf keyword");
-      const v = o.let("valid", !1), h = o.const("tag", (0, e._)`${c}${(0, e.getProperty)(y)}`);
-      o.if((0, e._)`typeof ${h} == "string"`, () => g(), () => u.error(!1, { discrError: t.DiscrError.Tag, tag: h, tagName: y })), u.ok(v);
+      const v = o.let("valid", !1), h = o.const("tag", (0, e._)`${u}${(0, e.getProperty)(y)}`);
+      o.if((0, e._)`typeof ${h} == "string"`, () => g(), () => c.error(!1, { discrError: t.DiscrError.Tag, tag: h, tagName: y })), c.ok(v);
       function g() {
         const b = E();
         o.if(!1);
         for (const $ in b)
           o.elseIf((0, e._)`${h} === ${$}`), o.assign(v, p(b[$]));
-        o.else(), u.error(!1, { discrError: t.DiscrError.Mapping, tag: h, tagName: y }), o.endIf();
+        o.else(), c.error(!1, { discrError: t.DiscrError.Mapping, tag: h, tagName: y }), o.endIf();
       }
       function p(b) {
-        const $ = o.name("valid"), _ = u.subschema({ keyword: "oneOf", schemaProp: b }, $);
-        return u.mergeEvaluated(_, e.Name), $;
+        const $ = o.name("valid"), _ = c.subschema({ keyword: "oneOf", schemaProp: b }, $);
+        return c.mergeEvaluated(_, e.Name), $;
       }
       function E() {
         var b;
@@ -18521,7 +18521,7 @@ var Rg;
 function rb() {
   return Rg || (Rg = 1, (function(e, t) {
     Object.defineProperty(t, "__esModule", { value: !0 }), t.MissingRefError = t.ValidationError = t.CodeGen = t.Name = t.nil = t.stringify = t.str = t._ = t.KeywordCxt = t.Ajv = void 0;
-    const a = hS(), n = zS(), l = XS(), r = tb, i = ["/properties"], u = "http://json-schema.org/draft-07/schema";
+    const a = hS(), n = zS(), l = XS(), r = tb, i = ["/properties"], c = "http://json-schema.org/draft-07/schema";
     class o extends a.default {
       _addVocabularies() {
         super._addVocabularies(), n.default.forEach((y) => this.addVocabulary(y)), this.opts.discriminator && this.addKeyword(l.default);
@@ -18530,16 +18530,16 @@ function rb() {
         if (super._addDefaultMetaSchema(), !this.opts.meta)
           return;
         const y = this.opts.$data ? this.$dataMetaSchema(r, i) : r;
-        this.addMetaSchema(y, u, !1), this.refs["http://json-schema.org/schema"] = u;
+        this.addMetaSchema(y, c, !1), this.refs["http://json-schema.org/schema"] = c;
       }
       defaultMeta() {
-        return this.opts.defaultMeta = super.defaultMeta() || (this.getSchema(u) ? u : void 0);
+        return this.opts.defaultMeta = super.defaultMeta() || (this.getSchema(c) ? c : void 0);
       }
     }
     t.Ajv = o, e.exports = t = o, e.exports.Ajv = o, Object.defineProperty(t, "__esModule", { value: !0 }), t.default = o;
-    var c = gs();
+    var u = gs();
     Object.defineProperty(t, "KeywordCxt", { enumerable: !0, get: function() {
-      return c.KeywordCxt;
+      return u.KeywordCxt;
     } });
     var s = De();
     Object.defineProperty(t, "_", { enumerable: !0, get: function() {
@@ -18575,8 +18575,8 @@ function nb() {
       formatExclusiveMaximum: { okStr: "<", ok: n.LT, fail: n.GTE },
       formatExclusiveMinimum: { okStr: ">", ok: n.GT, fail: n.LTE }
     }, r = {
-      message: ({ keyword: u, schemaCode: o }) => (0, a.str)`should be ${l[u].okStr} ${o}`,
-      params: ({ keyword: u, schemaCode: o }) => (0, a._)`{comparison: ${l[u].okStr}, limit: ${o}}`
+      message: ({ keyword: c, schemaCode: o }) => (0, a.str)`should be ${l[c].okStr} ${o}`,
+      params: ({ keyword: c, schemaCode: o }) => (0, a._)`{comparison: ${l[c].okStr}, limit: ${o}}`
     };
     e.formatLimitDefinition = {
       keyword: Object.keys(l),
@@ -18584,8 +18584,8 @@ function nb() {
       schemaType: "string",
       $data: !0,
       error: r,
-      code(u) {
-        const { gen: o, data: c, schemaCode: s, keyword: d, it: f } = u, { opts: m, self: y } = f;
+      code(c) {
+        const { gen: o, data: u, schemaCode: s, keyword: d, it: f } = c, { opts: m, self: y } = f;
         if (!m.validateFormats)
           return;
         const v = new t.KeywordCxt(f, y.RULES.all.format.definition, "format");
@@ -18595,7 +18595,7 @@ function nb() {
             ref: y.formats,
             code: m.code.formats
           }), b = o.const("fmt", (0, a._)`${E}[${v.schemaCode}]`);
-          u.fail$data((0, a.or)((0, a._)`typeof ${b} != "object"`, (0, a._)`${b} instanceof RegExp`, (0, a._)`typeof ${b}.compare != "function"`, p(b)));
+          c.fail$data((0, a.or)((0, a._)`typeof ${b} != "object"`, (0, a._)`${b} instanceof RegExp`, (0, a._)`typeof ${b}.compare != "function"`, p(b)));
         }
         function g() {
           const E = v.schema, b = y.formats[E];
@@ -18608,15 +18608,15 @@ function nb() {
             ref: b,
             code: m.code.formats ? (0, a._)`${m.code.formats}${(0, a.getProperty)(E)}` : void 0
           });
-          u.fail$data(p($));
+          c.fail$data(p($));
         }
         function p(E) {
-          return (0, a._)`${E}.compare(${c}, ${s}) ${l[d].fail} 0`;
+          return (0, a._)`${E}.compare(${u}, ${s}) ${l[d].fail} 0`;
         }
       },
       dependencies: ["format"]
     };
-    const i = (u) => (u.addKeyword(e.formatLimitDefinition), u);
+    const i = (c) => (c.addKeyword(e.formatLimitDefinition), c);
     e.default = i;
   })(jc)), jc;
 }
@@ -18624,25 +18624,25 @@ var Pg;
 function ib() {
   return Pg || (Pg = 1, (function(e, t) {
     Object.defineProperty(t, "__esModule", { value: !0 });
-    const a = Z$(), n = nb(), l = De(), r = new l.Name("fullFormats"), i = new l.Name("fastFormats"), u = (c, s = { keywords: !0 }) => {
+    const a = Z$(), n = nb(), l = De(), r = new l.Name("fullFormats"), i = new l.Name("fastFormats"), c = (u, s = { keywords: !0 }) => {
       if (Array.isArray(s))
-        return o(c, s, a.fullFormats, r), c;
+        return o(u, s, a.fullFormats, r), u;
       const [d, f] = s.mode === "fast" ? [a.fastFormats, i] : [a.fullFormats, r], m = s.formats || a.formatNames;
-      return o(c, m, d, f), s.keywords && (0, n.default)(c), c;
+      return o(u, m, d, f), s.keywords && (0, n.default)(u), u;
     };
-    u.get = (c, s = "full") => {
-      const f = (s === "fast" ? a.fastFormats : a.fullFormats)[c];
+    c.get = (u, s = "full") => {
+      const f = (s === "fast" ? a.fastFormats : a.fullFormats)[u];
       if (!f)
-        throw new Error(`Unknown format "${c}"`);
+        throw new Error(`Unknown format "${u}"`);
       return f;
     };
-    function o(c, s, d, f) {
+    function o(u, s, d, f) {
       var m, y;
-      (m = (y = c.opts.code).formats) !== null && m !== void 0 || (y.formats = (0, l._)`require("ajv-formats/dist/formats").${f}`);
+      (m = (y = u.opts.code).formats) !== null && m !== void 0 || (y.formats = (0, l._)`require("ajv-formats/dist/formats").${f}`);
       for (const v of s)
-        c.addFormat(v, d[v]);
+        u.addFormat(v, d[v]);
     }
-    e.exports = t = u, Object.defineProperty(t, "__esModule", { value: !0 }), t.default = u;
+    e.exports = t = c, Object.defineProperty(t, "__esModule", { value: !0 }), t.default = c;
   })(ta, ta.exports)), ta.exports;
 }
 var ab = ib();
@@ -18660,8 +18660,8 @@ const sb = /* @__PURE__ */ Ay(ab), ob = (e, t, a, n) => {
 ${t}`, fb = Object.getOwnPropertyDescriptor(Function.prototype, "toString"), db = Object.getOwnPropertyDescriptor(Function.prototype.toString, "name"), hb = (e, t, a) => {
   const n = a === "" ? "" : `with ${a.trim()}() `, l = lb.bind(null, n, t.toString());
   Object.defineProperty(l, "name", db);
-  const { writable: r, enumerable: i, configurable: u } = fb;
-  Object.defineProperty(e, "toString", { value: l, writable: r, enumerable: i, configurable: u });
+  const { writable: r, enumerable: i, configurable: c } = fb;
+  Object.defineProperty(e, "toString", { value: l, writable: r, enumerable: i, configurable: c });
 };
 function pb(e, t, { ignoreNonConfigurable: a = !1 } = {}) {
   const { name: n } = e;
@@ -18682,18 +18682,18 @@ const Ng = (e, t = {}) => {
     throw new RangeError("`wait` and `maxWait` must not be negative.");
   if (!l && !r)
     throw new Error("Both `before` and `after` are false, function wouldn't be called.");
-  let i, u, o;
-  const c = function(...s) {
+  let i, c, o;
+  const u = function(...s) {
     const d = this, f = () => {
-      i = void 0, u && (clearTimeout(u), u = void 0), r && (o = e.apply(d, s));
+      i = void 0, c && (clearTimeout(c), c = void 0), r && (o = e.apply(d, s));
     }, m = () => {
-      u = void 0, i && (clearTimeout(i), i = void 0), r && (o = e.apply(d, s));
+      c = void 0, i && (clearTimeout(i), i = void 0), r && (o = e.apply(d, s));
     }, y = l && !i;
-    return clearTimeout(i), i = setTimeout(f, a), n > 0 && n !== Number.POSITIVE_INFINITY && !u && (u = setTimeout(m, n)), y && (o = e.apply(d, s)), o;
+    return clearTimeout(i), i = setTimeout(f, a), n > 0 && n !== Number.POSITIVE_INFINITY && !c && (c = setTimeout(m, n)), y && (o = e.apply(d, s)), o;
   };
-  return pb(c, e), c.cancel = () => {
-    i && (clearTimeout(i), i = void 0), u && (clearTimeout(u), u = void 0);
-  }, c;
+  return pb(u, e), u.cancel = () => {
+    i && (clearTimeout(i), i = void 0), c && (clearTimeout(c), c = void 0);
+  }, u;
 };
 var Ma = { exports: {} }, Kc, Ig;
 function vs() {
@@ -18734,7 +18734,7 @@ function Un() {
       MAX_LENGTH: l
     } = vs(), r = _s();
     t = e.exports = {};
-    const i = t.re = [], u = t.safeRe = [], o = t.src = [], c = t.safeSrc = [], s = t.t = {};
+    const i = t.re = [], c = t.safeRe = [], o = t.src = [], u = t.safeSrc = [], s = t.t = {};
     let d = 0;
     const f = "[a-zA-Z0-9-]", m = [
       ["\\s", 1],
@@ -18746,7 +18746,7 @@ function Un() {
       return h;
     }, v = (h, g, p) => {
       const E = y(g), b = d++;
-      r(h, b, g), s[h] = b, o[b] = g, c[b] = E, i[b] = new RegExp(g, p ? "g" : void 0), u[b] = new RegExp(E, p ? "g" : void 0);
+      r(h, b, g), s[h] = b, o[b] = g, u[b] = E, i[b] = new RegExp(g, p ? "g" : void 0), c[b] = new RegExp(E, p ? "g" : void 0);
     };
     v("NUMERICIDENTIFIER", "0|[1-9]\\d*"), v("NUMERICIDENTIFIERLOOSE", "\\d+"), v("NONNUMERICIDENTIFIER", `\\d*[a-zA-Z-]${f}*`), v("MAINVERSION", `(${o[s.NUMERICIDENTIFIER]})\\.(${o[s.NUMERICIDENTIFIER]})\\.(${o[s.NUMERICIDENTIFIER]})`), v("MAINVERSIONLOOSE", `(${o[s.NUMERICIDENTIFIERLOOSE]})\\.(${o[s.NUMERICIDENTIFIERLOOSE]})\\.(${o[s.NUMERICIDENTIFIERLOOSE]})`), v("PRERELEASEIDENTIFIER", `(?:${o[s.NONNUMERICIDENTIFIER]}|${o[s.NUMERICIDENTIFIER]})`), v("PRERELEASEIDENTIFIERLOOSE", `(?:${o[s.NONNUMERICIDENTIFIER]}|${o[s.NUMERICIDENTIFIERLOOSE]})`), v("PRERELEASE", `(?:-(${o[s.PRERELEASEIDENTIFIER]}(?:\\.${o[s.PRERELEASEIDENTIFIER]})*))`), v("PRERELEASELOOSE", `(?:-?(${o[s.PRERELEASEIDENTIFIERLOOSE]}(?:\\.${o[s.PRERELEASEIDENTIFIERLOOSE]})*))`), v("BUILDIDENTIFIER", `${f}+`), v("BUILD", `(?:\\+(${o[s.BUILDIDENTIFIER]}(?:\\.${o[s.BUILDIDENTIFIER]})*))`), v("FULLPLAIN", `v?${o[s.MAINVERSION]}${o[s.PRERELEASE]}?${o[s.BUILD]}?`), v("FULL", `^${o[s.FULLPLAIN]}$`), v("LOOSEPLAIN", `[v=\\s]*${o[s.MAINVERSIONLOOSE]}${o[s.PRERELEASELOOSE]}?${o[s.BUILD]}?`), v("LOOSE", `^${o[s.LOOSEPLAIN]}$`), v("GTLT", "((?:<|>)?=?)"), v("XRANGEIDENTIFIERLOOSE", `${o[s.NUMERICIDENTIFIERLOOSE]}|x|X|\\*`), v("XRANGEIDENTIFIER", `${o[s.NUMERICIDENTIFIER]}|x|X|\\*`), v("XRANGEPLAIN", `[v=\\s]*(${o[s.XRANGEIDENTIFIER]})(?:\\.(${o[s.XRANGEIDENTIFIER]})(?:\\.(${o[s.XRANGEIDENTIFIER]})(?:${o[s.PRERELEASE]})?${o[s.BUILD]}?)?)?`), v("XRANGEPLAINLOOSE", `[v=\\s]*(${o[s.XRANGEIDENTIFIERLOOSE]})(?:\\.(${o[s.XRANGEIDENTIFIERLOOSE]})(?:\\.(${o[s.XRANGEIDENTIFIERLOOSE]})(?:${o[s.PRERELEASELOOSE]})?${o[s.BUILD]}?)?)?`), v("XRANGE", `^${o[s.GTLT]}\\s*${o[s.XRANGEPLAIN]}$`), v("XRANGELOOSE", `^${o[s.GTLT]}\\s*${o[s.XRANGEPLAINLOOSE]}$`), v("COERCEPLAIN", `(^|[^\\d])(\\d{1,${a}})(?:\\.(\\d{1,${a}}))?(?:\\.(\\d{1,${a}}))?`), v("COERCE", `${o[s.COERCEPLAIN]}(?:$|[^\\d])`), v("COERCEFULL", o[s.COERCEPLAIN] + `(?:${o[s.PRERELEASE]})?(?:${o[s.BUILD]})?(?:$|[^\\d])`), v("COERCERTL", o[s.COERCE], !0), v("COERCERTLFULL", o[s.COERCEFULL], !0), v("LONETILDE", "(?:~>?)"), v("TILDETRIM", `(\\s*)${o[s.LONETILDE]}\\s+`, !0), t.tildeTrimReplace = "$1~", v("TILDE", `^${o[s.LONETILDE]}${o[s.XRANGEPLAIN]}$`), v("TILDELOOSE", `^${o[s.LONETILDE]}${o[s.XRANGEPLAINLOOSE]}$`), v("LONECARET", "(?:\\^)"), v("CARETTRIM", `(\\s*)${o[s.LONECARET]}\\s+`, !0), t.caretTrimReplace = "$1^", v("CARET", `^${o[s.LONECARET]}${o[s.XRANGEPLAIN]}$`), v("CARETLOOSE", `^${o[s.LONECARET]}${o[s.XRANGEPLAINLOOSE]}$`), v("COMPARATORLOOSE", `^${o[s.GTLT]}\\s*(${o[s.LOOSEPLAIN]})$|^$`), v("COMPARATOR", `^${o[s.GTLT]}\\s*(${o[s.FULLPLAIN]})$|^$`), v("COMPARATORTRIM", `(\\s*)${o[s.GTLT]}\\s*(${o[s.LOOSEPLAIN]}|${o[s.XRANGEPLAIN]})`, !0), t.comparatorTrimReplace = "$1$2$3", v("HYPHENRANGE", `^\\s*(${o[s.XRANGEPLAIN]})\\s+-\\s+(${o[s.XRANGEPLAIN]})\\s*$`), v("HYPHENRANGELOOSE", `^\\s*(${o[s.XRANGEPLAINLOOSE]})\\s+-\\s+(${o[s.XRANGEPLAINLOOSE]})\\s*$`), v("STAR", "(<|>)?=?\\s*\\*"), v("GTE0", "^\\s*>=\\s*0\\.0\\.0\\s*$"), v("GTE0PRE", "^\\s*>=\\s*0\\.0\\.0-0\\s*$");
   })(Ma, Ma.exports)), Ma.exports;
@@ -18778,23 +18778,23 @@ function mt() {
   if (Lg) return Jc;
   Lg = 1;
   const e = _s(), { MAX_LENGTH: t, MAX_SAFE_INTEGER: a } = vs(), { safeRe: n, t: l } = Un(), r = yl(), { compareIdentifiers: i } = N0();
-  class u {
-    constructor(c, s) {
-      if (s = r(s), c instanceof u) {
-        if (c.loose === !!s.loose && c.includePrerelease === !!s.includePrerelease)
-          return c;
-        c = c.version;
-      } else if (typeof c != "string")
-        throw new TypeError(`Invalid version. Must be a string. Got type "${typeof c}".`);
-      if (c.length > t)
+  class c {
+    constructor(u, s) {
+      if (s = r(s), u instanceof c) {
+        if (u.loose === !!s.loose && u.includePrerelease === !!s.includePrerelease)
+          return u;
+        u = u.version;
+      } else if (typeof u != "string")
+        throw new TypeError(`Invalid version. Must be a string. Got type "${typeof u}".`);
+      if (u.length > t)
         throw new TypeError(
           `version is longer than ${t} characters`
         );
-      e("SemVer", c, s), this.options = s, this.loose = !!s.loose, this.includePrerelease = !!s.includePrerelease;
-      const d = c.trim().match(s.loose ? n[l.LOOSE] : n[l.FULL]);
+      e("SemVer", u, s), this.options = s, this.loose = !!s.loose, this.includePrerelease = !!s.includePrerelease;
+      const d = u.trim().match(s.loose ? n[l.LOOSE] : n[l.FULL]);
       if (!d)
-        throw new TypeError(`Invalid Version: ${c}`);
-      if (this.raw = c, this.major = +d[1], this.minor = +d[2], this.patch = +d[3], this.major > a || this.major < 0)
+        throw new TypeError(`Invalid Version: ${u}`);
+      if (this.raw = u, this.major = +d[1], this.minor = +d[2], this.patch = +d[3], this.major > a || this.major < 0)
         throw new TypeError("Invalid major version");
       if (this.minor > a || this.minor < 0)
         throw new TypeError("Invalid minor version");
@@ -18815,27 +18815,27 @@ function mt() {
     toString() {
       return this.version;
     }
-    compare(c) {
-      if (e("SemVer.compare", this.version, this.options, c), !(c instanceof u)) {
-        if (typeof c == "string" && c === this.version)
+    compare(u) {
+      if (e("SemVer.compare", this.version, this.options, u), !(u instanceof c)) {
+        if (typeof u == "string" && u === this.version)
           return 0;
-        c = new u(c, this.options);
+        u = new c(u, this.options);
       }
-      return c.version === this.version ? 0 : this.compareMain(c) || this.comparePre(c);
+      return u.version === this.version ? 0 : this.compareMain(u) || this.comparePre(u);
     }
-    compareMain(c) {
-      return c instanceof u || (c = new u(c, this.options)), this.major < c.major ? -1 : this.major > c.major ? 1 : this.minor < c.minor ? -1 : this.minor > c.minor ? 1 : this.patch < c.patch ? -1 : this.patch > c.patch ? 1 : 0;
+    compareMain(u) {
+      return u instanceof c || (u = new c(u, this.options)), this.major < u.major ? -1 : this.major > u.major ? 1 : this.minor < u.minor ? -1 : this.minor > u.minor ? 1 : this.patch < u.patch ? -1 : this.patch > u.patch ? 1 : 0;
     }
-    comparePre(c) {
-      if (c instanceof u || (c = new u(c, this.options)), this.prerelease.length && !c.prerelease.length)
+    comparePre(u) {
+      if (u instanceof c || (u = new c(u, this.options)), this.prerelease.length && !u.prerelease.length)
         return -1;
-      if (!this.prerelease.length && c.prerelease.length)
+      if (!this.prerelease.length && u.prerelease.length)
         return 1;
-      if (!this.prerelease.length && !c.prerelease.length)
+      if (!this.prerelease.length && !u.prerelease.length)
         return 0;
       let s = 0;
       do {
-        const d = this.prerelease[s], f = c.prerelease[s];
+        const d = this.prerelease[s], f = u.prerelease[s];
         if (e("prerelease compare", s, d, f), d === void 0 && f === void 0)
           return 0;
         if (f === void 0)
@@ -18847,11 +18847,11 @@ function mt() {
         return i(d, f);
       } while (++s);
     }
-    compareBuild(c) {
-      c instanceof u || (c = new u(c, this.options));
+    compareBuild(u) {
+      u instanceof c || (u = new c(u, this.options));
       let s = 0;
       do {
-        const d = this.build[s], f = c.build[s];
+        const d = this.build[s], f = u.build[s];
         if (e("build compare", s, d, f), d === void 0 && f === void 0)
           return 0;
         if (f === void 0)
@@ -18865,8 +18865,8 @@ function mt() {
     }
     // preminor will bump the version up to the next minor release, and immediately
     // down to pre-release. premajor and prepatch work the same way.
-    inc(c, s, d) {
-      if (c.startsWith("pre")) {
+    inc(u, s, d) {
+      if (u.startsWith("pre")) {
         if (!s && d === !1)
           throw new Error("invalid increment argument: identifier is empty");
         if (s) {
@@ -18875,7 +18875,7 @@ function mt() {
             throw new Error(`invalid identifier: ${s}`);
         }
       }
-      switch (c) {
+      switch (u) {
         case "premajor":
           this.prerelease.length = 0, this.patch = 0, this.minor = 0, this.major++, this.inc("pre", s, d);
           break;
@@ -18927,12 +18927,12 @@ function mt() {
           break;
         }
         default:
-          throw new Error(`invalid increment argument: ${c}`);
+          throw new Error(`invalid increment argument: ${u}`);
       }
       return this.raw = this.format(), this.build.length && (this.raw += `+${this.build.join(".")}`), this;
     }
   }
-  return Jc = u, Jc;
+  return Jc = c, Jc;
 }
 var Qc, kg;
 function tn() {
@@ -18997,12 +18997,12 @@ function vb() {
     const l = e(a, null, !0), r = e(n, null, !0), i = l.compare(r);
     if (i === 0)
       return null;
-    const u = i > 0, o = u ? l : r, c = u ? r : l, s = !!o.prerelease.length;
-    if (!!c.prerelease.length && !s) {
-      if (!c.patch && !c.minor)
+    const c = i > 0, o = c ? l : r, u = c ? r : l, s = !!o.prerelease.length;
+    if (!!u.prerelease.length && !s) {
+      if (!u.patch && !u.minor)
         return "major";
-      if (c.compareMain(o) === 0)
-        return c.minor && !c.patch ? "minor" : "patch";
+      if (u.compareMain(o) === 0)
+        return u.minor && !u.patch ? "minor" : "patch";
     }
     const f = s ? "pre" : "";
     return l.major !== r.major ? f + "major" : l.minor !== r.minor ? f + "minor" : l.patch !== r.patch ? f + "patch" : "prerelease";
@@ -19131,26 +19131,26 @@ function A0() {
   if (ry) return _u;
   ry = 1;
   const e = I0(), t = O0(), a = Es(), n = El(), l = _l(), r = wl();
-  return _u = (u, o, c, s) => {
+  return _u = (c, o, u, s) => {
     switch (o) {
       case "===":
-        return typeof u == "object" && (u = u.version), typeof c == "object" && (c = c.version), u === c;
+        return typeof c == "object" && (c = c.version), typeof u == "object" && (u = u.version), c === u;
       case "!==":
-        return typeof u == "object" && (u = u.version), typeof c == "object" && (c = c.version), u !== c;
+        return typeof c == "object" && (c = c.version), typeof u == "object" && (u = u.version), c !== u;
       case "":
       case "=":
       case "==":
-        return e(u, c, s);
+        return e(c, u, s);
       case "!=":
-        return t(u, c, s);
+        return t(c, u, s);
       case ">":
-        return a(u, c, s);
+        return a(c, u, s);
       case ">=":
-        return n(u, c, s);
+        return n(c, u, s);
       case "<":
-        return l(u, c, s);
+        return l(c, u, s);
       case "<=":
-        return r(u, c, s);
+        return r(c, u, s);
       default:
         throw new TypeError(`Invalid operator: ${o}`);
     }
@@ -19167,20 +19167,20 @@ function Pb() {
     if (typeof r == "number" && (r = String(r)), typeof r != "string")
       return null;
     i = i || {};
-    let u = null;
+    let c = null;
     if (!i.rtl)
-      u = r.match(i.includePrerelease ? a[n.COERCEFULL] : a[n.COERCE]);
+      c = r.match(i.includePrerelease ? a[n.COERCEFULL] : a[n.COERCE]);
     else {
       const m = i.includePrerelease ? a[n.COERCERTLFULL] : a[n.COERCERTL];
       let y;
-      for (; (y = m.exec(r)) && (!u || u.index + u[0].length !== r.length); )
-        (!u || y.index + y[0].length !== u.index + u[0].length) && (u = y), m.lastIndex = y.index + y[1].length + y[2].length;
+      for (; (y = m.exec(r)) && (!c || c.index + c[0].length !== r.length); )
+        (!c || y.index + y[0].length !== c.index + c[0].length) && (c = y), m.lastIndex = y.index + y[1].length + y[2].length;
       m.lastIndex = -1;
     }
-    if (u === null)
+    if (c === null)
       return null;
-    const o = u[2], c = u[3] || "0", s = u[4] || "0", d = i.includePrerelease && u[5] ? `-${u[5]}` : "", f = i.includePrerelease && u[6] ? `+${u[6]}` : "";
-    return t(`${o}.${c}.${s}${d}${f}`, i);
+    const o = c[2], u = c[3] || "0", s = c[4] || "0", d = i.includePrerelease && c[5] ? `-${c[5]}` : "", f = i.includePrerelease && c[6] ? `+${c[6]}` : "";
+    return t(`${o}.${u}.${s}${d}${f}`, i);
   }, Eu;
 }
 var wu, iy;
@@ -19261,10 +19261,10 @@ function Ut() {
       const B = ((this.options.includePrerelease && m) | (this.options.loose && y)) + ":" + F, W = n.get(B);
       if (W)
         return W;
-      const Z = this.options.loose, V = Z ? o[c.HYPHENRANGELOOSE] : o[c.HYPHENRANGE];
-      F = F.replace(V, M(this.options.includePrerelease)), i("hyphen replace", F), F = F.replace(o[c.COMPARATORTRIM], s), i("comparator trim", F), F = F.replace(o[c.TILDETRIM], d), i("tilde trim", F), F = F.replace(o[c.CARETTRIM], f), i("caret trim", F);
+      const Z = this.options.loose, V = Z ? o[u.HYPHENRANGELOOSE] : o[u.HYPHENRANGE];
+      F = F.replace(V, M(this.options.includePrerelease)), i("hyphen replace", F), F = F.replace(o[u.COMPARATORTRIM], s), i("comparator trim", F), F = F.replace(o[u.TILDETRIM], d), i("tilde trim", F), F = F.replace(o[u.CARETTRIM], f), i("caret trim", F);
       let C = F.split(" ").map((N) => p(N, this.options)).join(" ").split(/\s+/).map((N) => q(N, this.options));
-      Z && (C = C.filter((N) => (i("loose invalid filter", N, this.options), !!N.match(o[c.COMPARATORLOOSE])))), i("range list", C);
+      Z && (C = C.filter((N) => (i("loose invalid filter", N, this.options), !!N.match(o[u.COMPARATORLOOSE])))), i("range list", C);
       const j = /* @__PURE__ */ new Map(), D = C.map((N) => new r(N, this.options));
       for (const N of D) {
         if (v(N))
@@ -19286,7 +19286,7 @@ function Ut() {
         return !1;
       if (typeof F == "string")
         try {
-          F = new u(F, this.options);
+          F = new c(F, this.options);
         } catch {
           return !1;
         }
@@ -19297,9 +19297,9 @@ function Ut() {
     }
   }
   $u = t;
-  const a = Nb(), n = new a(), l = yl(), r = ws(), i = _s(), u = mt(), {
+  const a = Nb(), n = new a(), l = yl(), r = ws(), i = _s(), c = mt(), {
     safeRe: o,
-    t: c,
+    t: u,
     comparatorTrimReplace: s,
     tildeTrimReplace: d,
     caretTrimReplace: f
@@ -19310,8 +19310,8 @@ function Ut() {
     for (; Y && B.length; )
       Y = B.every((Z) => W.intersects(Z, F)), W = B.pop();
     return Y;
-  }, p = (L, F) => (L = L.replace(o[c.BUILD], ""), i("comp", L, F), L = _(L, F), i("caret", L), L = b(L, F), i("tildes", L), L = T(L, F), i("xrange", L), L = G(L, F), i("stars", L), L), E = (L) => !L || L.toLowerCase() === "x" || L === "*", b = (L, F) => L.trim().split(/\s+/).map((Y) => $(Y, F)).join(" "), $ = (L, F) => {
-    const Y = F.loose ? o[c.TILDELOOSE] : o[c.TILDE];
+  }, p = (L, F) => (L = L.replace(o[u.BUILD], ""), i("comp", L, F), L = _(L, F), i("caret", L), L = b(L, F), i("tildes", L), L = T(L, F), i("xrange", L), L = G(L, F), i("stars", L), L), E = (L) => !L || L.toLowerCase() === "x" || L === "*", b = (L, F) => L.trim().split(/\s+/).map((Y) => $(Y, F)).join(" "), $ = (L, F) => {
+    const Y = F.loose ? o[u.TILDELOOSE] : o[u.TILDE];
     return L.replace(Y, (B, W, Z, V, C) => {
       i("tilde", L, B, W, Z, V, C);
       let j;
@@ -19319,7 +19319,7 @@ function Ut() {
     });
   }, _ = (L, F) => L.trim().split(/\s+/).map((Y) => w(Y, F)).join(" "), w = (L, F) => {
     i("caret", L, F);
-    const Y = F.loose ? o[c.CARETLOOSE] : o[c.CARET], B = F.includePrerelease ? "-0" : "";
+    const Y = F.loose ? o[u.CARETLOOSE] : o[u.CARET], B = F.includePrerelease ? "-0" : "";
     return L.replace(Y, (W, Z, V, C, j) => {
       i("caret", L, W, Z, V, C, j);
       let D;
@@ -19327,13 +19327,13 @@ function Ut() {
     });
   }, T = (L, F) => (i("replaceXRanges", L, F), L.split(/\s+/).map((Y) => P(Y, F)).join(" ")), P = (L, F) => {
     L = L.trim();
-    const Y = F.loose ? o[c.XRANGELOOSE] : o[c.XRANGE];
+    const Y = F.loose ? o[u.XRANGELOOSE] : o[u.XRANGE];
     return L.replace(Y, (B, W, Z, V, C, j) => {
       i("xRange", L, B, W, Z, V, C, j);
       const D = E(Z), R = D || E(V), N = R || E(C), x = N;
       return W === "=" && x && (W = ""), j = F.includePrerelease ? "-0" : "", D ? W === ">" || W === "<" ? B = "<0.0.0-0" : B = "*" : W && x ? (R && (V = 0), C = 0, W === ">" ? (W = ">=", R ? (Z = +Z + 1, V = 0, C = 0) : (V = +V + 1, C = 0)) : W === "<=" && (W = "<", R ? Z = +Z + 1 : V = +V + 1), W === "<" && (j = "-0"), B = `${W + Z}.${V}.${C}${j}`) : R ? B = `>=${Z}.0.0${j} <${+Z + 1}.0.0-0` : N && (B = `>=${Z}.${V}.0${j} <${Z}.${+V + 1}.0-0`), i("xRange return", B), B;
     });
-  }, G = (L, F) => (i("replaceStars", L, F), L.trim().replace(o[c.STAR], "")), q = (L, F) => (i("replaceGTE0", L, F), L.trim().replace(o[F.includePrerelease ? c.GTE0PRE : c.GTE0], "")), M = (L) => (F, Y, B, W, Z, V, C, j, D, R, N, x) => (E(B) ? Y = "" : E(W) ? Y = `>=${B}.0.0${L ? "-0" : ""}` : E(Z) ? Y = `>=${B}.${W}.0${L ? "-0" : ""}` : V ? Y = `>=${Y}` : Y = `>=${Y}${L ? "-0" : ""}`, E(D) ? j = "" : E(R) ? j = `<${+D + 1}.0.0-0` : E(N) ? j = `<${D}.${+R + 1}.0-0` : x ? j = `<=${D}.${R}.${N}-${x}` : L ? j = `<${D}.${R}.${+N + 1}-0` : j = `<=${j}`, `${Y} ${j}`.trim()), K = (L, F, Y) => {
+  }, G = (L, F) => (i("replaceStars", L, F), L.trim().replace(o[u.STAR], "")), q = (L, F) => (i("replaceGTE0", L, F), L.trim().replace(o[F.includePrerelease ? u.GTE0PRE : u.GTE0], "")), M = (L) => (F, Y, B, W, Z, V, C, j, D, R, N, x) => (E(B) ? Y = "" : E(W) ? Y = `>=${B}.0.0${L ? "-0" : ""}` : E(Z) ? Y = `>=${B}.${W}.0${L ? "-0" : ""}` : V ? Y = `>=${Y}` : Y = `>=${Y}${L ? "-0" : ""}`, E(D) ? j = "" : E(R) ? j = `<${+D + 1}.0.0-0` : E(N) ? j = `<${D}.${+R + 1}.0-0` : x ? j = `<=${D}.${R}.${N}-${x}` : L ? j = `<${D}.${R}.${+N + 1}-0` : j = `<=${j}`, `${Y} ${j}`.trim()), K = (L, F, Y) => {
     for (let B = 0; B < L.length; B++)
       if (!L[B].test(F))
         return !1;
@@ -19371,7 +19371,7 @@ function ws() {
       const d = this.options.loose ? n[l.COMPARATORLOOSE] : n[l.COMPARATOR], f = s.match(d);
       if (!f)
         throw new TypeError(`Invalid comparator: ${s}`);
-      this.operator = f[1] !== void 0 ? f[1] : "", this.operator === "=" && (this.operator = ""), f[2] ? this.semver = new u(f[2], this.options.loose) : this.semver = e;
+      this.operator = f[1] !== void 0 ? f[1] : "", this.operator === "=" && (this.operator = ""), f[2] ? this.semver = new c(f[2], this.options.loose) : this.semver = e;
     }
     toString() {
       return this.value;
@@ -19381,7 +19381,7 @@ function ws() {
         return !0;
       if (typeof s == "string")
         try {
-          s = new u(s, this.options);
+          s = new c(s, this.options);
         } catch {
           return !1;
         }
@@ -19394,7 +19394,7 @@ function ws() {
     }
   }
   Su = t;
-  const a = yl(), { safeRe: n, t: l } = Un(), r = A0(), i = _s(), u = mt(), o = Ut();
+  const a = yl(), { safeRe: n, t: l } = Un(), r = A0(), i = _s(), c = mt(), o = Ut();
   return Su;
 }
 var bu, oy;
@@ -19424,14 +19424,14 @@ function Ob() {
   uy = 1;
   const e = mt(), t = Ut();
   return Tu = (n, l, r) => {
-    let i = null, u = null, o = null;
+    let i = null, c = null, o = null;
     try {
       o = new t(l, r);
     } catch {
       return null;
     }
-    return n.forEach((c) => {
-      o.test(c) && (!i || u.compare(c) === -1) && (i = c, u = new e(i, r));
+    return n.forEach((u) => {
+      o.test(u) && (!i || c.compare(u) === -1) && (i = u, c = new e(i, r));
     }), i;
   }, Tu;
 }
@@ -19441,14 +19441,14 @@ function Ab() {
   ly = 1;
   const e = mt(), t = Ut();
   return Pu = (n, l, r) => {
-    let i = null, u = null, o = null;
+    let i = null, c = null, o = null;
     try {
       o = new t(l, r);
     } catch {
       return null;
     }
-    return n.forEach((c) => {
-      o.test(c) && (!i || u.compare(c) === 1) && (i = c, u = new e(i, r));
+    return n.forEach((u) => {
+      o.test(u) && (!i || c.compare(u) === 1) && (i = u, c = new e(i, r));
     }), i;
   }, Pu;
 }
@@ -19463,9 +19463,9 @@ function Cb() {
     if (l.test(i) || (i = new e("0.0.0-0"), l.test(i)))
       return i;
     i = null;
-    for (let u = 0; u < l.set.length; ++u) {
-      const o = l.set[u];
-      let c = null;
+    for (let c = 0; c < l.set.length; ++c) {
+      const o = l.set[c];
+      let u = null;
       o.forEach((s) => {
         const d = new e(s.semver.version);
         switch (s.operator) {
@@ -19474,7 +19474,7 @@ function Cb() {
           /* fallthrough */
           case "":
           case ">=":
-            (!c || a(d, c)) && (c = d);
+            (!u || a(d, u)) && (u = d);
             break;
           case "<":
           case "<=":
@@ -19483,7 +19483,7 @@ function Cb() {
           default:
             throw new Error(`Unexpected operation: ${s.operator}`);
         }
-      }), c && (!i || a(i, c)) && (i = c);
+      }), u && (!i || a(i, u)) && (i = u);
     }
     return i && l.test(i) ? i : null;
   }, Nu;
@@ -19505,13 +19505,13 @@ var Ou, hy;
 function $l() {
   if (hy) return Ou;
   hy = 1;
-  const e = mt(), t = ws(), { ANY: a } = t, n = Ut(), l = $s(), r = Es(), i = _l(), u = wl(), o = El();
+  const e = mt(), t = ws(), { ANY: a } = t, n = Ut(), l = $s(), r = Es(), i = _l(), c = wl(), o = El();
   return Ou = (s, d, f, m) => {
     s = new e(s, m), d = new n(d, m);
     let y, v, h, g, p;
     switch (f) {
       case ">":
-        y = r, v = u, h = i, g = ">", p = ">=";
+        y = r, v = c, h = i, g = ">", p = ">=";
         break;
       case "<":
         y = i, v = o, h = r, g = "<", p = "<=";
@@ -19562,15 +19562,15 @@ function Fb() {
   const e = $s(), t = Ft();
   return Lu = (a, n, l) => {
     const r = [];
-    let i = null, u = null;
+    let i = null, c = null;
     const o = a.sort((f, m) => t(f, m, l));
     for (const f of o)
-      e(f, n, l) ? (u = f, i || (i = f)) : (u && r.push([i, u]), u = null, i = null);
+      e(f, n, l) ? (c = f, i || (i = f)) : (c && r.push([i, c]), c = null, i = null);
     i && r.push([i, null]);
-    const c = [];
+    const u = [];
     for (const [f, m] of r)
-      f === m ? c.push(f) : !m && f === o[0] ? c.push("*") : m ? f === o[0] ? c.push(`<=${m}`) : c.push(`${f} - ${m}`) : c.push(`>=${f}`);
-    const s = c.join(" || "), d = typeof n.raw == "string" ? n.raw : String(n);
+      f === m ? u.push(f) : !m && f === o[0] ? u.push("*") : m ? f === o[0] ? u.push(`<=${m}`) : u.push(`${f} - ${m}`) : u.push(`>=${f}`);
+    const s = u.join(" || "), d = typeof n.raw == "string" ? n.raw : String(n);
     return s.length < d.length ? s : n;
   }, Lu;
 }
@@ -19593,23 +19593,23 @@ function Ub() {
         return !1;
     }
     return !0;
-  }, i = [new t(">=0.0.0-0")], u = [new t(">=0.0.0")], o = (d, f, m) => {
+  }, i = [new t(">=0.0.0-0")], c = [new t(">=0.0.0")], o = (d, f, m) => {
     if (d === f)
       return !0;
     if (d.length === 1 && d[0].semver === a) {
       if (f.length === 1 && f[0].semver === a)
         return !0;
-      m.includePrerelease ? d = i : d = u;
+      m.includePrerelease ? d = i : d = c;
     }
     if (f.length === 1 && f[0].semver === a) {
       if (m.includePrerelease)
         return !0;
-      f = u;
+      f = c;
     }
     const y = /* @__PURE__ */ new Set();
     let v, h;
     for (const T of d)
-      T.operator === ">" || T.operator === ">=" ? v = c(v, T, m) : T.operator === "<" || T.operator === "<=" ? h = s(h, T, m) : y.add(T.semver);
+      T.operator === ">" || T.operator === ">=" ? v = u(v, T, m) : T.operator === "<" || T.operator === "<=" ? h = s(h, T, m) : y.add(T.semver);
     if (y.size > 1)
       return null;
     let g;
@@ -19632,7 +19632,7 @@ function Ub() {
     for (const T of f) {
       if ($ = $ || T.operator === ">" || T.operator === ">=", b = b || T.operator === "<" || T.operator === "<=", v) {
         if (w && T.semver.prerelease && T.semver.prerelease.length && T.semver.major === w.major && T.semver.minor === w.minor && T.semver.patch === w.patch && (w = !1), T.operator === ">" || T.operator === ">=") {
-          if (p = c(v, T, m), p === T && p !== v)
+          if (p = u(v, T, m), p === T && p !== v)
             return !1;
         } else if (v.operator === ">=" && !n(v.semver, String(T), m))
           return !1;
@@ -19648,7 +19648,7 @@ function Ub() {
         return !1;
     }
     return !(v && b && !h && g !== 0 || h && $ && !v && g !== 0 || w || _);
-  }, c = (d, f, m) => {
+  }, u = (d, f, m) => {
     if (!d)
       return f;
     const y = l(d.semver, f.semver, m);
@@ -19665,14 +19665,14 @@ var qu, _y;
 function jb() {
   if (_y) return qu;
   _y = 1;
-  const e = Un(), t = vs(), a = mt(), n = N0(), l = tn(), r = mb(), i = gb(), u = yb(), o = vb(), c = _b(), s = Eb(), d = wb(), f = $b(), m = Ft(), y = Sb(), v = bb(), h = vl(), g = Rb(), p = Tb(), E = Es(), b = _l(), $ = I0(), _ = O0(), w = El(), T = wl(), P = A0(), G = Pb(), q = ws(), M = Ut(), K = $s(), L = Ib(), F = Ob(), Y = Ab(), B = Cb(), W = Db(), Z = $l(), V = Lb(), C = kb(), j = qb(), D = Fb(), R = Ub();
+  const e = Un(), t = vs(), a = mt(), n = N0(), l = tn(), r = mb(), i = gb(), c = yb(), o = vb(), u = _b(), s = Eb(), d = wb(), f = $b(), m = Ft(), y = Sb(), v = bb(), h = vl(), g = Rb(), p = Tb(), E = Es(), b = _l(), $ = I0(), _ = O0(), w = El(), T = wl(), P = A0(), G = Pb(), q = ws(), M = Ut(), K = $s(), L = Ib(), F = Ob(), Y = Ab(), B = Cb(), W = Db(), Z = $l(), V = Lb(), C = kb(), j = qb(), D = Fb(), R = Ub();
   return qu = {
     parse: l,
     valid: r,
     clean: i,
-    inc: u,
+    inc: c,
     diff: o,
-    major: c,
+    major: u,
     minor: s,
     patch: d,
     prerelease: f,
@@ -19809,8 +19809,8 @@ class Yb {
     };
     if (typeof t == "object") {
       const r = t;
-      for (const [i, u] of Object.entries(r))
-        l(i, u);
+      for (const [i, c] of Object.entries(r))
+        l(i, c);
     } else
       l(t, a);
     this.store = n;
@@ -20005,26 +20005,26 @@ class Yb {
   }
   _migrate(t, a, n) {
     let l = this._get(Mu, "0.0.0");
-    const r = Object.keys(t).filter((u) => this._shouldPerformMigration(u, l, a));
+    const r = Object.keys(t).filter((c) => this._shouldPerformMigration(c, l, a));
     let i = structuredClone(this.store);
-    for (const u of r)
+    for (const c of r)
       try {
         n && n(this, {
           fromVersion: l,
-          toVersion: u,
+          toVersion: c,
           finalVersion: a,
           versions: r
         });
-        const o = t[u];
-        o?.(this), this._set(Mu, u), l = u, i = structuredClone(this.store);
+        const o = t[c];
+        o?.(this), this._set(Mu, c), l = c, i = structuredClone(this.store);
       } catch (o) {
         this.store = i;
         try {
           this._write(i);
         } catch {
         }
-        const c = o instanceof Error ? o.message : String(o);
-        throw new Error(`Something went wrong during the migration! Changes applied to the store until this failed migration will be restored. ${c}`);
+        const u = o instanceof Error ? o.message : String(o);
+        throw new Error(`Something went wrong during the migration! Changes applied to the store until this failed migration will be restored. ${u}`);
       }
     (this._isVersionInRangeFormat(l) || !Kr.eq(l, a)) && this._set(Mu, a);
   }
@@ -20255,6 +20255,9 @@ function tR() {
   `), Se.exec(`
     CREATE TABLE IF NOT EXISTS registros (
       id TEXT PRIMARY KEY,
+      id_offline TEXT,
+      sync_attempts INTEGER DEFAULT 0,
+      sync_last_error TEXT,
       clave_ruta INTEGER,
       placa_vehiculo TEXT NOT NULL,
       numero_economico TEXT,
@@ -20280,7 +20283,8 @@ function tR() {
     )
   `);
   try {
-    Se.pragma("table_info(registros)").some((l) => l.name === "registrado_por") || (Se.exec("ALTER TABLE registros ADD COLUMN registrado_por TEXT"), console.log("✅ Columna registrado_por agregada a tabla registros"));
+    const a = Se.pragma("table_info(registros)");
+    a.some((c) => c.name === "registrado_por") || (Se.exec("ALTER TABLE registros ADD COLUMN registrado_por TEXT"), console.log("✅ Columna registrado_por agregada a tabla registros")), a.some((c) => c.name === "id_offline") || (Se.exec("ALTER TABLE registros ADD COLUMN id_offline TEXT"), Se.exec("UPDATE registros SET id_offline = id WHERE id_offline IS NULL"), console.log("✅ Columna id_offline agregada a tabla registros")), a.some((c) => c.name === "sync_attempts") || (Se.exec("ALTER TABLE registros ADD COLUMN sync_attempts INTEGER DEFAULT 0"), console.log("✅ Columna sync_attempts agregada a tabla registros")), a.some((c) => c.name === "sync_last_error") || (Se.exec("ALTER TABLE registros ADD COLUMN sync_last_error TEXT"), console.log("✅ Columna sync_last_error agregada a tabla registros"));
   } catch (a) {
     console.warn("⚠️ Error al verificar/agregar columna registrado_por:", a);
   }
@@ -20338,7 +20342,8 @@ function tR() {
     CREATE INDEX IF NOT EXISTS idx_registros_id ON registros(id);
     CREATE INDEX IF NOT EXISTS idx_registros_fecha_entrada ON registros(fecha_entrada);
     CREATE INDEX IF NOT EXISTS idx_registros_pending ON registros(peso_salida) WHERE peso_salida IS NULL;
-    CREATE INDEX IF NOT EXISTS idx_registros_unsynced ON registros(sincronizado, updated_at) WHERE sincronizado = 0;
+    CREATE INDEX IF NOT EXISTS idx_registros_unsynced ON registros(sincronizado, updated_at) WHERE sincronizado = 0 AND sync_attempts < 5;
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_registros_id_offline ON registros(id_offline) WHERE id_offline IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_registros_empresa_folio ON registros(clave_empresa, folio DESC) WHERE folio IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_registros_folio_lookup ON registros(folio) WHERE folio IS NOT NULL;
     -- Unique constraint on folio per empresa (prevents duplicates)
@@ -20426,12 +20431,12 @@ function aR(e, t) {
       `).run(l, i, e), console.log(`📋 Secuencia incrementada para empresa ${e}: ${n.ultimo_numero} → ${l}`);
     } else {
       l = 1;
-      const i = `seq-${e}`, u = (/* @__PURE__ */ new Date()).toISOString();
+      const i = `seq-${e}`, c = (/* @__PURE__ */ new Date()).toISOString();
       Se.prepare(`
         INSERT INTO folio_sequences
         (id, clave_empresa, prefijo_empresa, ultimo_numero, sincronizado, updated_at)
         VALUES (?, ?, ?, ?, ?, ?)
-      `).run(i, e, t, l, 0, u), console.log(`📋 Nueva secuencia inicializada para empresa ${e}: ${l}`);
+      `).run(i, e, t, l, 0, c), console.log(`📋 Nueva secuencia inicializada para empresa ${e}: ${l}`);
     }
     return { folio: `${t}-${l.toString().padStart(7, "0")}`, ultimoNumero: l };
   }).immediate();
@@ -20509,16 +20514,16 @@ function fR(e) {
   try {
     const t = e.trim(), a = /\)0\s+(\d+)\s+(\d+)/, n = t.match(a);
     if (n) {
-      const [, o, c] = n;
-      return parseFloat(`${o}.${c}`);
+      const [, o, u] = n;
+      return parseFloat(`${o}.${u}`);
     }
     const l = /[)>+\-SD]\s*(\d+)\s+(\d+)\s+(\d+)/, r = t.match(l);
     if (r) {
-      const [, , o, c] = r;
-      return parseFloat(`${o}.${c}`);
+      const [, , o, u] = r;
+      return parseFloat(`${o}.${u}`);
     }
-    const i = /(\d+\.?\d*)/, u = t.match(i);
-    return u ? parseFloat(u[1]) : null;
+    const i = /(\d+\.?\d*)/, c = t.match(i);
+    return c ? parseFloat(c[1]) : null;
   } catch (t) {
     return console.error("❌ Error al parsear peso:", t), null;
   }
@@ -20965,22 +20970,22 @@ function _R() {
       if (n.canceled || !n.filePath)
         return { success: !1, message: "Exportación cancelada" };
       const l = a.utils.book_new(), r = t ? [t] : ["registros", "vehiculos", "operadores", "rutas", "empresa", "conceptos", "usuarios"];
-      for (const u of r)
+      for (const c of r)
         try {
-          const o = await by(`SELECT * FROM ${u}`, []);
+          const o = await by(`SELECT * FROM ${c}`, []);
           if (o && o.length > 0) {
-            const c = o.map((d) => {
+            const u = o.map((d) => {
               const f = { ...d };
               return ["created_at", "updated_at", "fecha_entrada", "fecha_salida", "fecha_registro", "pin_expires_at", "last_attempt", "created"].forEach((y) => {
                 f[y] && typeof f[y] == "number" && (f[y] = new Date(f[y] * 1e3).toLocaleString("es-MX"));
               }), Object.keys(f).forEach((y) => {
                 (f[y] === 0 || f[y] === 1) && (y === "sincronizado" || y === "activo") && (f[y] = f[y] === 1 ? "Sí" : "No");
               }), f;
-            }), s = a.utils.json_to_sheet(c);
-            a.utils.book_append_sheet(l, s, u);
+            }), s = a.utils.json_to_sheet(u);
+            a.utils.book_append_sheet(l, s, c);
           }
         } catch (o) {
-          console.warn(`⚠️ No se pudo exportar la tabla ${u}:`, o);
+          console.warn(`⚠️ No se pudo exportar la tabla ${c}:`, o);
         }
       const i = a.write(l, { type: "buffer", bookType: "xlsx" });
       return At.writeFileSync(n.filePath, i), {

@@ -28,17 +28,11 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
         console.warn(`⚠️ saveEntrada: registro ${registro.id} tiene folio temporal (${registro.folio}) — Supabase generará el definitivo`);
       }
 
-      console.log('🔵 SupabaseRegistroRepository.saveEntrada - Intentando guardar:', {
-        id: registro.id,
-        placaVehiculo: registro.placaVehiculo,
-        folio: folioParaSupabase ?? '(Supabase generará)',
-        claveOperador: registro.claveOperador,
-        claveRuta: registro.claveRuta,
-        claveConcepto: registro.claveConcepto,
-      });
+      const idOffline = registro.idOffline || registro.id;
 
       const data = {
         id: registro.id,
+        id_offline: idOffline,
         folio: folioParaSupabase,
         clave_ruta: registro.claveRuta,
         ruta: registro.ruta,
@@ -62,103 +56,45 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
 
       console.log('🔵 SupabaseRegistroRepository.saveEntrada - Datos a enviar:', data);
 
-      // ⚠️ USAR INSERT EN LUGAR DE UPSERT
-      // Esto previene sobrescribir registros existentes
+      // UPSERT por id_offline: la huella generada al crear el registro
+      // localmente, estable durante toda su vida (a diferencia del folio,
+      // que puede cambiar por renumeración/resolución de colisión, o del
+      // `id`, que en teoría también podría originarse en Supabase).
+      // Reintentar el mismo registro con los mismos datos siempre converge
+      // a la misma fila — nunca puede fallar por "0 filas devueltas" como
+      // ocurría con INSERT+.single() cuando el trigger de folio duplicado
+      // descartaba el insert silenciosamente.
       const { data: savedData, error } = await supabase
         .from('registros')
-        .insert(data)  // ← INSERT puro, NO UPSERT
+        .upsert(data, { onConflict: 'id_offline' })
         .select()
-        .single();
+        .maybeSingle();
 
       console.log('🔵 SupabaseRegistroRepository.saveEntrada - Respuesta:', { savedData, error });
 
       if (error) {
-        // Manejar error de duplicado (23505 = unique_violation)
-        if (error.code === '23505') {
-          console.warn('⚠️ 23505 al insertar registro:', registro.id, 'folio:', registro.folio);
-
-          // Verificar por ID si el mismo registro ya existe en Supabase
-          if (registro.id) {
-            const existingResult = await this.findById(registro.id);
-            if (existingResult.success && existingResult.value) {
-              const remoto = existingResult.value;
-              // Confirmar que es el mismo registro comparando campos clave
-              const mismoRegistro =
-                remoto.placaVehiculo === registro.placaVehiculo &&
-                remoto.claveEmpresa === registro.claveEmpresa &&
-                Math.abs((remoto.pesoEntrada ?? 0) - (registro.pesoEntrada ?? 0)) < 1;
-
-              if (mismoRegistro) {
-                console.log(`✅ Confirmado: mismo registro ya en Supabase (ID=${registro.id}, folio=${remoto.folio}). Marcando sincronizado.`);
-                return ResultFactory.ok(remoto);
-              } else {
-                // Mismo ID pero datos distintos — conflicto real, reportar
-                console.error(`❌ CONFLICTO: ID=${registro.id} existe en Supabase pero con datos diferentes. Local folio=${registro.folio}, remoto folio=${remoto.folio}`);
-                return ResultFactory.fail(new Error(`Conflicto de datos: el registro ${registro.id} tiene datos distintos en Supabase`));
-              }
-            }
-
-            // El ID no existe en Supabase pero hay 23505 → el folio ya existe con otro ID
-            // Buscar por folio para confirmar que es el mismo dato
-            if (registro.folio) {
-              const { data: byFolio } = await supabase
-                .from('registros')
-                .select('id,folio,placa_vehiculo,clave_empresa,peso_entrada')
-                .eq('folio', registro.folio)
-                .eq('clave_empresa', registro.claveEmpresa)
-                .single();
-
-              if (byFolio) {
-                const mismosDatos =
-                  byFolio.placa_vehiculo === registro.placaVehiculo &&
-                  Math.abs((byFolio.peso_entrada ?? 0) - (registro.pesoEntrada ?? 0)) < 1;
-
-                if (mismosDatos) {
-                  // Si el registro local es completo y el remoto no tiene salida, actualizar por folio
-                  if (registro.isCompleto() && !byFolio.peso_salida) {
-                    console.log(`🔄 Folio ${registro.folio} existe en Supabase sin salida — actualizando por folio`);
-                    const { data: updated, error: updateErr } = await supabase
-                      .from('registros')
-                      .update({
-                        peso_salida: registro.pesoSalida,
-                        fecha_salida: registro.fechaSalida?.toISOString() || null,
-                        tipo_pesaje: 'completo',
-                        observaciones: registro.observaciones || null,
-                        updated_at: new Date().toISOString(),
-                      })
-                      .eq('folio', registro.folio)
-                      .eq('clave_empresa', registro.claveEmpresa)
-                      .select()
-                      .single();
-
-                    if (!updateErr && updated) {
-                      console.log(`✅ Salida actualizada en Supabase para folio ${registro.folio}`);
-                      const mapped = await this.mapRowToRegistro(updated);
-                      return mapped.success && mapped.value ? ResultFactory.ok(mapped.value) : ResultFactory.ok(registro);
-                    }
-                    console.warn(`⚠️ No se pudo actualizar salida por folio, marcando como sincronizado de todas formas`);
-                  }
-                  console.log(`✅ Folio ${registro.folio} ya existe en Supabase con ID diferente — marcando sincronizado`);
-                  return ResultFactory.ok(registro);
-                }
-              }
-            }
-            console.error(`❌ CONFLICTO DE FOLIO: folio=${registro.folio} ya existe en Supabase asignado a otro registro con datos distintos`);
-            return ResultFactory.fail(new Error(`Conflicto de folio: ${registro.folio} ya está asignado a otro registro en Supabase`));
-          }
-        }
-
         // No lanzar error por problemas de RLS o permisos - loguear y continuar
         if (error.code === '42501' || error.message.includes('policy')) {
           console.warn('⚠️ Error de política RLS (continuando):', error.message);
           return ResultFactory.ok(registro);
         }
 
+        // Folio duplicado con otro id_offline (dato realmente distinto, no
+        // un reintento del mismo registro) — conflicto genuino a reportar.
+        if (error.code === '23505') {
+          console.error(`❌ CONFLICTO DE FOLIO: folio=${registro.folio} ya existe en Supabase asignado a otro registro`);
+          return ResultFactory.fail(new Error(`Conflicto de folio: ${registro.folio} ya está asignado a otro registro en Supabase`));
+        }
+
         return ResultFactory.fail(new Error(`Error al guardar en Supabase: ${error.message}`));
       }
 
       if (!savedData) {
-        return ResultFactory.fail(new Error('No se recibieron datos de Supabase'));
+        // El trigger de absorción de folio duplicado descartó el upsert
+        // (folio ya existe con otro id_offline). Tratar como conflicto,
+        // no como éxito silencioso — evita marcar sincronizado un registro
+        // cuyos datos nunca llegaron a Supabase.
+        return ResultFactory.fail(new Error(`Registro descartado por Supabase (folio ${registro.folio} probablemente ya existe)`));
       }
 
       // El folio fue generado por Supabase, mapeamos el resultado
@@ -186,6 +122,12 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
     observaciones?: string
   ): Promise<Result<Registro>> {
     try {
+      // .maybeSingle(): si el `id` todavía no existe en Supabase (registro
+      // nunca insertado, ej. offline prolongado), el UPDATE afecta 0 filas.
+      // Con .single() eso disparaba un 406 fantasma en vez de un resultado
+      // manejable; con .maybeSingle() data queda null y el caller
+      // (SyncRegistrosUseCase) hace fallback a saveEntrada (upsert por
+      // id_offline), que sí puede crear el registro completo.
       const { data, error } = await supabase
         .from('registros')
         .update({
@@ -197,7 +139,7 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
         })
         .eq('id', id)
         .select()
-        .single();
+        .maybeSingle();
 
       if (error) {
         // No lanzar error por problemas de RLS o permisos - loguear y continuar
@@ -210,7 +152,7 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
       }
 
       if (!data) {
-        return ResultFactory.fail(new Error('No se recibieron datos de Supabase'));
+        return ResultFactory.fail(new Error(`Registro ${id} no existe en Supabase aún`));
       }
 
       const mappedResult = await this.mapRowToRegistro(data);
@@ -232,9 +174,9 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
     try {
       const { data, error } = await supabase
         .from('registros')
-        .select('id,folio,clave_ruta,ruta,placa_vehiculo,numero_economico,clave_operador,operador,clave_empresa,clave_concepto,concepto_id,peso_entrada,peso_salida,fecha_entrada,fecha_salida,tipo_pesaje,observaciones,sincronizado,fecha_registro,created_at,updated_at,registrado_por')
+        .select('id,id_offline,folio,clave_ruta,ruta,placa_vehiculo,numero_economico,clave_operador,operador,clave_empresa,clave_concepto,concepto_id,peso_entrada,peso_salida,fecha_entrada,fecha_salida,tipo_pesaje,observaciones,sincronizado,fecha_registro,created_at,updated_at,registrado_por')
         .eq('id', id)
-        .single();
+        .maybeSingle();
 
       if (error) {
         if (error.code === 'PGRST116') {
@@ -248,6 +190,10 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
         }
         console.warn('⚠️ Error desconocido al buscar registro:', error);
         return ResultFactory.ok(null); // Retornar null en lugar de fallar
+      }
+
+      if (!data) {
+        return ResultFactory.ok(null);
       }
 
       return this.mapRowToRegistro(data);
@@ -264,7 +210,7 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
     try {
       const { data, error } = await supabase
         .from('registros')
-        .select('id,folio,clave_ruta,ruta,placa_vehiculo,numero_economico,clave_operador,operador,clave_empresa,clave_concepto,concepto_id,peso_entrada,peso_salida,fecha_entrada,fecha_salida,tipo_pesaje,observaciones,sincronizado,fecha_registro,created_at,updated_at,registrado_por')
+        .select('id,id_offline,folio,clave_ruta,ruta,placa_vehiculo,numero_economico,clave_operador,operador,clave_empresa,clave_concepto,concepto_id,peso_entrada,peso_salida,fecha_entrada,fecha_salida,tipo_pesaje,observaciones,sincronizado,fecha_registro,created_at,updated_at,registrado_por')
         .eq('folio', folio)
         .single();
 
@@ -288,7 +234,7 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
     try {
       const { data, error } = await supabase
         .from('registros')
-        .select('id,folio,clave_ruta,ruta,placa_vehiculo,numero_economico,clave_operador,operador,clave_empresa,clave_concepto,concepto_id,peso_entrada,peso_salida,fecha_entrada,fecha_salida,tipo_pesaje,observaciones,sincronizado,fecha_registro,created_at,updated_at,registrado_por')
+        .select('id,id_offline,folio,clave_ruta,ruta,placa_vehiculo,numero_economico,clave_operador,operador,clave_empresa,clave_concepto,concepto_id,peso_entrada,peso_salida,fecha_entrada,fecha_salida,tipo_pesaje,observaciones,sincronizado,fecha_registro,created_at,updated_at,registrado_por')
         .eq('placa_vehiculo', placa.toUpperCase())
         .eq('tipo_pesaje', 'entrada')
         .is('peso_salida', null)
@@ -397,6 +343,13 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
   }
 
   /**
+   * No aplica para Supabase - el contador de intentos vive en SQLite
+   */
+  async markSyncFailed(_id: string, _error: string): Promise<Result<void>> {
+    return ResultFactory.ok(undefined);
+  }
+
+  /**
    * Busca registros por rango de fechas
    */
   async findByDateRange(startDate: Date, endDate: Date): Promise<Result<Registro[]>> {
@@ -482,6 +435,7 @@ export class SupabaseRegistroRepository implements IRegistroRepository {
     try {
       const props: RegistroProps = {
         id: row.id,
+        idOffline: row.id_offline || row.id,
         folio: row.folio || undefined,
         claveRuta: row.clave_ruta,
         ruta: row.ruta,

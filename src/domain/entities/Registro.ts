@@ -5,6 +5,7 @@ export type TipoPesaje = 'entrada' | 'salida' | 'completo';
 
 export interface RegistroProps {
   id?: string;
+  idOffline?: string;
   folio?: string;
   claveRuta: number;
   ruta: string;
@@ -30,6 +31,7 @@ export interface RegistroProps {
 
 export class Registro {
   readonly id: string | undefined;
+  readonly idOffline: string | undefined;
   readonly folio: string | undefined;
   readonly claveRuta: number;
   readonly ruta: string;
@@ -54,6 +56,7 @@ export class Registro {
 
   private constructor(
     id: string | undefined,
+    idOffline: string | undefined,
     folio: string | undefined,
     claveRuta: number,
     ruta: string,
@@ -77,6 +80,7 @@ export class Registro {
     registradoPor: string | undefined
   ) {
     this.id = id;
+    this.idOffline = idOffline;
     this.folio = folio;
     this.claveRuta = claveRuta;
     this.ruta = ruta;
@@ -172,6 +176,7 @@ export class Registro {
     return ResultFactory.ok(
       new Registro(
         props.id,
+        props.idOffline,
         props.folio,
         props.claveRuta,
         props.ruta.trim(),
@@ -252,6 +257,7 @@ export class Registro {
   markAsSynced(): Registro {
     return new Registro(
       this.id,
+      this.idOffline,
       this.folio,
       this.claveRuta,
       this.ruta,
@@ -279,6 +285,7 @@ export class Registro {
   toObject(): RegistroProps {
     return {
       id: this.id,
+      idOffline: this.idOffline,
       folio: this.folio,
       claveRuta: this.claveRuta,
       ruta: this.ruta,

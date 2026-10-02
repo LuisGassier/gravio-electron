@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { RefreshCw, Wifi, WifiOff, Database, Truck, Users, Building2, Scale, FileText } from 'lucide-react'
+import { RefreshCw, Wifi, WifiOff, Database, Truck, Users, Building2, Scale, FileText, AlertTriangle } from 'lucide-react'
 import { getSyncStatus, onSyncStatusChange, syncNow } from '@/lib/sync'
 
 export function StatusPanel() {
@@ -17,6 +17,8 @@ export function StatusPanel() {
   const [version, setVersion] = useState<string>('')
   const [printerCount, setPrinterCount] = useState(0)
   const [scalePort, setScalePort] = useState<string | null>(null)
+  const [stuckSyncCount, setStuckSyncCount] = useState(0)
+  const [isRetryingStuck, setIsRetryingStuck] = useState(false)
 
   useEffect(() => {
     // Online/Offline listeners
@@ -62,6 +64,10 @@ export function StatusPanel() {
       const vehiculos = await window.electron.db.query('SELECT COUNT(*) as count FROM vehiculos', [])
       const operadores = await window.electron.db.query('SELECT COUNT(*) as count FROM operadores', [])
       const pending = await window.electron.db.query('SELECT COUNT(*) as count FROM sync_queue', [])
+      const stuck = await window.electron.db.query(
+        'SELECT COUNT(*) as count FROM registros WHERE sincronizado = 0 AND sync_attempts >= 5',
+        []
+      )
 
       setStats({
         empresas: empresas[0]?.count || 0,
@@ -69,8 +75,28 @@ export function StatusPanel() {
         operadores: operadores[0]?.count || 0,
         pendingSync: pending[0]?.count || 0
       })
+      setStuckSyncCount(stuck[0]?.count || 0)
     } catch (error) {
       console.error('Error loading stats:', error)
+    }
+  }
+
+  const handleRetryStuck = async () => {
+    if (!window.electron) return
+    setIsRetryingStuck(true)
+    try {
+      // Reinicia el contador de intentos para que el próximo auto-sync
+      // (o el botón "Actualizar") vuelva a intentarlos.
+      await window.electron.db.run(
+        'UPDATE registros SET sync_attempts = 0, sync_last_error = NULL WHERE sincronizado = 0 AND sync_attempts >= 5',
+        []
+      )
+      await syncNow()
+      await loadStats()
+    } catch (error) {
+      console.error('Error retrying stuck records:', error)
+    } finally {
+      setIsRetryingStuck(false)
     }
   }
 
@@ -183,6 +209,33 @@ export function StatusPanel() {
           </div>
         </div>
       </Card>
+
+      {/* Registros con error de sincronización */}
+      {stuckSyncCount > 0 && (
+        <Card className="border bg-warning/5 border-warning/30 p-3">
+          <div className="flex items-center gap-2.5">
+            <AlertTriangle className="w-5 h-5 text-warning shrink-0" />
+            <div className="flex-1">
+              <span className="text-sm font-semibold text-warning">
+                {stuckSyncCount} registro{stuckSyncCount === 1 ? '' : 's'} sin sincronizar
+              </span>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Fallaron repetidamente al sincronizar y se dejaron de reintentar automáticamente
+              </p>
+            </div>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleRetryStuck}
+            disabled={isRetryingStuck}
+            className="w-full mt-2.5 text-warning border-warning/30 hover:bg-warning/10"
+          >
+            <RefreshCw className={`w-3 h-3 mr-2 ${isRetryingStuck ? 'animate-spin' : ''}`} />
+            Reintentar ahora
+          </Button>
+        </Card>
+      )}
 
       {/* Debug Serial Button */}
       <Button

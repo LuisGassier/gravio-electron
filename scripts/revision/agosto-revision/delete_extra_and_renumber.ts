@@ -41,12 +41,7 @@ const AUGUST_START = '2026-08-01T06:00:00Z' // 1/ago 00:00 México
 const AUGUST_END = '2026-09-01T06:00:00Z'   // 1/sep 00:00 México
 
 const FILES: { file: string; claveEmpresa: number; prefijo: string }[] = [
-  { file: 'Amozoc.xlsx', claveEmpresa: 6, prefijo: 'AMOZ' },
-  { file: 'San Andrés Cholula.xlsx', claveEmpresa: 7, prefijo: 'MSAC' },
-  { file: 'San Pedro Cholula.xlsx', claveEmpresa: 10, prefijo: 'MSPC' },
-  { file: 'Coronango.xlsx', claveEmpresa: 12, prefijo: 'MCOR' },
-  { file: 'Santa Clara Ocoyucan.xlsx', claveEmpresa: 11, prefijo: 'MSCO' },
-  { file: 'Central de Abastos.xlsx', claveEmpresa: 5, prefijo: 'CEAB' },
+  { file: 'Parques y Jardines.xlsx', claveEmpresa: 3, prefijo: 'PYJR' },
 ]
 
 // Acepta dd/m/yyyy (formato normal del Excel) o m/d/yy (cuando Excel detectó la celda
