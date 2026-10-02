@@ -30,6 +30,10 @@ export interface RepararSyncProgress {
   done: boolean;
 }
 
+// repararSync solo verifica contra Supabase (1 GET por registro) los registros recientes;
+// los más antiguos ya sincronizados se dan por buenos para no gastar cuota.
+const REPARAR_VERIFY_DAYS = 30;
+
 /**
  * Servicio de sincronización mejorado
  * Orquesta la sincronización entre SQLite y Supabase
@@ -125,6 +129,7 @@ export class SyncService {
     }
 
     const todos = todosResult.value;
+    const verifyDesde = Date.now() - REPARAR_VERIFY_DAYS * 24 * 60 * 60 * 1000;
     let procesados = 0, subidos = 0, yaExistian = 0, fallidos = 0;
 
     this._emitProgress({ total: todos.length, procesados, subidos, yaExistian, fallidos, done: false });
@@ -135,6 +140,14 @@ export class SyncService {
         let necesitaSync = !reg.sincronizado;
 
         // Si está marcado como sincronizado pero es completo, verificar que Supabase también tenga la salida
+        if (!necesitaSync && reg.fechaRegistro.getTime() < verifyDesde) {
+          // Antiguo y ya sincronizado: no verificar contra Supabase
+          yaExistian++;
+          procesados++;
+          this._emitProgress({ total: todos.length, procesados, subidos, yaExistian, fallidos, done: false });
+          continue;
+        }
+
         if (!necesitaSync && reg.isCompleto() && reg.folio) {
           const folioCheck = await remoteRepo.findByFolio(reg.folio);
           if (folioCheck.success && folioCheck.value && !folioCheck.value.pesoSalida) {
