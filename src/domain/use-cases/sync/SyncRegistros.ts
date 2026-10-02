@@ -1,6 +1,7 @@
 import type { Result } from '../../shared/Result';
 import { ResultFactory } from '../../shared/Result';
 import type { IRegistroRepository } from '../../repositories/IRegistroRepository';
+import type { Registro } from '../../entities/Registro';
 
 export interface SyncRegistrosOutput {
   synced: number;
@@ -27,6 +28,36 @@ export class SyncRegistrosUseCase {
   ) {
     this.localRepository = localRepository;
     this.remoteRepository = remoteRepository;
+  }
+
+  /**
+   * Caso típico de reintento infinito: el registro local tiene un `id` que no existe en
+   * Supabase (UPDATE por id → 0 filas) y el upsert por id_offline es descartado porque el
+   * folio YA existe allí bajo otro id. Reconciliamos por folio: si es el mismo pesaje
+   * (mismo peso de entrada) completamos la salida en la fila remota y lo damos por sincronizado.
+   * Devuelve false si no existe o si es un conflicto genuino (datos distintos).
+   */
+  private async reconcileByFolio(registro: Registro): Promise<boolean> {
+    if (!registro.folio || registro.folio.startsWith('TEMP-')) return false;
+
+    const found = await this.remoteRepository.findByFolio(registro.folio);
+    if (!found.success || !found.value) return false;
+
+    const remoto = found.value;
+    if (remoto.pesoEntrada !== registro.pesoEntrada) return false;
+
+    if (registro.isCompleto() && !remoto.pesoSalida && remoto.id) {
+      const updated = await this.remoteRepository.updateWithSalida(
+        remoto.id,
+        registro.pesoSalida!,
+        registro.fechaSalida!,
+        registro.observaciones
+      );
+      if (!updated.success) return false;
+    }
+
+    console.log(`🔗 ${registro.folio} ya existe en Supabase (id remoto ${remoto.id}) — reconciliado por folio`);
+    return true;
   }
 
   /**
@@ -69,6 +100,10 @@ export class SyncRegistrosUseCase {
       }
 
       if (!remoteResult.success) {
+        if (await this.reconcileByFolio(registro)) {
+          await this.localRepository.markAsSynced(registroId);
+          return ResultFactory.ok({ folio: registro.folio });
+        }
         await this.localRepository.markSyncFailed(registroId, remoteResult.error.message);
         return ResultFactory.fail(remoteResult.error);
       }
@@ -142,6 +177,9 @@ export class SyncRegistrosUseCase {
                 await this.localRepository.saveEntrada({ ...registroRemoto, sincronizado: false } as any);
               }
               await this.localRepository.markAsSynced(registro.id!);
+              synced++;
+            } else if (registro.id && await this.reconcileByFolio(registro)) {
+              await this.localRepository.markAsSynced(registro.id);
               synced++;
             } else {
               failed++;

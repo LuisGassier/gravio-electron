@@ -121,6 +121,30 @@ export class SupabaseFolioSequenceRepository implements IFolioSequenceRepository
   }
 
   /**
+   * Obtiene ultimo_numero de todas las empresas en UNA sola petición.
+   */
+  async getAllMaxFolioNumbers(): Promise<Result<Map<number, number>>> {
+    try {
+      const { data, error } = await supabase
+        .from('folio_sequences')
+        .select('clave_empresa, ultimo_numero')
+
+      if (error) {
+        console.warn(`⚠️ Error al obtener folio_sequences de Supabase:`, error.message)
+        return ResultFactory.fail(new Error(`Error al obtener folios: ${error.message}`))
+      }
+
+      const map = new Map<number, number>()
+      for (const row of data ?? []) {
+        map.set(row.clave_empresa, row.ultimo_numero ?? 0)
+      }
+      return ResultFactory.ok(map)
+    } catch (error) {
+      return ResultFactory.fromError(error)
+    }
+  }
+
+  /**
    * Marca una secuencia como sincronizada
    */
   async markAsSynchronized(claveEmpresa: number): Promise<Result<void>> {

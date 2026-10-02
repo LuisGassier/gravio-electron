@@ -7,6 +7,12 @@ import type { FolioService } from './FolioService'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 
 /**
+ * Poner en true solo si otro cliente (p.ej. un segundo equipo de pesaje) escribe en
+ * `registros`/`folio_sequences` y esta app debe reflejar esos cambios en vivo.
+ */
+const ENABLE_REGISTROS_REALTIME = false
+
+/**
  * Servicio de sincronización en tiempo real con Supabase
  *
  * Responsabilidades:
@@ -51,11 +57,14 @@ export class RealtimeSyncService {
     }
 
     try {
-      // Suscribirse a cambios en tabla registros
-      await this.subscribeToRegistros()
-
-      // Suscribirse a cambios en secuencias de folios (si tienes tabla folio_sequences)
-      await this.subscribeToFolioSequences()
+      // La app de escritorio es la única que escribe registros/folios: suscribirse solo
+      // recibiría el eco de sus propios cambios (mensajes Realtime + sync de folios en cascada).
+      if (ENABLE_REGISTROS_REALTIME) {
+        await this.subscribeToRegistros()
+        await this.subscribeToFolioSequences()
+      } else {
+        console.log('ℹ️ Realtime de registros/folios deshabilitado en escritorio (ahorro de cuota)')
+      }
 
       console.log('✅ Realtime sync iniciado')
       return ResultFactory.ok(undefined)
@@ -404,7 +413,7 @@ export class RealtimeSyncService {
         console.log('ℹ️  Los registros se guardarán localmente y se sincronizarán al reconectar')
         wasOffline = true
       }
-    }, 5000) // Verificar cada 5 segundos
+    }, 15000) // isOnline() está cacheado: solo toca la red al expirar el TTL
   }
 
   /**

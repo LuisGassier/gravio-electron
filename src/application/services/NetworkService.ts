@@ -9,18 +9,21 @@ import { supabase } from '../../lib/supabase'
 export class NetworkService {
   private _isOnline: boolean = true
   private lastCheck: Date = new Date()
-  private readonly checkIntervalMs: number = 10000 // 10 segundos
+  // Online: confirmar con Supabase como máximo cada 5 min (cada ping es una petición facturable).
+  // Offline: reintentar más seguido para detectar la reconexión rápido.
+  private readonly onlineCheckIntervalMs: number = 5 * 60 * 1000
+  private readonly offlineCheckIntervalMs: number = 15 * 1000
 
   /**
    * Verifica si hay conexión a internet y Supabase está disponible
-   * Cachea el resultado por 30 segundos para no sobrecargar
+   * Cachea el resultado; los eventos online/offline del navegador actualizan el caché al instante
    */
   async isOnline(): Promise<boolean> {
     const now = new Date()
     const timeSinceLastCheck = now.getTime() - this.lastCheck.getTime()
+    const ttl = this._isOnline ? this.onlineCheckIntervalMs : this.offlineCheckIntervalMs
 
-    // Si el último check fue hace menos de 30 segundos, usar valor cacheado
-    if (timeSinceLastCheck < this.checkIntervalMs) {
+    if (timeSinceLastCheck < ttl) {
       return this._isOnline
     }
 
@@ -48,10 +51,10 @@ export class NetworkService {
       const timeoutId = setTimeout(() => controller.abort(), 2000) // 2 segundos timeout
 
       try {
-        // Hacer una query simple a Supabase
+        // HEAD sin cuerpo: no transfiere filas (menos egress)
         const { error } = await supabase
           .from('empresa')
-          .select('id')
+          .select('id', { head: true })
           .limit(1)
           .abortSignal(controller.signal)
 
@@ -62,7 +65,6 @@ export class NetworkService {
           return ResultFactory.ok(false)
         }
 
-        console.log('🟢 Conectividad verificada - Online')
         return ResultFactory.ok(true)
       } catch (error) {
         clearTimeout(timeoutId)

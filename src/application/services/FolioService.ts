@@ -143,9 +143,21 @@ export class FolioService {
 
       const sequences = sequencesResult.value
 
+      // Una sola petición a Supabase para todas las empresas (si el repo lo soporta)
+      let remoteMaxByEmpresa: Map<number, number> | undefined
+      if (this.remoteRepository.getAllMaxFolioNumbers && sequences.length > 0) {
+        const allResult = await this.remoteRepository.getAllMaxFolioNumbers()
+        if (allResult.success) {
+          remoteMaxByEmpresa = allResult.value
+        }
+      }
+
       // Sincronizar cada una
       for (const sequence of sequences) {
-        const syncResult = await this.syncSequenceForEmpresa(sequence.claveEmpresa)
+        const syncResult = await this.syncSequenceForEmpresa(
+          sequence.claveEmpresa,
+          remoteMaxByEmpresa ? (remoteMaxByEmpresa.get(sequence.claveEmpresa) ?? 0) : undefined
+        )
         
         if (syncResult.success) {
           synced++
@@ -166,15 +178,22 @@ export class FolioService {
    * Sincroniza la secuencia de una empresa específica
    * Obtiene el máximo folio de registros y actualiza el contador local
    */
-  private async syncSequenceForEmpresa(claveEmpresa: number): Promise<Result<FolioSequence>> {
+  private async syncSequenceForEmpresa(
+    claveEmpresa: number,
+    prefetchedMaxRemote?: number
+  ): Promise<Result<FolioSequence>> {
     try {
-      // 1. Obtener máximo número remoto de registros (desde Supabase)
-      const maxRemoteResult = await this.remoteRepository.getMaxFolioNumberFromRegistros(claveEmpresa)
-      if (!maxRemoteResult.success) {
-        return ResultFactory.fail(maxRemoteResult.error)
+      // 1. Obtener máximo número remoto (prefetched en batch, o 1 GET por empresa)
+      let maxRemote: number
+      if (prefetchedMaxRemote !== undefined) {
+        maxRemote = prefetchedMaxRemote
+      } else {
+        const maxRemoteResult = await this.remoteRepository.getMaxFolioNumberFromRegistros(claveEmpresa)
+        if (!maxRemoteResult.success) {
+          return ResultFactory.fail(maxRemoteResult.error)
+        }
+        maxRemote = maxRemoteResult.value
       }
-
-      const maxRemote = maxRemoteResult.value
 
       // 2. Obtener secuencia local
       const localResult = await this.localRepository.findByClaveEmpresa(claveEmpresa)

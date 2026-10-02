@@ -28,6 +28,12 @@ export interface IFolioSequenceRepository {
   getMaxFolioNumberFromRegistros(claveEmpresa: number): Promise<Result<number>>
 
   /**
+   * Obtiene el último número de folio de TODAS las empresas en una sola consulta
+   * (opcional: evita una petición por empresa en repositorios remotos)
+   */
+  getAllMaxFolioNumbers?(): Promise<Result<Map<number, number>>>
+
+  /**
    * Marca una secuencia como sincronizada
    */
   markAsSynchronized(claveEmpresa: number): Promise<Result<void>>
