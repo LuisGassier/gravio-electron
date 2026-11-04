@@ -1,0 +1,18 @@
+{
+  "targets": [
+    { "file": "Amozoc_octubre 2026.xlsx", "claveEmpresa": 6, "prefijo": "AMOZ" },
+    { "file": "San Andrés Cholula_octubre 2026.xlsx", "claveEmpresa": 7, "prefijo": "MSAC" },
+    { "file": "San Pedro Cholula_octubre 2026.xlsx", "claveEmpresa": 10, "prefijo": "MSPC" },
+    { "file": "Coronango_octubre 2026.xlsx", "claveEmpresa": 12, "prefijo": "MCOR" },
+    { "file": "Santa Clara Ocoyucan _octubre 2026.xlsx", "claveEmpresa": 11, "prefijo": "MSCO" },
+    { "file": "Central de Abastos_octubre 2026.xlsx", "claveEmpresa": 5, "prefijo": "CEAB" },
+    { "file": "Parques y Jardines_octubre 2026.xlsx", "claveEmpresa": 3, "prefijo": "PYJR" },
+    { "claveEmpresa": 4, "prefijo": "OOSL", "organismo": true }
+  ],
+  "organismo": {
+    "ruta": "Recolección diferenciada",
+    "clave_ruta": 130,
+    "operador": "Operador OOSLMP",
+    "clave_operador": 301
+  }
+}
