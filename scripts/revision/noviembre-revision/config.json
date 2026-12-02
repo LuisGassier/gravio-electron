@@ -1,0 +1,19 @@
+{
+  "targets": [
+    { "file": "Municipio de Amozoc.nov.2026.xlsx", "claveEmpresa": 6, "prefijo": "AMOZ" },
+    { "file": "Municipio de San Andrés Cholula.nov.2026.xlsx", "claveEmpresa": 7, "prefijo": "MSAC" },
+    { "file": "Municipio de Cuautlancingo.nov.2026.xlsx", "claveEmpresa": 8, "prefijo": "MCUA" },
+    { "file": "Municipio de San Pedro Cholula.nov.2026.xlsx", "claveEmpresa": 10, "prefijo": "MSPC" },
+    { "file": "Municipio de Coronango.nov.2026.xlsx", "claveEmpresa": 12, "prefijo": "MCOR" },
+    { "file": "Municipio de Santa Clara Ocoyucan.nov.2026.xlsx", "claveEmpresa": 11, "prefijo": "MSCO" },
+    { "file": "Folios Central de Abastos.nov.2026.xlsx", "claveEmpresa": 5, "prefijo": "CEAB" },
+    { "file": "Folios Parques y Jardines.nov.2026.xlsx", "claveEmpresa": 3, "prefijo": "PYJR" },
+    { "file": "Folios OOSL.nov.2026.xlsx", "claveEmpresa": 4, "prefijo": "OOSL" }
+  ],
+  "organismo": {
+    "ruta": "Recolección diferenciada",
+    "clave_ruta": 130,
+    "operador": "Operador OOSLMP",
+    "clave_operador": 301
+  }
+}

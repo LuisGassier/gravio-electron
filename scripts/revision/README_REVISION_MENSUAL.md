@@ -210,6 +210,7 @@ Cada mes Héctor manda por WhatsApp qué conceptos entran y qué excepciones hay
 | **Agosto** | `convert_and_compare.ts` convierte a CSV y compara por folio. Luego `compare_by_timestamp.ts`, porque el folio ya había cambiado. Después `resumen_borrar_mantener.ts` y `delete_extra_and_renumber.ts` (borra y renumera desde julio). Se agregan `check_totales_y_consecutivos.ts` y `fill_missing_peso_salida.ts`. Se hizo backup de agosto completo y de los huérfanos del 31 de julio. |
 | **Septiembre** | 8 conceptos con Excel más OOSLMP. Todo se unifica en un solo script con backup, borrado, corrección de pesos y renumeración en cascada. Comparación por `fecha_entrada`. Resultado: se borraron 125 de Amozoc, 239 de San Andrés, 160 de Cuautlancingo, 198 de San Pedro, 57 de Coronango, 81 de Central de Abastos y 35 de Parques y Jardines. Ocoyucan y OOSLMP quedaron sin borrados. |
 | **Octubre** | Excel en `octubre-revision/`. Ver abajo. |
+| **Noviembre** | 9 Excel (8 conceptos más OOSL, que este mes sí trajo Excel). Se borraron 580 registros y se renumeró en cascada hasta el 1/dic. Ver abajo. |
 
 ### Octubre 2026: instrucciones de Héctor (3/nov)
 
@@ -221,6 +222,34 @@ Cada mes Héctor manda por WhatsApp qué conceptos entran y qué excepciones hay
 - Dry run ya corrido (`octubre-revision/dryrun_output.log`). Backups completos en `octubre-revision/backup/`.
 - Resultado esperado del análisis: en las 7 empresas FALTAN 0, la suma del Excel coincide con el OBJETIVO y el folio inicial del Excel coincide con el de la base. Sobran por empresa: Amozoc 166, San Andrés 278, San Pedro 243, Coronango 62, Ocoyucan 37, Central de Abastos 70, Parques y Jardines 47.
 - Los registros de noviembre (hasta hoy) se renumeran a continuación de octubre.
+
+### Noviembre 2026: ejecutado el 1/dic
+
+- Excel recibidos (9), en `noviembre-revision/`: Amozoc, San Andrés Cholula, Cuautlancingo, San Pedro Cholula, Coronango, Santa Clara Ocoyucan, Central de Abastos, Parques y Jardines y OOSL. La carpeta llegó como `nov-2026-revision` y se renombró a `noviembre-revision`, porque los scripts buscan `<mes completo>-revision`. Hay que cuidar eso con los Excel nuevos: nombre de carpeta en español y sin comas en los archivos.
+- `config.json` con las 9 empresas. OOSL va **con su Excel y sin** `organismo: true`, para compararlo como a las demás.
+- Análisis: en las 9 empresas FALTAN 0 y la suma de RSU del Excel coincide con el `OBJETIVO` y con la base.
+- Dry run y ejecución en firme, sin `--excluir-hoy`: se borraron **580** registros y se renumeró en cascada hasta el 1/dic.
+
+| Empresa | Borrados | Se conservan | Folios de noviembre |
+|---|---|---|---|
+| Amozoc | 79 | 145 | AMOZ-0001704 a 0001848 |
+| San Andrés Cholula | 121 | 341 | MSAC-0003298 a 0003638 |
+| Cuautlancingo | 96 | 68 | MCUA-0003128 a 0003195 |
+| San Pedro Cholula | 102 | 246 | MSPC-0002829 a 0003074 |
+| Coronango | 49 | 75 | MCOR-0000986 a 0001060 |
+| Santa Clara Ocoyucan | 39 | 71 | MSCO-0001095 a 0001165 |
+| Central de Abastos | 56 | 15 | CEAB-0000510 a 0000524 |
+| Parques y Jardines | 38 | 15 | PYJR-0000294 a 0000308 |
+| OOSL | 0 | 90 | OOSL-0001839 a 0001928 |
+
+- **OOSL:** no se borró nada. Renumeró 84 de 91 folios porque la base tenía huecos. Después, con un script de una sola vez (no está en el repo), se dejaron los 90 registros de noviembre con Ruta `Recolección diferenciada` (130) y Operador `Operador OOSLMP` (301). Antes tenían rutas y operadores reales (Centro 1, Parque Analco, etc.). Respaldo de ese estado: `noviembre-revision/backup/OOSL_ruta_operador_antes_noviembre2026.json`. `reconciliar_mes.ts` solo aplica ruta y operador con `organismo: true`, y entonces no compara contra el Excel.
+- **Cuautlancingo:** el Excel trae `FOLIO CON EL QUE INICIAR` = `MCUA-0002293`. `reconciliar_mes.ts` usó primero el de la base (`MCUA-0003128`), y después se corrigió con `noviembre-revision/cuautlancingo_folio_inicial_2293.ts` (dry run por default, `--ejecutar` en firme). La numeración de la base viene en tramos (1 a 2297, 2640 a 2774 y 2951 en adelante) y los folios 2293 a 2297 los ocupaban 5 registros del 1 y 2 de octubre, por lo que el script:
+  - Movió esos 5 registros de octubre a `MCUA-0002946` a `0002950`, el hueco libre justo antes del tramo 2951.
+  - Dejó noviembre en `MCUA-0002293` a `0002360`, consecutivo y por `fecha_entrada`.
+  - **No** tocó los 6 registros de diciembre (`MCUA-0003196` a `0003201`) ni `folio_sequences` (3201), para que la app no choque con el tramo 2640 a 2774.
+  - Respaldo en `backup/MCUA_folio_inicial_2293_antes.json`. Logs: `mcua_2293_dryrun.log` y `mcua_2293_execution.log`.
+  - ⚠️ **Efecto en los scripts generales:** `ultimoFolioAntesDelMes` toma el mayor folio anterior al mes. Para diciembre eso da 3127 (octubre) y no 2360, y `analizar_mes.ts` de noviembre ahora muestra `3128` como esperado y un aviso de "NO coincide". Con el Excel de diciembre de Cuautlancingo hay que revisar el folio inicial a mano: o continúa la serie de Héctor (2361) o la de la base (3128).
+- Logs en `noviembre-revision/`: `dryrun_output.log`, `execution_output.log` y `verificacion_output.log`. Backups en `noviembre-revision/backup/`.
 
 ## Problemas conocidos
 
@@ -245,5 +274,6 @@ scripts/revision/
 ├── julio-revision/              ← Excel + _extract.py / _diff.py
 ├── agosto-revision/             ← scripts del mes (histórico), CSV, reportes, backups
 ├── septiembre-revision/         ← script del mes (histórico), backups, log
-└── octubre-revision/            ← Excel, config.json, dryrun_output.log, backup/
+├── octubre-revision/            ← Excel, config.json, dryrun_output.log, backup/
+└── noviembre-revision/          ← Excel, config.json, logs (dry run, ejecución, verificación), backup/
 ```

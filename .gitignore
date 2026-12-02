@@ -28,3 +28,5 @@ dist-ssr
 .env
 #carpeta de dist builder
 dist-builder
+# MCP config local (contiene token de Supabase)
+.mcp.json
